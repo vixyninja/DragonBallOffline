@@ -86,19 +86,11 @@
 
     sput-object v0, Lx/xb73;->x9xs:[I
 
-    const/16 v0, 0x180
+    const/16 v0, 0xb
 
-    const/16 v1, 0x181
+    new-array v0, v0, [I
 
-    const/16 v2, 0x17d
-
-    const/16 v3, 0x17e
-
-    const/16 v4, 0x17f
-
-    filled-new-array {v2, v3, v4, v0, v1}, [I
-
-    move-result-object v0
+    fill-array-data v0, :array_buff_items
 
     sput-object v0, Lx/xb73;->x1oh:[I
 
@@ -257,6 +249,21 @@
         0xdf
         0xe0
         0xe1
+    .end array-data
+
+    :array_buff_items
+    .array-data 4
+        0x17d
+        0x17e
+        0x17f
+        0x180
+        0x181
+        0x47e
+        0x47f
+        0x480
+        0x481
+        0x2f0
+        0x2f1
     .end array-data
 
     :array_116
@@ -5317,7 +5324,7 @@
 
     move-result v9
 
-    add-int/lit8 v9, v9, 0x33
+    add-int/lit8 v9, v9, 0x2c
 
     const/4 v10, 0x1
 

@@ -459,13 +459,24 @@
 .end method
 
 .method private static x3u4(Ljava/lang/String;[Ljava/lang/String;)V
-    .registers 3
+    .registers 4
 
     if-nez p1, :cond_3
 
     return-void
 
     :cond_3
+    sget-object v0, Lx/xjcx;->x3u4:Lx/x9jw;
+
+    if-eqz v0, :cond_sh_panel_ok
+
+    iget-boolean v1, v0, Lx/x9jw;->x3u4:Z
+
+    if-eqz v1, :cond_sh_panel_ok
+
+    invoke-virtual {v0}, Lx/x9jw;->x1dy()V
+
+    :cond_sh_panel_ok
     invoke-static {}, Lx/xq25;->x3u4()Lx/xkb0;
 
     move-result-object v0

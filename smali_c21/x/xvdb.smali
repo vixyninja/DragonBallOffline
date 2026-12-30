@@ -1014,6 +1014,19 @@
 
     iput v0, p0, Lx/xvdb;->x004:I
 
+    const/4 v0, -0x1
+
+    iput v0, p0, Lx/xvdb;->x3u4:I
+
+    const/4 v0, 0x0
+
+    iput v0, p0, Lx/xvdb;->xa7i:I
+
+    if-nez p1, :cond_vec_ok
+
+    return-void
+
+    :cond_vec_ok
     invoke-virtual {p1}, Lx/xfi1;->size()I
 
     move-result v1
@@ -1427,6 +1440,24 @@
     return-void
 
     :cond_3b
+    iget-object v0, p0, Lx/xvdb;->x3u4:Lx/xfi1;
+
+    if-eqz v0, :cond_skip_paint_item
+
+    invoke-virtual {v0}, Lx/xfi1;->size()I
+
+    move-result v2
+
+    if-ge v7, v2, :cond_skip_paint_item
+
+    sget-object v0, Lx/xvdb;->x3u4:[I
+
+    if-eqz v0, :cond_skip_paint_item
+
+    array-length v0, v0
+
+    if-ge v7, v0, :cond_skip_paint_item
+
     iget v0, p0, Lx/xvdb;->x3u4:I
 
     iget v2, p0, Lx/xvdb;->xvkd:I
@@ -1527,6 +1558,7 @@
 
     if-lt v11, v0, :cond_91
 
+    :cond_skip_paint_item
     add-int/lit8 v7, v7, 0x1
 
     goto :goto_25
@@ -1892,9 +1924,19 @@
     iput-object v3, v0, Lx/x9jw;->x3u4:Lx/x004;
 
     :cond_f2
-    iget v0, p0, Lx/xvdb;->x3u4:I
+    iget-object v0, p0, Lx/xvdb;->x3u4:Lx/xfi1;
 
-    if-ltz v0, :cond_108
+    if-eqz v0, :cond_108
+
+    iget v2, p0, Lx/xvdb;->x3u4:I
+
+    if-ltz v2, :cond_108
+
+    invoke-virtual {v0}, Lx/xfi1;->size()I
+
+    move-result v0
+
+    if-ge v2, v0, :cond_108
 
     iget-object v0, p0, Lx/xvdb;->x3u4:Lx/xfi1;
 
@@ -1949,13 +1991,17 @@
 
     if-nez v0, :cond_153
 
-    iget v0, p0, Lx/xvdb;->x3u4:I
-
-    if-ltz v0, :cond_13d
-
     iget-object v0, p0, Lx/xvdb;->x3u4:[Z
 
+    if-eqz v0, :cond_13d
+
     iget v1, p0, Lx/xvdb;->x3u4:I
+
+    if-ltz v1, :cond_13d
+
+    array-length v2, v0
+
+    if-ge v1, v2, :cond_13d
 
     aget-boolean v0, v0, v1
 
@@ -1974,13 +2020,19 @@
     :cond_13d
     invoke-static {}, Lx/xpw6;->xvkd()V
 
-    iget v0, p0, Lx/xvdb;->x3u4:I
-
-    if-ltz v0, :cond_153
-
     iget-object v0, p0, Lx/xvdb;->x3u4:Lx/xfi1;
 
+    if-eqz v0, :cond_153
+
     iget v1, p0, Lx/xvdb;->x3u4:I
+
+    if-ltz v1, :cond_153
+
+    invoke-virtual {v0}, Lx/xfi1;->size()I
+
+    move-result v2
+
+    if-ge v1, v2, :cond_153
 
     invoke-virtual {v0, v1}, Lx/xfi1;->elementAt(I)Ljava/lang/Object;
 

@@ -26,6 +26,7 @@ Bản mới nhất nằm trên cùng.
 - Số ngọc trên màn hình không cập nhật sau khi mua đồ hoặc chơi mini game.
 - Cải trang có hạn không hết hạn và Rương Gỗ không mở được khi có mạng.
 - Baby và Chilled mất khỏi danh sách boss sau khi đổi nhân vật.
+- Đơ hướng dẫn gọi Rồng Thần khi đang mở hành trang.
 
 ## 1.0.32 - 2026-12-29
 

@@ -4,7 +4,7 @@ Bản mod của **Ngọc Rồng Offline 2.0.6 by Kkrot**: thêm boss, map, bot b
 
 > **Chỉ có bản JAR**, chơi trên PC qua giả lập J2ME.
 
-[Có gì mới](CHANGELOG.md) · [Góp ý, báo lỗi](https://tally.so/r/8NGNWx)
+[Có gì mới](CHANGELOG.md)
 
 ## Cách chơi
 
@@ -19,26 +19,26 @@ Bản mod của **Ngọc Rồng Offline 2.0.6 by Kkrot**: thêm boss, map, bot b
 
 ### Phím tắt
 
-| Phím | Tác dụng |
-| --- | --- |
-| `Tab` | Đổi mục tiêu |
-| `C` | Dùng Capsule |
-| `R` | Chat |
-| `Space` | Ăn đậu thần |
-| `Y` | Đồng ý lời mời, mở tin nhắn |
-| `Q` | Nhặt đồ gần nhất |
+| Phím    | Tác dụng                    |
+| ------- | --------------------------- |
+| `Tab`   | Đổi mục tiêu                |
+| `C`     | Dùng Capsule                |
+| `R`     | Chat                        |
+| `Space` | Ăn đậu thần                 |
+| `Y`     | Đồng ý lời mời, mở tin nhắn |
+| `Q`     | Nhặt đồ gần nhất            |
 
 Bấm phím chữ không ăn thì bật chuyển phím bàn phím trong cài đặt của giả lập.
 
 ### Lệnh chat
 
-| Lệnh | Tác dụng |
-| --- | --- |
-| `cheat` | Mở menu cheat |
-| `cheat1` đến `cheat10` | Chỉnh tốc độ game |
-| `m5` | Dịch chuyển tới map số 5, xem [danh sách map](#danh-sách-map) |
-| `xacnhancheat` | Mở đầy đủ menu cheat |
-| `pk`, `solo` | Rủ bot gần đó PK |
+| Lệnh                   | Tác dụng                                                      |
+| ---------------------- | ------------------------------------------------------------- |
+| `cheat`                | Mở menu cheat                                                 |
+| `cheat1` đến `cheat10` | Chỉnh tốc độ game                                             |
+| `m5`                   | Dịch chuyển tới map số 5, xem [danh sách map](#danh-sách-map) |
+| `xacnhancheat`         | Mở đầy đủ menu cheat                                          |
+| `pk`, `solo`           | Rủ bot gần đó PK                                              |
 
 Muốn tắt menu cheat đầy đủ thì gặp NPC ở nhà, chọn **Tắt cheat**.
 
@@ -59,35 +59,35 @@ Một người mở máy chủ trong game, người còn lại nhập IP của m
 
 ### NPC nên ghé
 
-| NPC | Ở đâu | Có gì |
-| --- | --- | --- |
-| Lý Tiểu Nương | Đảo Kamê (map 5) | Kéo Búa Bao, Con số may mắn, Chọn ai đây |
-| Dr. Myuu | Vách núi đen (map 20) | Đưa đi đánh Boss Baby |
-| Ôsin | Hành tinh Bill (map 154) | Món ăn tăng sức đánh, chí mạng hoặc HP trong 10 phút |
-| Ký gửi | Siêu Thị (map 84) | Luôn có buff cấp 2 và bánh tăng chỉ số |
-| Đại hội võ thuật | Map 52 | Giải Ngoại hạng: 32 người, vô địch được 500 ngọc và 5 đá nâng cấp |
+| NPC              | Ở đâu                    | Có gì                                                             |
+| ---------------- | ------------------------ | ----------------------------------------------------------------- |
+| Lý Tiểu Nương    | Đảo Kamê (map 5)         | Kéo Búa Bao, Con số may mắn, Chọn ai đây                          |
+| Dr. Myuu         | Vách núi đen (map 20)    | Đưa đi đánh Boss Baby                                             |
+| Ôsin             | Hành tinh Bill (map 154) | Món ăn tăng sức đánh, chí mạng hoặc HP trong 10 phút              |
+| Ký gửi           | Siêu Thị (map 84)        | Luôn có buff cấp 2 và bánh tăng chỉ số                            |
+| Đại hội võ thuật | Map 52                   | Giải Ngoại hạng: 32 người, vô địch được 500 ngọc và 5 đá nâng cấp |
 
 ## Boss
 
 Boss bắt đầu ra sau 1–5 phút vào game, chết thì 10 phút sau hồi sinh.
 
-| Boss | Map | HP | Rơi đồ đáng chú ý |
-| --- | --- | --- | --- |
-| Baby, 3 dạng | 179 | 200–500 triệu | Đồ Thần Linh, cải trang Baby, đồ có sao, Ngọc Rồng |
-| Chilled, 2 dạng | 163 | 150–300 triệu | Vàng, cải trang Chilled |
-| Cumber, 2 dạng | 155 | 500 triệu – 1 tỷ | Đồ Thần Linh, Ngọc Rồng |
-| SSJ Broly | 105–110 | 2 tỷ | |
-| Cooler, 2 dạng | 110 | 200–500 triệu | |
-| Black Goku, 2 dạng | 93, 96, 98, 100 | 100–200 triệu | |
-| Võ đài Xên | 103 | 5–60 triệu | |
-| Xên Bọ Hung, 3 dạng | 100 | 30–50 triệu | |
-| Poc, Pic, King Kong | 97–99 | 25 triệu | |
-| Android 13, 14, 15 | 104 | 20 triệu | |
-| Android 19, Dr. Kôrê | 93, 94, 96 | 15 triệu | |
-| Fide Đại Ca, 3 dạng | 80 | 5–15 triệu | |
-| Tiểu đội Bojack | 3–6, 27–30 | 2–10 triệu | Ngọc xanh |
-| Tiểu đội sát thủ | 7–13, 25, 33, 34, 43, 79, 81–83 | 2–5 triệu | |
-| Kuku, Mập Đầu Đinh, Rambo | 68–72 | 0,5–1,5 triệu | |
+| Boss                      | Map                             | HP               | Rơi đồ đáng chú ý                                  |
+| ------------------------- | ------------------------------- | ---------------- | -------------------------------------------------- |
+| Baby, 3 dạng              | 179                             | 200–500 triệu    | Đồ Thần Linh, cải trang Baby, đồ có sao, Ngọc Rồng |
+| Chilled, 2 dạng           | 163                             | 150–300 triệu    | Vàng, cải trang Chilled                            |
+| Cumber, 2 dạng            | 155                             | 500 triệu – 1 tỷ | Đồ Thần Linh, Ngọc Rồng                            |
+| SSJ Broly                 | 105–110                         | 2 tỷ             |                                                    |
+| Cooler, 2 dạng            | 110                             | 200–500 triệu    |                                                    |
+| Black Goku, 2 dạng        | 93, 96, 98, 100                 | 100–200 triệu    |                                                    |
+| Võ đài Xên                | 103                             | 5–60 triệu       |                                                    |
+| Xên Bọ Hung, 3 dạng       | 100                             | 30–50 triệu      |                                                    |
+| Poc, Pic, King Kong       | 97–99                           | 25 triệu         |                                                    |
+| Android 13, 14, 15        | 104                             | 20 triệu         |                                                    |
+| Android 19, Dr. Kôrê      | 93, 94, 96                      | 15 triệu         |                                                    |
+| Fide Đại Ca, 3 dạng       | 80                              | 5–15 triệu       |                                                    |
+| Tiểu đội Bojack           | 3–6, 27–30                      | 2–10 triệu       | Ngọc xanh                                          |
+| Tiểu đội sát thủ          | 7–13, 25, 33, 34, 43, 79, 81–83 | 2–5 triệu        |                                                    |
+| Kuku, Mập Đầu Đinh, Rambo | 68–72                           | 0,5–1,5 triệu    |                                                    |
 
 Ngoài ra còn các mini-boss đi lang thang: Pi láp, Mai, Su, Raiti, Virut, Super Broly, Sói Hẹc Quyn, Ăn Trộm và Ở Dơ.
 

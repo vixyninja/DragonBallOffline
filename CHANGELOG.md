@@ -2,7 +2,7 @@
 
 Bản mới nhất nằm trên cùng.
 
-## Chưa phát hành
+## 1.1.0 - 2026-12-30
 
 ### Thêm
 

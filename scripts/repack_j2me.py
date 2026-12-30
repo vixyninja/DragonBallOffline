@@ -38,7 +38,7 @@ def main():
     manifest = (
         "Manifest-Version: 1.0\r\n"
         "MIDlet-Name: Ngoc Rong Offline\r\n"
-        "MIDlet-Version: 1.0.32\r\n"
+        "MIDlet-Version: 1.1.0\r\n"
         "MIDlet-Vendor: Yanii\r\n"
         "MIDlet-1: DragonBoy,/icon.png,main.GameMidlet\r\n"
         "MicroEdition-Profile: MIDP-2.0\r\n"
@@ -81,7 +81,7 @@ def main():
     jar_name = os.path.basename(args.out_jar)
     jad = (
         "MIDlet-Name: Ngoc Rong Offline\r\n"
-        "MIDlet-Version: 1.0.32\r\n"
+        "MIDlet-Version: 1.1.0\r\n"
         "MIDlet-Vendor: Yanii\r\n"
         "MIDlet-1: DragonBoy,/icon.png,main.GameMidlet\r\n"
         f"MIDlet-Jar-URL: {jar_name}\r\n"

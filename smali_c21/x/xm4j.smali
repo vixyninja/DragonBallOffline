@@ -27221,14 +27221,6 @@
 
     move-result-wide v1
 
-    const-wide/16 v3, 0x1
-
-    cmp-long v5, v1, v3
-
-    if-gez v5, :cond_4d
-
-    move-wide v1, v3
-
     :cond_4d
     const/16 v3, 0xb
 
@@ -27246,6 +27238,15 @@
 
     div-long/2addr v1, v3
 
+    const-wide/16 v3, 0x1
+
+    cmp-long v5, v1, v3
+
+    if-gez v5, :cond_min_dmg
+
+    move-wide v1, v3
+
+    :cond_min_dmg
     invoke-static {v1, v2}, Lx/xzdk;->x3u4(J)J
 
     move-result-wide v1
@@ -30856,7 +30857,9 @@
 
     const/16 v2, 0x3e8
 
-    filled-new-array {v0, v1, v2}, [I
+    const/16 v3, 0x64
+
+    filled-new-array {v0, v1, v2, v3}, [I
 
     move-result-object v0
 
@@ -30902,7 +30905,9 @@
 
     const/16 v2, 0x2710
 
-    filled-new-array {v0, v1, v2}, [I
+    const/16 v3, 0x64
+
+    filled-new-array {v0, v1, v2, v3}, [I
 
     move-result-object v0
 
@@ -30948,7 +30953,9 @@
 
     const/16 v2, 0x5dc
 
-    filled-new-array {v0, v1, v2}, [I
+    const/16 v3, 0x64
+
+    filled-new-array {v0, v1, v2, v3}, [I
 
     move-result-object v0
 
@@ -30994,7 +31001,9 @@
 
     const/16 v2, 0x5dc
 
-    filled-new-array {v0, v1, v2}, [I
+    const/16 v3, 0x64
+
+    filled-new-array {v0, v1, v2, v3}, [I
 
     move-result-object v0
 
@@ -31040,7 +31049,9 @@
 
     const/16 v2, 0xbb8
 
-    filled-new-array {v0, v1, v2}, [I
+    const/16 v3, 0x64
+
+    filled-new-array {v0, v1, v2, v3}, [I
 
     move-result-object v0
 
@@ -31086,7 +31097,9 @@
 
     const/16 v2, 0x5dc
 
-    filled-new-array {v0, v1, v2}, [I
+    const/4 v3, 0x0
+
+    filled-new-array {v0, v1, v2, v3}, [I
 
     move-result-object v0
 

@@ -10,10 +10,13 @@ Bản mới nhất nằm trên cùng.
 - Quái vùng băng tuyết còn 350–500 nghìn HP, trước là 1,35–1,5 triệu.
 - Mặc đủ 5 món Thần Linh thì quái rơi đồ ăn: 10% ở vùng băng tuyết, 5% ở map khác. Trước chỉ có 1% ở vùng băng tuyết.
 - Đồ kích hoạt rơi 1,5%, trước là 0,83%.
+- Nút Focus Boss chỉ hiện khi trong khu có boss.
+- Pi láp, Mai và Su đánh chỉ mất 1 HP.
 
 ### Sửa lỗi
 
 - Ký gửi không bán buff cấp 2 và bánh tăng chỉ số.
+- Virut, Raiti, Ở Dơ, Sói Hẹc Quyn, Ăn Trộm, Pi láp, Mai và Su đánh không gây sát thương, và mỗi đòn làm bot trong khu khựng một nhịp.
 
 ## 1.1.0 - 2026-12-30
 

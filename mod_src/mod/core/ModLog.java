@@ -147,7 +147,6 @@ public final class ModLog {
         sb.append("=== NRO OFFLINE MOD LOG ===\n");
         sb.append("Time: ").append(new Date()).append("\n\n");
 
-        // 1. Live thread stack traces (critical for diagnosing freezes/deadlocks!)
         sb.append("--- THREAD STACK TRACES ---\n");
         try {
             Map<Thread, StackTraceElement[]> all = Thread.getAllStackTraces();
@@ -164,7 +163,6 @@ public final class ModLog {
             sb.append("Failed thread dump: ").append(t).append('\n');
         }
 
-        // 2. In-memory mod logs
         sb.append("\n--- MOD EVENTS ---\n");
         synchronized (ModLog.class) {
             for (String s : lines) {
@@ -172,7 +170,6 @@ public final class ModLog {
             }
         }
 
-        // 3. Last crash file if present
         try {
             File cf = crashFile != null ? crashFile : (ctx != null ? new File(ctx.getFilesDir(), "mod_crash.log") : null);
             if (cf != null && cf.exists() && cf.length() > 0) {
@@ -188,7 +185,6 @@ public final class ModLog {
             sb.append("Failed reading crash file: ").append(t).append('\n');
         }
 
-        // 4. Android logcat
         sb.append("\n--- LOGCAT (last 300 lines) ---\n");
         try {
             Process p = Runtime.getRuntime().exec(new String[]{"logcat", "-d", "-v", "time", "-t", "300"});

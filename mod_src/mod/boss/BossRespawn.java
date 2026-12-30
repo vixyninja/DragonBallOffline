@@ -5,8 +5,14 @@ import static mod.core.GameRefs.*;
 import java.util.Random;
 import mod.core.GameClock;
 import mod.core.ModLog;
+import mod.core.PlayerSave;
 
 public final class BossRespawn {
+    private static final long FIRST_SPAWN_MIN_MS = 60000L;
+    private static final int FIRST_SPAWN_SPREAD_MS = 240000;
+    private static final long RESPAWN_MS = 600000L;
+    private static final long RETRY_MS = 15000L;
+
     private static final Random RNG = new Random();
     private static int ticks = 0;
     private static boolean[] wasActive;
@@ -21,54 +27,50 @@ public final class BossRespawn {
             if (groups == null || groups.length == 0) return;
             long now = GameClock.now();
             if (wasActive == null || wasActive.length != groups.length) {
-                wasActive = new boolean[groups.length];
-                spawnAt = new long[groups.length];
-                for (int i = 0; i < groups.length; i++) {
-                    Object g = groups[i];
-                    if (g == null) continue;
-                    boolean active = fGroupActive.getBoolean(g);
-                    wasActive[i] = active;
-                    if (!active) {
-                        // Initial wave: schedule all world boss groups randomly within 1-5 minutes
-                        spawnAt[i] = now + 60000L + RNG.nextInt(240001);
-                    }
-                }
+                scheduleFirstWave(groups, now);
                 return;
             }
-            Object save = mGetSave.invoke(null);
-            Object player = (save != null) ? fSavePlayer.get(save) : null;
+            Object player = PlayerSave.getPlayer();
             for (int i = 0; i < groups.length; i++) {
-                Object g = groups[i];
-                if (g == null) continue;
-                boolean active = fGroupActive.getBoolean(g);
-                if (!active && wasActive[i]) {
-                    // Boss group just died -> respawn in fixed 10 minutes & clear daily kill bit
-                    spawnAt[i] = now + 600000L;
-                    if (player != null) {
-                        int mask = fPlayerDailyBoss.getInt(player);
-                        fPlayerDailyBoss.setInt(player, mask & ~(1 << i));
-                    }
-                }
-                if (!active && spawnAt[i] > 0L && now >= spawnAt[i]) {
-                    boolean spawned = ((Boolean) mSpawnBossGroup.invoke(null, g)).booleanValue();
-                    if (spawned) {
-                        fGroupActive.setBoolean(g, true);
-                        fGroupIsTest.setBoolean(g, false);
-                        fGroupDespawnTs.setLong(g, 0L);
-                        spawnAt[i] = 0L;
-                        active = true;
-                        int gid = fGroupId.getInt(g);
-                        ModLog.log("Auto-spawned world boss group id=" + gid);
-                    } else {
-                        // Retry in 15s if map was busy
-                        spawnAt[i] = now + 15000L;
-                    }
-                }
-                wasActive[i] = active;
+                if (groups[i] != null) syncGroup(groups[i], i, player, now);
             }
         } catch (Throwable t) {
-            ModLog.logError("AdminMenu.syncBossRespawn", t);
+            ModLog.logError("BossRespawn.sync", t);
         }
+    }
+
+    private static void scheduleFirstWave(Object[] groups, long now) throws Exception {
+        wasActive = new boolean[groups.length];
+        spawnAt = new long[groups.length];
+        for (int i = 0; i < groups.length; i++) {
+            if (groups[i] == null) continue;
+            wasActive[i] = fGroupActive.getBoolean(groups[i]);
+            if (!wasActive[i]) spawnAt[i] = now + FIRST_SPAWN_MIN_MS + RNG.nextInt(FIRST_SPAWN_SPREAD_MS + 1);
+        }
+    }
+
+    private static void syncGroup(Object group, int index, Object player, long now) throws Exception {
+        boolean active = fGroupActive.getBoolean(group);
+        if (!active && wasActive[index]) {
+            spawnAt[index] = now + RESPAWN_MS;
+            if (player != null) {
+                int killedToday = fPlayerDailyBoss.getInt(player);
+                fPlayerDailyBoss.setInt(player, killedToday & ~(1 << index));
+            }
+        }
+        if (!active && spawnAt[index] > 0L && now >= spawnAt[index]) {
+            if ((Boolean) mSpawnBossGroup.invoke(null, group)) {
+                fGroupActive.setBoolean(group, true);
+                fGroupIsTest.setBoolean(group, false);
+                fGroupDespawnTs.setLong(group, 0L);
+                spawnAt[index] = 0L;
+                active = true;
+                ModLog.log("Auto-spawned world boss group id=" + fGroupId.getInt(group));
+            } else {
+                spawnAt[index] = now + RETRY_MS;
+            }
+        }
+        wasActive[index] = active;
     }
 
     private BossRespawn() {}

@@ -3,14 +3,15 @@ package mod.menu;
 import static mod.core.GameRefs.*;
 
 import mod.core.ModLog;
+import mod.item.Bag;
 import mod.ui.Dialogs;
+import mod.ui.MenuAction;
 import x.xab6;
 import x.xav5;
 import x.xfi1;
-import x.xvdb;
 
 public final class PetMenu {
-    public static final String[] PET_TYPE_NAMES = {
+    private static final String[] PET_TYPE_NAMES = {
         "Đệ tử thường",
         "Mabư",
         "Uub",
@@ -18,64 +19,62 @@ public final class PetMenu {
         "Kid Jiren"
     };
 
+    private static final MenuAction ACTION = new MenuAction() {
+        @Override
+        protected void select(int id) throws Exception {
+            givePet(id);
+        }
+    };
+
     public static void open() throws Exception {
-        xvdb menu = (xvdb) fMenu.get(null);
-        if (menu == null) return;
         xfi1 items = new xfi1("admin_pet_select");
         for (int i = 0; i < PET_TYPE_NAMES.length; i++) {
-            items.addElement(new xav5(PET_TYPE_NAMES[i], AdminMenu.ADMIN_LISTENER, 200 + i, null));
+            items.addElement(new xav5(PET_TYPE_NAMES[i], ACTION, i, null));
         }
-        items.addElement(new xav5("Đóng", AdminMenu.ADMIN_LISTENER, 99, null));
-        fMenuShow.setBoolean(menu, false);
-        menu.x3u4(items);
+        items.addElement(new xav5("Đóng", ACTION, MenuAction.CLOSE, null));
+        Dialogs.openMenu(items);
         Dialogs.showInfoPopup("|0|CẢNH BÁO: Hãy tháo hết đồ đệ tử ra trước khi đổi!\n(Đổi đệ tử sẽ xoá toàn bộ đồ đang mặc và túi đồ của đệ tử!)");
     }
 
-    private static boolean hasEquippedItem(Object arrObj) {
-        if (!(arrObj instanceof Object[])) return false;
-        Object[] arr = (Object[]) arrObj;
-        for (int i = 0; i < arr.length; i++) {
-            Object it = arr[i];
-            if (it == null) continue;
-            try {
-                if (!((Boolean) mItemIsNull.invoke(it)).booleanValue()) return true;
-            } catch (Throwable ignored) {
-                return true;
-            }
+    private static boolean hasEquippedItem(Object[] body) throws Exception {
+        if (body == null) return false;
+        for (int i = 0; i < body.length; i++) {
+            if (!Bag.isEmpty(body[i])) return true;
         }
         return false;
     }
 
-    public static void givePet(int petType) throws Exception {
-        if (petType < 0 || petType >= PET_TYPE_NAMES.length) return;
+    private static void givePet(int petType) throws Exception {
         Object save = mGetSave.invoke(null);
-        Object player = (save != null) ? fSavePlayer.get(save) : null;
+        Object player = save != null ? fSavePlayer.get(save) : null;
         if (player == null) {
             xab6.x3u4("Chưa tải dữ liệu nhân vật");
             return;
         }
-        boolean hasPet = fPlayerHasPet.getBoolean(player);
-        if (hasPet) {
-            byte fusion = fPlayerFusion.getByte(player);
-            if (fusion != 0) {
+        if (fPlayerHasPet.getBoolean(player)) {
+            if (fPlayerFusion.getByte(player) != 0) {
                 xab6.x3u4("Vui lòng tách hợp thể trước khi đổi đệ tử!");
                 return;
             }
-            if (hasEquippedItem(fPetBody.get(player))) {
+            if (hasEquippedItem((Object[]) fPetBody.get(player))) {
                 xab6.x3u4("Vui lòng tháo hết đồ đệ tử ra trước khi đổi!");
                 return;
             }
         }
-        byte gender = 0;
-        byte g = fPlayerGender.getByte(player);
-        if (g >= 0 && g <= 2) gender = g;
-        if (petType == 2) gender = 0;
-        else if (petType == 3) gender = 2;
-        else if (petType == 4) gender = 1;
-        mCreatePetType.invoke(null, player, Byte.valueOf((byte) petType), Byte.valueOf(gender));
-        if (save != null) mSaveNow.invoke(save);
+        byte gender = petGender(petType, fPlayerGender.getByte(player));
+        mCreatePetType.invoke(null, player, (byte) petType, gender);
+        mSaveNow.invoke(save);
         ModLog.log("Created pet type=" + petType + " (" + PET_TYPE_NAMES[petType] + ") gender=" + gender);
         xab6.x3u4("Đã nhận " + PET_TYPE_NAMES[petType] + "! (Nhớ tháo đồ trước khi đổi)");
+    }
+
+    private static byte petGender(int petType, byte playerGender) {
+        switch (petType) {
+            case 2: return 0;
+            case 3: return 2;
+            case 4: return 1;
+            default: return playerGender >= 0 && playerGender <= 2 ? playerGender : 0;
+        }
     }
 
     private PetMenu() {}

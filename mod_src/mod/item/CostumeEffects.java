@@ -81,7 +81,6 @@ public final class CostumeEffects {
 
             Vector chars = (Vector) fMapChars.get(null);
 
-            // Player, bot player, mini-boss, boss bị choáng / Thái Dương Hạ San
             checkBlindedChat(me, now, 0);
             if (chars != null) {
                 int n = chars.size();
@@ -138,20 +137,17 @@ public final class CostumeEffects {
                 }
             }
 
-            // 1. Cải trang Xên Bọ Hung (Option 8): hút % HP/KI xung quanh mỗi 5s
             if (xenPct > 0 && now >= nextXenAt) {
                 nextXenAt = now + XEN_INTERVAL_MS;
                 applyXenDrain(me, px, py, xenPct, mobs, chars);
             }
 
-            // 2. Cải trang Mabư trọng lực chậm (Option 24)
             if (hasSlow && chars != null) {
                 applySlowToNearbyBots(me, px, py, chars);
             } else if (!slowedBotsLastPos.isEmpty()) {
                 slowedBotsLastPos.clear();
             }
 
-            // 3. Cải trang Mabư tàng hình mỗi 5s (Option 25)
             if (hasInvis) {
                 if (now >= nextInvisAt) {
                     nextInvisAt = now + INVIS_INTERVAL_MS;
@@ -164,7 +160,6 @@ public final class CostumeEffects {
                 invisUntil = 0L;
             }
 
-            // 4. Cải trang Mabư hóa đá xung quanh mỗi 30s (Option 26)
             if (hasStone) {
                 if (now >= nextStoneAt) {
                     nextStoneAt = now + STONE_INTERVAL_MS;
@@ -181,7 +176,6 @@ public final class CostumeEffects {
                 releaseStonedTargets();
             }
 
-            // 5. Boss Mabư 12h (-0x155, -0x156, -0x157): hóa đá, làm chậm, tàng hình
             Object mabuBoss = findLiveMabu12hBoss(chars);
             if (mabuBoss != null) {
                 tickBossMabu12h(me, mabuBoss, px, py, now);

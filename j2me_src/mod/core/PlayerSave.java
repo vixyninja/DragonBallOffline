@@ -4,7 +4,11 @@ import java.util.Random;
 import mod.XAccess;
 
 public final class PlayerSave {
+    private static final long MIN_CAPPED_POWER = 10000000000L;
+    private static final long MAX_POWER = 69000000000L;
+
     private static final Random RNG = new Random();
+
     public static Object getPlayer() {
         try {
             Object save = XAccess.callGetSave();
@@ -18,22 +22,19 @@ public final class PlayerSave {
         try {
             Object myChar = XAccess.callGetMyChar();
             if (myChar == null || player == null) return;
-            long g = XAccess.getPlayerGold(player);
-            XAccess.setMyCharGold(myChar, g);
-            XAccess.setMyCharGoldStr(myChar, String.valueOf(g));
-            int ng = XAccess.getPlayerGem(player);
-            XAccess.setMyCharGem(myChar, ng);
-            XAccess.setMyCharGemStr(myChar, XAccess.callFmtGem(ng));
+            long gold = XAccess.getPlayerGold(player);
+            XAccess.setMyCharGold(myChar, gold);
+            XAccess.setMyCharGoldStr(myChar, String.valueOf(gold));
+            int gems = XAccess.getPlayerGem(player);
+            XAccess.setMyCharGem(myChar, gems);
+            XAccess.setMyCharGemStr(myChar, XAccess.callFmtGem(gems));
         } catch (Throwable ignored) {}
     }
 
     public static long capAfkPower(long power) {
-        long max = 69000000000L;
-        if (power <= max) return power;
-        long min = 10000000000L;
-        long span = (max - min) + 1L;
-        long r = (RNG.nextLong() & 0x7fffffffffffffffL) % span;
-        return min + r;
+        if (power <= MAX_POWER) return power;
+        long span = MAX_POWER - MIN_CAPPED_POWER + 1L;
+        return MIN_CAPPED_POWER + (RNG.nextLong() & Long.MAX_VALUE) % span;
     }
 
     private PlayerSave() {}

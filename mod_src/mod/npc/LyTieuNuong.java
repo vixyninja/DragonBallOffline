@@ -5,36 +5,70 @@ import static mod.core.GameRefs.*;
 import java.util.Random;
 import mod.core.ModLog;
 import mod.core.PlayerSave;
-import mod.menu.AdminMenu;
 import mod.ui.Dialogs;
+import mod.ui.FormAction;
 import mod.ui.InputForm;
-import x.x5j3;
+import mod.ui.MenuAction;
 import x.xab6;
 import x.xav5;
 import x.xfi1;
-import x.xvdb;
 
 public final class LyTieuNuong {
-    private static int ticks = 0;
-    public static long betGold = 10000000L;
-    private static int repeatCount = 0;
-    private static int lastChoice = -1;
+    private static final int NPC_TEMPLATE_ID = 54;
+    private static final int NPC_ICON_ID = 3049;
+    private static final int KAME_ISLAND_MAP_ID = 5;
+
+    private static final int OPEN_RPS_BETS = 1;
+    private static final int OPEN_NUMBER_FORM = 2;
+    private static final int OPEN_COIN_FLIP = 3;
+    private static final int FIRST_BET = 10;
+    private static final int FIRST_HAND = 20;
+    private static final int SHOW_COIN_FLIP_RULES = 30;
+    private static final int FLIP_FOR_GOLD = 31;
+    private static final int FLIP_FOR_GEMS = 32;
+
+    private static final long[] BETS = {10000000L, 50000000L, 100000000L};
+    private static final String[] HANDS = {"Kéo", "Búa", "Bao"};
+    private static final int MAX_REPEATED_HANDS = 5;
+    private static final int NUMBER_PRICE = 10;
+    private static final int NUMBER_PRIZE = 500;
+    private static final long FLIP_GOLD = 10000000L;
+    private static final int FLIP_GEMS = 10;
+
     private static final Random RNG = new Random();
 
-    private static final x5j3 NUMBER_LISTENER = new x5j3() {
+    private static int ticks = 0;
+    private static long betGold = BETS[0];
+    private static int repeatCount = 0;
+    private static int lastHand = -1;
+
+    private static final MenuAction ACTION = new MenuAction() {
         @Override
-        public void x3u4(int id, Object p) {
-            try {
-                if (id == 1) {
-                    InputForm.returnToGame();
-                } else if (id == 2) {
-                    submitNumber();
-                }
-            } catch (Throwable t) {
-                ModLog.logError("AdminMenu.ltnNum(" + id + ")", t);
-                xab6.x3u4("Lỗi Con số may mắn: " + t.getMessage());
-                InputForm.returnToGame();
+        protected void select(int id) throws Exception {
+            switch (id) {
+                case OPEN_RPS_BETS: openRpsBets(); break;
+                case OPEN_NUMBER_FORM: openNumberForm(); break;
+                case OPEN_COIN_FLIP: openCoinFlip(); break;
+                case SHOW_COIN_FLIP_RULES:
+                    xab6.x3u4("Chọn ai đây: chọn 1 lượt Vàng (10Tr) hoặc Ngọc (10) để quay thưởng ngẫu nhiên 50/50!");
+                    break;
+                case FLIP_FOR_GOLD: flipForGold(); break;
+                case FLIP_FOR_GEMS: flipForGems(); break;
+                default:
+                    if (id >= FIRST_HAND) {
+                        playRps(id - FIRST_HAND);
+                    } else {
+                        betGold = BETS[id - FIRST_BET];
+                        openRpsRound("Mức vàng cược: " + formatGold(betGold) + "\nHãy chọn Kéo, Búa hoặc Bao!");
+                    }
             }
+        }
+    };
+
+    private static final FormAction NUMBER_ACTION = new FormAction("Con số may mắn") {
+        @Override
+        protected void submit() throws Exception {
+            playNumber();
         }
     };
 
@@ -42,128 +76,84 @@ public final class LyTieuNuong {
         ticks++;
         if (ticks % 30 != 0) return;
         try {
-            int mapId = fMapId.getInt(null);
-            if (mapId != 5) return; // Đảo Kamê
+            if (fMapId.getInt(null) != KAME_ISLAND_MAP_ID) return;
             xfi1 npcs = (xfi1) fMapNpcs.get(null);
             if (npcs == null) return;
             for (int i = 0; i < npcs.size(); i++) {
                 Object npc = npcs.elementAt(i);
-                if (npc == null) continue;
-                Object tpl = fNpcTemplate.get(npc);
-                if (tpl != null && fNpcTemplateId.getInt(tpl) == 54) {
-                    return; // Already spawned
-                }
+                Object template = npc != null ? fNpcTemplate.get(npc) : null;
+                if (template != null && fNpcTemplateId.getInt(template) == NPC_TEMPLATE_ID) return;
             }
-            Object ltn = ctorNpc.newInstance(
-                    Integer.valueOf(54), Integer.valueOf(1),
-                    Integer.valueOf(1304), Integer.valueOf(408),
-                    Integer.valueOf(54), Integer.valueOf(3049));
-            npcs.addElement(ltn);
-            ModLog.log("Spawned NPC Lý Tiểu Nương (54) at map 5 (1304, 408)");
+            npcs.addElement(ctorNpc.newInstance(NPC_TEMPLATE_ID, 1, 1304, 408, NPC_TEMPLATE_ID, NPC_ICON_ID));
+            ModLog.log("Spawned NPC Lý Tiểu Nương");
         } catch (Throwable ignored) {}
     }
 
     public static void open() throws Exception {
-        xvdb menu = (xvdb) fMenu.get(null);
-        if (menu == null) return;
         xfi1 items = new xfi1("ltn_base");
-        items.addElement(new xav5("Kéo\nBúa\nBao", AdminMenu.ADMIN_LISTENER, 401, null));
-        items.addElement(new xav5("Con số\nmay mắn\nngọc xanh", AdminMenu.ADMIN_LISTENER, 402, null));
-        items.addElement(new xav5("Chọn ai đây", AdminMenu.ADMIN_LISTENER, 403, null));
-        items.addElement(new xav5("Đóng", AdminMenu.ADMIN_LISTENER, 99, null));
-        fMenuShow.setBoolean(menu, false);
-        menu.x3u4(items);
+        items.addElement(command("Kéo\nBúa\nBao", OPEN_RPS_BETS));
+        items.addElement(command("Con số\nmay mắn\nngọc xanh", OPEN_NUMBER_FORM));
+        items.addElement(command("Chọn ai đây", OPEN_COIN_FLIP));
+        items.addElement(command("Đóng", MenuAction.CLOSE));
+        Dialogs.openMenu(items);
         Dialogs.showInfoPopup("|0|Mini game Lý Tiểu Nương!\nChọn trò chơi bên dưới.");
     }
 
-    public static void openRpsBets() throws Exception {
-        xvdb menu = (xvdb) fMenu.get(null);
-        if (menu == null) return;
+    private static void openRpsBets() throws Exception {
         xfi1 items = new xfi1("ltn_kbb_bet");
-        items.addElement(new xav5("10 Tr vàng", AdminMenu.ADMIN_LISTENER, 410, null));
-        items.addElement(new xav5("50 Tr vàng", AdminMenu.ADMIN_LISTENER, 411, null));
-        items.addElement(new xav5("100 Tr vàng", AdminMenu.ADMIN_LISTENER, 412, null));
-        items.addElement(new xav5("Đóng", AdminMenu.ADMIN_LISTENER, 99, null));
-        fMenuShow.setBoolean(menu, false);
-        menu.x3u4(items);
+        for (int i = 0; i < BETS.length; i++) {
+            items.addElement(command(formatGold(BETS[i]) + " vàng", FIRST_BET + i));
+        }
+        items.addElement(command("Đóng", MenuAction.CLOSE));
+        Dialogs.openMenu(items);
     }
 
-    public static void openRpsRound(String msg) throws Exception {
-        xvdb menu = (xvdb) fMenu.get(null);
-        if (menu == null) return;
+    private static void openRpsRound(String message) throws Exception {
         xfi1 items = new xfi1("ltn_kbb_play");
-        items.addElement(new xav5("Kéo", AdminMenu.ADMIN_LISTENER, 420, null));
-        items.addElement(new xav5("Búa", AdminMenu.ADMIN_LISTENER, 421, null));
-        items.addElement(new xav5("Bao", AdminMenu.ADMIN_LISTENER, 422, null));
-        items.addElement(new xav5("Đổi\nmức cược", AdminMenu.ADMIN_LISTENER, 401, null));
-        items.addElement(new xav5("Nghỉ chơi", AdminMenu.ADMIN_LISTENER, 99, null));
-        fMenuShow.setBoolean(menu, false);
-        menu.x3u4(items);
-        Dialogs.showInfoPopup("|0|" + msg);
+        for (int i = 0; i < HANDS.length; i++) {
+            items.addElement(command(HANDS[i], FIRST_HAND + i));
+        }
+        items.addElement(command("Đổi\nmức cược", OPEN_RPS_BETS));
+        items.addElement(command("Nghỉ chơi", MenuAction.CLOSE));
+        Dialogs.openMenu(items);
+        Dialogs.showInfoPopup("|0|" + message);
     }
 
-    public static void playRps(int choice) throws Exception {
+    private static void playRps(int hand) throws Exception {
         Object save = mGetSave.invoke(null);
-        Object player = (save != null) ? fSavePlayer.get(save) : null;
+        Object player = save != null ? fSavePlayer.get(save) : null;
         if (player == null) return;
-        long curGold = fPlayerGold.getLong(player);
-        if (curGold < betGold) {
+        long gold = fPlayerGold.getLong(player);
+        if (gold < betGold) {
             xab6.x3u4("Bạn không đủ vàng để chơi!");
             return;
         }
-        String[] opts = {"Kéo", "Búa", "Bao"};
-        if (lastChoice == choice) {
-            repeatCount++;
-        } else {
-            lastChoice = choice;
-            repeatCount = 1;
+        repeatCount = lastHand == hand ? repeatCount + 1 : 1;
+        lastHand = hand;
+        int npcHand = repeatCount > MAX_REPEATED_HANDS ? (hand + 1) % 3 : RNG.nextInt(3);
+        String message = "Bạn ra <" + HANDS[hand] + ">\nTôi ra <" + HANDS[npcHand] + ">\n";
+        if (hand == npcHand) {
+            openRpsRound(message + "Hòa nhau nhé haha!");
+            return;
         }
-        int bot = repeatCount > 5 ? (choice + 1) % 3 : RNG.nextInt(3);
-        String msg;
-        if (choice == bot) {
-            msg = "Bạn ra <" + opts[choice] + ">\nTôi ra <" + opts[bot] + ">\nHòa nhau nhé haha!";
-        } else if ((choice == 0 && bot == 2) || (choice == 1 && bot == 0) || (choice == 2 && bot == 1)) {
-            fPlayerGold.setLong(player, curGold + betGold);
-            PlayerSave.refreshHudMoney(player);
-            mSaveNow.invoke(save);
-            msg = "Bạn ra <" + opts[choice] + ">\nTôi ra <" + opts[bot] + ">\nBạn thắng +" + formatGold(betGold) + " vàng!";
-        } else {
-            fPlayerGold.setLong(player, curGold - betGold);
-            PlayerSave.refreshHudMoney(player);
-            mSaveNow.invoke(save);
-            msg = "Bạn ra <" + opts[choice] + ">\nTôi ra <" + opts[bot] + ">\nBạn thua -" + formatGold(betGold) + " vàng!";
-        }
-        openRpsRound(msg);
+        boolean win = npcHand == (hand + 2) % 3;
+        fPlayerGold.setLong(player, win ? gold + betGold : gold - betGold);
+        PlayerSave.refreshHudMoney(player);
+        mSaveNow.invoke(save);
+        openRpsRound(message + (win ? "Bạn thắng +" : "Bạn thua -") + formatGold(betGold) + " vàng!");
     }
 
-    public static void openNumberForm() throws Exception {
-        Object ci = mGetInput.invoke(null);
-        if (ci == null) return;
-        mShowInput.invoke(ci, Integer.valueOf(1), "Con số may mắn (10 ngọc)");
-        Object[] fields = (Object[]) fInputFields.get(ci);
-        if (fields == null || fields.length < 1) return;
-        Object tf = fields[0];
-        if (tf != null) {
-            fTfName.set(tf, "Chọn số (0-99)");
-            mTfSetType.invoke(tf, Integer.valueOf(0));
-            mTfSetMax.invoke(tf, Integer.valueOf(2));
-            mTfSetText.invoke(tf, "");
-        }
-        Object okCmd = fInputOk.get(ci);
-        if (okCmd != null) fCmdListener.set(okCmd, NUMBER_LISTENER);
-        Object cancelCmd = fInputCancel.get(ci);
-        if (cancelCmd != null) fCmdListener.set(cancelCmd, NUMBER_LISTENER);
+    private static void openNumberForm() throws Exception {
+        Object[] fields = InputForm.open(1, "Con số may mắn (10 ngọc)", NUMBER_ACTION);
+        if (fields != null) InputForm.setField(fields[0], "Chọn số (0-99)", 2, "");
     }
 
-    private static void submitNumber() throws Exception {
-        Object ci = mGetInput.invoke(null);
-        if (ci == null) return;
-        Object[] fields = (Object[]) fInputFields.get(ci);
-        if (fields == null || fields.length < 1) return;
-        String s = InputForm.readText(fields[0]);
+    private static void playNumber() throws Exception {
+        String[] values = InputForm.readFields(1);
+        if (values == null) return;
         int pick;
         try {
-            pick = Integer.parseInt(s);
+            pick = Integer.parseInt(values[0]);
         } catch (NumberFormatException e) {
             xab6.x3u4("Vui lòng nhập số từ 0 đến 99!");
             return;
@@ -173,75 +163,75 @@ public final class LyTieuNuong {
             return;
         }
         Object save = mGetSave.invoke(null);
-        Object player = (save != null) ? fSavePlayer.get(save) : null;
+        Object player = save != null ? fSavePlayer.get(save) : null;
         if (player == null) return;
-        int curGem = fPlayerGem.getInt(player);
-        if (curGem < 10) {
+        int gems = fPlayerGem.getInt(player);
+        if (gems < NUMBER_PRICE) {
             xab6.x3u4("Bạn không đủ 10 ngọc xanh!");
             InputForm.returnToGame();
             return;
         }
         int draw = RNG.nextInt(100);
-        if (pick == draw) {
-            fPlayerGem.setInt(player, curGem + 500);
-            PlayerSave.refreshHudMoney(player);
-            mSaveNow.invoke(save);
-            InputForm.returnToGame();
-            xab6.x3u4("TRÚNG LỚN! Số " + draw + " (+500 ngọc xanh)");
-        } else {
-            fPlayerGem.setInt(player, curGem - 10);
-            PlayerSave.refreshHudMoney(player);
-            mSaveNow.invoke(save);
-            InputForm.returnToGame();
-            xab6.x3u4("Trượt rồi! Ra số " + draw + " (bạn chọn " + pick + ", -10 ngọc)");
-        }
+        boolean win = pick == draw;
+        fPlayerGem.setInt(player, win ? gems + NUMBER_PRIZE : gems - NUMBER_PRICE);
+        PlayerSave.refreshHudMoney(player);
+        mSaveNow.invoke(save);
+        InputForm.returnToGame();
+        xab6.x3u4(win
+                ? "TRÚNG LỚN! Số " + draw + " (+500 ngọc xanh)"
+                : "Trượt rồi! Ra số " + draw + " (bạn chọn " + pick + ", -10 ngọc)");
     }
 
-    public static void openCoinFlip() throws Exception {
-        xvdb menu = (xvdb) fMenu.get(null);
-        if (menu == null) return;
+    private static void openCoinFlip() throws Exception {
         xfi1 items = new xfi1("ltn_cad");
-        items.addElement(new xav5("Thể lệ", AdminMenu.ADMIN_LISTENER, 430, null));
-        items.addElement(new xav5("Chọn\nVàng (10Tr)", AdminMenu.ADMIN_LISTENER, 431, null));
-        items.addElement(new xav5("Chọn\nNgọc (10)", AdminMenu.ADMIN_LISTENER, 432, null));
-        items.addElement(new xav5("Đóng", AdminMenu.ADMIN_LISTENER, 99, null));
-        fMenuShow.setBoolean(menu, false);
-        menu.x3u4(items);
+        items.addElement(command("Thể lệ", SHOW_COIN_FLIP_RULES));
+        items.addElement(command("Chọn\nVàng (10Tr)", FLIP_FOR_GOLD));
+        items.addElement(command("Chọn\nNgọc (10)", FLIP_FOR_GEMS));
+        items.addElement(command("Đóng", MenuAction.CLOSE));
+        Dialogs.openMenu(items);
     }
 
-    public static void flipCoin(boolean isGem) throws Exception {
+    private static void flipForGold() throws Exception {
         Object save = mGetSave.invoke(null);
-        Object player = (save != null) ? fSavePlayer.get(save) : null;
+        Object player = save != null ? fSavePlayer.get(save) : null;
         if (player == null) return;
-        boolean win = RNG.nextBoolean();
-        if (isGem) {
-            int cur = fPlayerGem.getInt(player);
-            if (cur < 10) {
-                xab6.x3u4("Bạn không đủ 10 ngọc!");
-                return;
-            }
-            fPlayerGem.setInt(player, win ? cur + 10 : cur - 10);
-            PlayerSave.refreshHudMoney(player);
-            mSaveNow.invoke(save);
-            xab6.x3u4(win ? "Chọn ai đây: Bạn THẮNG +10 ngọc!" : "Chọn ai đây: Bạn THUA -10 ngọc!");
-        } else if (!isGem) {
-            long cur = fPlayerGold.getLong(player);
-            if (cur < 10000000L) {
-                xab6.x3u4("Bạn không đủ 10 Tr vàng!");
-                return;
-            }
-            fPlayerGold.setLong(player, win ? cur + 10000000L : cur - 10000000L);
-            PlayerSave.refreshHudMoney(player);
-            mSaveNow.invoke(save);
-            xab6.x3u4(win ? "Chọn ai đây: Bạn THẮNG +10 Tr vàng!" : "Chọn ai đây: Bạn THUA -10 Tr vàng!");
+        long gold = fPlayerGold.getLong(player);
+        if (gold < FLIP_GOLD) {
+            xab6.x3u4("Bạn không đủ 10 Tr vàng!");
+            return;
         }
+        boolean win = RNG.nextInt(2) == 0;
+        fPlayerGold.setLong(player, win ? gold + FLIP_GOLD : gold - FLIP_GOLD);
+        PlayerSave.refreshHudMoney(player);
+        mSaveNow.invoke(save);
+        xab6.x3u4(win ? "Chọn ai đây: Bạn THẮNG +10 Tr vàng!" : "Chọn ai đây: Bạn THUA -10 Tr vàng!");
     }
 
-    public static String formatGold(long v) {
-        if (v >= 1000000000L) return (v / 1000000000L) + " Tỷ";
-        if (v >= 1000000L) return (v / 1000000L) + " Tr";
-        if (v >= 1000L) return (v / 1000L) + "K";
-        return String.valueOf(v);
+    private static void flipForGems() throws Exception {
+        Object save = mGetSave.invoke(null);
+        Object player = save != null ? fSavePlayer.get(save) : null;
+        if (player == null) return;
+        int gems = fPlayerGem.getInt(player);
+        if (gems < FLIP_GEMS) {
+            xab6.x3u4("Bạn không đủ 10 ngọc!");
+            return;
+        }
+        boolean win = RNG.nextInt(2) == 0;
+        fPlayerGem.setInt(player, win ? gems + FLIP_GEMS : gems - FLIP_GEMS);
+        PlayerSave.refreshHudMoney(player);
+        mSaveNow.invoke(save);
+        xab6.x3u4(win ? "Chọn ai đây: Bạn THẮNG +10 ngọc!" : "Chọn ai đây: Bạn THUA -10 ngọc!");
+    }
+
+    private static xav5 command(String caption, int id) {
+        return new xav5(caption, ACTION, id, null);
+    }
+
+    private static String formatGold(long gold) {
+        if (gold >= 1000000000L) return (gold / 1000000000L) + " Tỷ";
+        if (gold >= 1000000L) return (gold / 1000000L) + " Tr";
+        if (gold >= 1000L) return (gold / 1000L) + "K";
+        return String.valueOf(gold);
     }
 
     private LyTieuNuong() {}

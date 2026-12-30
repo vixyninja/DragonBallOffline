@@ -3,19 +3,17 @@ package mod.boss;
 import mod.XAccess;
 
 public final class BossCatalog {
-    private static final String[][] MINI_BOSS_PATTERNS = {
-        {"kuku"},
-        {"mập đầu đinh", "map dau dinh"},
-        {"rambo"},
-        {"ở dơ", "o do"},
-        {"ăn trộm", "an trom"},
-        {"sói hẹc quyn", "sói héc quyn", "soi hec quyn"},
-        {"broly"},
-        {"virut"},
-        {"raiti"},
-        {"pi láp", "pilap", "pilaf"},
-        {"=mai"},
-        {"=su"}
+    private static final String[] MINI_BOSS_NAME_PARTS = {
+        "kuku",
+        "mập đầu đinh", "map dau dinh",
+        "rambo",
+        "ở dơ", "o do",
+        "ăn trộm", "an trom",
+        "sói hẹc quyn", "sói héc quyn", "soi hec quyn",
+        "broly",
+        "virut",
+        "raiti",
+        "pi láp", "pilap", "pilaf"
     };
 
     private static final String[] EXCLUDED_NAME_PARTS = {
@@ -36,38 +34,36 @@ public final class BossCatalog {
         "[test]", "(test)"
     };
 
-    public static boolean matchesMiniBoss(String nameLower, int miniIdx) {
-        String[] pats = MINI_BOSS_PATTERNS[miniIdx];
-        for (int i = 0; i < pats.length; i++) {
-            String p = pats[i];
-            if (p.startsWith("=")) {
-                if (nameLower.equals(p.substring(1))) return true;
-            } else {
-                if (nameLower.indexOf(p) >= 0) return true;
-            }
+    static boolean isMiniBoss(String nameLower) {
+        if (nameLower.indexOf("ssj broly") >= 0) return false;
+        return nameLower.equals("mai") || nameLower.equals("su") || containsAny(nameLower, MINI_BOSS_NAME_PARTS);
+    }
+
+    static boolean isListedMiniBoss(String nameLower) {
+        if (!isMiniBoss(nameLower)) return false;
+        if (nameLower.indexOf("[test]") >= 0 || nameLower.indexOf("(test)") >= 0) return false;
+        return nameLower.indexOf("broly") < 0 || nameLower.indexOf("super broly") >= 0;
+    }
+
+    static boolean isListedWorldBoss(String nameLower, int templateId) {
+        return !isMiniBoss(nameLower) && !isExcludedWorldBoss(nameLower, templateId);
+    }
+
+    private static boolean containsAny(String text, String[] parts) {
+        for (int i = 0; i < parts.length; i++) {
+            if (text.indexOf(parts[i]) >= 0) return true;
         }
         return false;
     }
 
-    public static boolean isMiniBoss(String nameLower) {
-        if (nameLower != null && nameLower.indexOf("ssj broly") >= 0) return false;
-        for (int i = 0; i < MINI_BOSS_PATTERNS.length; i++) {
-            if (matchesMiniBoss(nameLower, i)) return true;
-        }
-        return false;
+    private static boolean isExcludedWorldBoss(String nameLower, int templateId) {
+        if (nameLower.length() == 0 || nameLower.equals("$")) return true;
+        // -6001..-6020: Saibamen clones, Nađíc and Cađích; -93..-97: event bosses.
+        if ((templateId <= -6001 && templateId >= -6020) || (templateId <= -93 && templateId >= -97)) return true;
+        return containsAny(nameLower, EXCLUDED_NAME_PARTS);
     }
 
-    public static boolean isExcludedWorldBoss(String nameLower, int tplId) {
-        if (nameLower == null || nameLower.length() == 0 || "$".equals(nameLower)) return true;
-        // Exclude Saibamen clones (Số 1..6), Nađíc, Cađích (-6001..-6011) and event bosses (-93..-97)
-        if ((tplId <= -6001 && tplId >= -6020) || (tplId <= -93 && tplId >= -97)) return true;
-        for (int i = 0; i < EXCLUDED_NAME_PARTS.length; i++) {
-            if (nameLower.indexOf(EXCLUDED_NAME_PARTS[i]) >= 0) return true;
-        }
-        return false;
-    }
-
-    public static int worldBossOrder(Object b, String nameLower) {
+    static int worldBossOrder(Object b, String nameLower) {
         String s = nameLower == null ? "" : nameLower.trim();
         if (XAccess.getBFlagX1uf(b)) {
             if (s.startsWith("số 4")) return 1;
@@ -116,7 +112,7 @@ public final class BossCatalog {
         return 900;
     }
 
-    public static String groupKey(Object b, String nameLower) {
+    static String groupKey(Object b, String nameLower) {
         String s = nameLower.trim();
         if (XAccess.getBFlagX1uf(b)) return "tdst_namek_" + s;
         if (XAccess.getBFlagX1dy(b)) return "tdst_fide_" + s;
@@ -141,7 +137,7 @@ public final class BossCatalog {
         return s;
     }
 
-    public static String displayName(Object b, String name, String nameLower) {
+    static String displayName(Object b, String name, String nameLower) {
         String s = nameLower.trim();
         if (XAccess.getBFlagX1uf(b)) {
             if (s.equals("số 4")) return "Số 4 Namek";

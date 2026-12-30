@@ -2,122 +2,71 @@ package mod.menu;
 
 import mod.XAccess;
 import mod.core.ModLog;
+import mod.item.Bag;
+import mod.ui.FormAction;
 import mod.ui.InputForm;
-import x.x5j3;
 import x.xab6;
 
 public final class GetItemForm {
-    private static final x5j3 LISTENER = new x5j3() {
-                public void x3u4(int id, Object p) {
-            try {
-                if (id == 1) {
-                    InputForm.returnToGame();
-                } else if (id == 2) {
-                    submit();
-                }
-            } catch (Throwable t) {
-                ModLog.logError("AdminMenu.getItem(" + id + ")", t);
-                xab6.x3u4("Lỗi Lấy item: " + t.getMessage());
-                InputForm.returnToGame();
-            }
+    private static final int FIELD_COUNT = 4;
+
+    private static final FormAction ACTION = new FormAction("Lấy item") {
+        protected void submit() throws Exception {
+            giveItem();
         }
     };
 
     public static void open() throws Exception {
-        Object ci = XAccess.callGetInput();
-        if (ci == null) return;
-        XAccess.callShowInput(ci, 4, "Lấy item");
-
-        Object[] fields = (Object[]) XAccess.getInputFields(ci);
-        if (fields == null || fields.length < 4) return;
-
-        String[] labels = {"Id Item", "ID OPTION", "PARAM", "Số lượng"};
-        String[] defaults = {"", "", "", ""};
-        int[] maxLens = {6, 6, 10, 9};
-        for (int i = 0; i < 4; i++) {
-            Object tf = fields[i];
-            if (tf == null) continue;
-            XAccess.setTfName(tf, labels[i]);
-            XAccess.callTfSetType(tf, 0);
-            XAccess.callTfSetMax(tf, maxLens[i]);
-            XAccess.callTfSetText(tf, defaults[i]);
-        }
-
-        Object okCmd = XAccess.getInputOk(ci);
-        if (okCmd != null) XAccess.setCmdListener(okCmd, LISTENER);
-        Object cancelCmd = XAccess.getInputCancel(ci);
-        if (cancelCmd != null) XAccess.setCmdListener(cancelCmd, LISTENER);
-        ModLog.log("Opened GetItem form (xy1y)");
+        Object[] fields = InputForm.open(FIELD_COUNT, "Lấy item", ACTION);
+        if (fields == null) return;
+        InputForm.setField(fields[0], "Id Item", 6, "");
+        InputForm.setField(fields[1], "ID OPTION", 6, "");
+        InputForm.setField(fields[2], "PARAM", 10, "");
+        InputForm.setField(fields[3], "Số lượng", 9, "");
     }
 
-    private static void submit() throws Exception {
-        Object ci = XAccess.callGetInput();
-        if (ci == null) return;
-        Object[] fields = (Object[]) XAccess.getInputFields(ci);
-        if (fields == null || fields.length < 4) return;
-
-        String sId = InputForm.readText(fields[0]);
-        String sOp = InputForm.readText(fields[1]);
-        String sPr = InputForm.readText(fields[2]);
-        String sQty = InputForm.readText(fields[3]);
-
-        if (sId.length() == 0) {
+    private static void giveItem() throws Exception {
+        String[] values = InputForm.readFields(FIELD_COUNT);
+        if (values == null) return;
+        if (values[0].length() == 0) {
             xab6.x3u4("Vui lòng nhập Id Item!");
             return;
         }
+        Integer itemId = parse(values[0], 0, "Id Item");
+        if (itemId == null) return;
+        Integer optionId = parse(values[1], -1, "ID OPTION");
+        if (optionId == null) return;
+        Integer param = parse(values[2], 0, "PARAM");
+        if (param == null) return;
+        Integer quantity = parse(values[3], 1, "Số lượng");
+        if (quantity == null) return;
+        giveItem(itemId.intValue(), optionId.intValue(), param.intValue(), quantity.intValue());
+    }
 
-        int itemId;
-        int optId = -1;
-        int param = 0;
-        int qty = 1;
+    private static Integer parse(String text, int emptyValue, String label) {
+        if (text.length() == 0) return new Integer(emptyValue);
         try {
-            itemId = Integer.parseInt(sId);
+            return new Integer(Integer.parseInt(text));
         } catch (NumberFormatException e) {
-            xab6.x3u4("Id Item không hợp lệ!");
-            return;
+            xab6.x3u4(label + " không hợp lệ!");
+            return null;
         }
-        if (sOp.length() > 0) {
-            try {
-                optId = Integer.parseInt(sOp);
-            } catch (NumberFormatException e) {
-                xab6.x3u4("ID OPTION không hợp lệ!");
-                return;
-            }
-        }
-        if (sPr.length() > 0) {
-            try {
-                param = Integer.parseInt(sPr);
-            } catch (NumberFormatException e) {
-                xab6.x3u4("PARAM không hợp lệ!");
-                return;
-            }
-        }
-        if (sQty.length() > 0) {
-            try {
-                qty = Integer.parseInt(sQty);
-            } catch (NumberFormatException e) {
-                xab6.x3u4("Số lượng không hợp lệ!");
-                return;
-            }
-        }
-        if (qty <= 0) {
+    }
+
+    private static void giveItem(int itemId, int optionId, int param, int quantity) throws Exception {
+        if (quantity <= 0) {
             xab6.x3u4("Số lượng phải lớn hơn 0!");
             return;
         }
-
-        String itemName = "Item #" + itemId;
         if (itemId < 0 || itemId > Short.MAX_VALUE) {
             xab6.x3u4("Id Item không hợp lệ: " + itemId);
             return;
         }
-        Object tpl = XAccess.callItemTemplate((short) itemId);
-        if (tpl == null) {
+        Object template = XAccess.callItemTemplate((short) itemId);
+        if (template == null) {
             xab6.x3u4("Không tìm thấy item ID: " + itemId);
             return;
         }
-        String n = (String) XAccess.getItemTplName(tpl);
-        if (n != null && n.length() > 0) itemName = n;
-
         Object save = XAccess.callGetSave();
         if (save == null) return;
         Object player = XAccess.getSavePlayer(save);
@@ -125,51 +74,40 @@ public final class GetItemForm {
             xab6.x3u4("Chưa tải dữ liệu nhân vật");
             return;
         }
-        Object[] bag = (Object[]) XAccess.getPlayerBag(player);
+        Object[] bag = XAccess.getPlayerBag(player);
         if (bag == null) return;
 
-        // Reuse shop default options when available (parity with Input.java GET_IT)
-        Object item = null;
-        try {
-            item = XAccess.callShopItem(itemId);
-        } catch (Throwable ignored) {}
-        if (item == null) {
-            item = XAccess.callCreateItem(itemId, qty, -1, 0);
-        } else {
-            XAccess.setItemQty(item, qty);
-        }
+        Object item = createItem(itemId, quantity);
         if (item == null) {
             xab6.x3u4("Không tạo được item ID: " + itemId);
             return;
         }
-        if (optId >= 0) {
-            XAccess.callItemAddOpt(item, optId, param);
-        }
-
-        int slot = XAccess.callFindSlot(bag, item);
-        if (slot < 0 || slot >= bag.length) {
+        if (optionId >= 0) XAccess.callItemAddOpt(item, optionId, param);
+        if (!Bag.add(bag, item, quantity)) {
             xab6.x3u4("Hành trang đã đầy!");
             return;
-        }
-        Object existing = bag[slot];
-        boolean isEmpty = (existing == null) || XAccess.callItemIsNull(existing);
-        if (isEmpty) {
-            bag[slot] = item;
-        } else {
-            long total = ((long) XAccess.getItemQty(existing)) + ((long) qty);
-            XAccess.setItemQty(existing, total > Integer.MAX_VALUE ? Integer.MAX_VALUE : (int) total);
         }
 
         XAccess.callSyncBag(player, true);
         XAccess.callSaveNow(save);
         InputForm.returnToGame();
+        ModLog.log("GetItem OK id=" + itemId + " op=" + optionId + " pr=" + param + " qty=" + quantity);
 
-        String msg = "Đã nhận x" + qty + " " + itemName;
-        if (optId >= 0) {
-            msg += " (op " + optId + ": " + param + ")";
-        }
-        ModLog.log("GetItem OK id=" + itemId + " op=" + optId + " pr=" + param + " qty=" + qty + " slot=" + slot);
-        xab6.x3u4(msg);
+        String name = XAccess.getItemTplName(template);
+        if (name == null || name.length() == 0) name = "Item #" + itemId;
+        xab6.x3u4("Đã nhận x" + quantity + " " + name
+                + (optionId >= 0 ? " (op " + optionId + ": " + param + ")" : ""));
+    }
+
+    // The shop's copy carries the item's default options; items it does not sell start without any.
+    private static Object createItem(int itemId, int quantity) throws Exception {
+        Object item = null;
+        try {
+            item = XAccess.callShopItem(itemId);
+        } catch (Throwable ignored) {}
+        if (item == null) return XAccess.callCreateItem(itemId, quantity, -1, 0);
+        XAccess.setItemQty(item, quantity);
+        return item;
     }
 
     private GetItemForm() {}

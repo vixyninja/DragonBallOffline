@@ -8,61 +8,59 @@ import mod.core.ModLog;
 import x.xfi1;
 
 public final class BotNames {
+    private static final int MAX_NAMES = 512;
+    private static final int MAX_LOGGED_RENAMES = 15;
+
     private static final HashMap<Integer, String> names = new HashMap<Integer, String>();
     private static int ticks = 0;
-    private static int logged = 0;
+    private static int loggedRenames = 0;
 
     public static void sync() {
         ticks++;
         if (ticks % 10 != 0) return;
         try {
-            Object[] bots = (Object[]) fBotArr.get(null);
-            int count = fBotCount.getInt(null);
-            if (bots != null && count > 0) {
-                int lim = Math.min(count, bots.length);
-                for (int i = 0; i < lim; i++) {
-                    Object b = bots[i];
-                    if (b == null) continue;
-                    int id = fBotId.getInt(b);
-                    String cur = (String) fBotName.get(b);
-                    Integer key = Integer.valueOf(id);
-                    String target = names.get(key);
-                    if (target == null) {
-                        if (names.size() >= 512) {
-                            names.clear();
-                        }
-                        target = BotNameGen.pickName(id, cur);
-                        if (target != null) {
-                            names.put(key, target);
-                        }
-                    }
-                    if (target != null && !target.equals(cur)) {
-                        fBotName.set(b, target);
-                        if (logged < 15) {
-                            logged++;
-                            ModLog.log("BotName: " + cur + " -> " + target + " (id=" + id + ")");
-                        }
-                    }
-                }
-            }
-            if (!names.isEmpty()) {
-                xfi1 chars = (xfi1) fMapChars.get(null);
-                if (chars != null) {
-                    int n = chars.size();
-                    for (int i = 0; i < n; i++) {
-                        Object c = chars.elementAt(i);
-                        if (c == null) continue;
-                        int cid = fCharId.getInt(c);
-                        String target = names.get(Integer.valueOf(cid));
-                        if (target == null) continue;
-                        String curName = (String) fCharName.get(c);
-                        if (!target.equals(curName)) {
-                            fCharName.set(c, target);
-                        }
-                    }
-                }
-            }
+            renameBots();
+            if (!names.isEmpty()) renameChars();
         } catch (Throwable ignored) {}
+    }
+
+    private static void renameBots() throws Exception {
+        Object[] bots = (Object[]) fBotArr.get(null);
+        if (bots == null) return;
+        int count = Math.min(fBotCount.getInt(null), bots.length);
+        for (int i = 0; i < count; i++) {
+            Object bot = bots[i];
+            if (bot == null) continue;
+            int id = fBotId.getInt(bot);
+            String current = (String) fBotName.get(bot);
+            String target = nameFor(id, current);
+            if (target == null || target.equals(current)) continue;
+            fBotName.set(bot, target);
+            if (loggedRenames < MAX_LOGGED_RENAMES) {
+                loggedRenames++;
+                ModLog.log("BotName: " + current + " -> " + target + " (id=" + id + ")");
+            }
+        }
+    }
+
+    private static String nameFor(int id, String current) {
+        String name = names.get(id);
+        if (name != null) return name;
+        if (names.size() >= MAX_NAMES) names.clear();
+        name = BotNameGen.pickName(id, current);
+        if (name != null) names.put(id, name);
+        return name;
+    }
+
+    private static void renameChars() throws Exception {
+        xfi1 chars = (xfi1) fMapChars.get(null);
+        if (chars == null) return;
+        for (int i = 0; i < chars.size(); i++) {
+            Object ch = chars.elementAt(i);
+            if (ch == null) continue;
+            String target = names.get(fCharId.getInt(ch));
+            if (target != null && !target.equals((String) fCharName.get(ch))) fCharName.set(ch, target);
+        }
     }
 
     private BotNames() {}

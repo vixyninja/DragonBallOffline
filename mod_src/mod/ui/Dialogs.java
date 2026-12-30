@@ -4,38 +4,47 @@ import static mod.core.GameRefs.*;
 
 import java.util.Vector;
 import mod.core.ModLog;
+import x.xfi1;
+import x.xvdb;
 
 public final class Dialogs {
-    public static Object popupSpeaker;
-    public static Object infoPopup;
+    private static final int POPUP_LIFETIME = 100000;
 
-    public static void closeInfoPopup() {
-        try {
-            Object pop = infoPopup;
-            if (pop == null) return;
-            infoPopup = null;
-            Vector effects = (Vector) fEff2V.get(null);
-            if (effects != null) effects.removeElement(pop);
-            Vector outsideEffects = (Vector) fEff2A.get(null);
-            if (outsideEffects != null) outsideEffects.removeElement(pop);
-            if (fCurrPopup.get(null) == pop) fCurrPopup.set(null, null);
-            if (fServerPopup.get(null) == pop) fServerPopup.set(null, null);
-            if (fCharPopup.get(null) == pop) fCharPopup.set(null, null);
-        } catch (Throwable ignored) {}
+    private static Object popupSpeaker;
+    private static Object infoPopup;
+
+    public static void openMenu(xfi1 items) throws Exception {
+        xvdb menu = (xvdb) fMenu.get(null);
+        if (menu == null) return;
+        fMenuShow.setBoolean(menu, false);
+        menu.x3u4(items);
     }
 
     public static void showInfoPopup(String text) {
         try {
             closeInfoPopup();
             if (popupSpeaker == null) {
-                popupSpeaker = ctorNpc.newInstance(
-                        Integer.valueOf(-1), Integer.valueOf(0), Integer.valueOf(0),
-                        Integer.valueOf(0), Integer.valueOf(0), Integer.valueOf(0));
+                popupSpeaker = ctorNpc.newInstance(-1, 0, 0, 0, 0, 0);
             }
-            infoPopup = mAddPopup.invoke(null, text, Integer.valueOf(100000), popupSpeaker);
+            infoPopup = mAddPopup.invoke(null, text, POPUP_LIFETIME, popupSpeaker);
         } catch (Throwable t) {
-            ModLog.logError("AdminMenu.showWarningPopup", t);
+            ModLog.logError("Dialogs.showInfoPopup", t);
         }
+    }
+
+    public static void closeInfoPopup() {
+        try {
+            Object popup = infoPopup;
+            if (popup == null) return;
+            infoPopup = null;
+            Vector effects = (Vector) fEff2V.get(null);
+            if (effects != null) effects.removeElement(popup);
+            Vector outsideEffects = (Vector) fEff2A.get(null);
+            if (outsideEffects != null) outsideEffects.removeElement(popup);
+            if (fCurrPopup.get(null) == popup) fCurrPopup.set(null, null);
+            if (fServerPopup.get(null) == popup) fServerPopup.set(null, null);
+            if (fCharPopup.get(null) == popup) fCharPopup.set(null, null);
+        } catch (Throwable ignored) {}
     }
 
     public static void clearPanelPopup() {

@@ -7,6 +7,26 @@ import mod.core.ModLog;
 import x.xfi1;
 
 public final class FocusBossButton {
+    private static final long FOCUS_LOCK_MS = 30000L;
+    private static final String[] SPRITE = {
+        "CC............CC",
+        "C.K..........K.C",
+        ".KHK........KHK.",
+        ".KHHK.KKKK.KHHK.",
+        "..KHHKWWWWKHHK..",
+        "...KKWWWWWWKK...",
+        "...KWWWWWWWWK...",
+        "..KWWKKWWKKWWK..",
+        "..KWWKRKKRKWWK..",
+        "..KWWKRKKRKWWK..",
+        "..KSSWWWWWWSSK..",
+        "...KSSWKKWSSK...",
+        "...KKSSSSSSKK...",
+        "....K.KWWK.K....",
+        "C...KKKKKKKK...C",
+        "CC............CC"
+    };
+
     private static boolean pressed = false;
     private static int lastIndex = -1;
     private static Object icon;
@@ -15,63 +35,42 @@ public final class FocusBossButton {
 
     public static void handleTouch() {
         try {
-            
             if (fTouchAnalog.getInt(null) != 1) {
                 pressed = false;
                 return;
             }
             locate(center);
-            int bx = center[0];
-            int by = center[1];
-            boolean inside = ((Boolean) mIsPtrHoldIn.invoke(null,
-                    Integer.valueOf(bx - 16), Integer.valueOf(by - 16),
-                    Integer.valueOf(32), Integer.valueOf(32))).booleanValue();
-            if (inside) {
-                Object myChar = mGetMyChar.invoke(null);
-                if (myChar == null || (fCharStatus.getInt(myChar) == 14)) {
-                    pressed = false;
-                    return;
-                }
-                pressed = true;
-                fPtrDown.setBoolean(null, false);
-                boolean isClick = fPtrClick.getBoolean(null);
-                boolean isRel = fPtrRelease.getBoolean(null);
-                if (isClick && isRel) {
-                    fPtrRelease.setBoolean(null, false);
-                    fPtrClick.setBoolean(null, false);
-                    fPtrDown.setBoolean(null, false);
-                    pressed = false;
-                    focusNext();
-                }
-            } else {
+            pressed = (Boolean) mIsPtrHoldIn.invoke(null, center[0] - 16, center[1] - 16, 32, 32) && canFocus();
+            if (!pressed) return;
+            fPtrDown.setBoolean(null, false);
+            if (fPtrClick.getBoolean(null) && fPtrRelease.getBoolean(null)) {
+                fPtrRelease.setBoolean(null, false);
+                fPtrClick.setBoolean(null, false);
                 pressed = false;
+                focusNext();
             }
         } catch (Throwable t) {
-            ModLog.logError("AdminMenu.handleFocusBossNativeTouch", t);
+            ModLog.logError("FocusBossButton.handleTouch", t);
         }
     }
 
-    public static void paint(Object xrinObj) {
+    private static boolean canFocus() throws Exception {
+        Object myChar = mGetMyChar.invoke(null);
+        return myChar != null && fCharStatus.getInt(myChar) != 14;
+    }
+
+    public static void paint(Object graphics) {
         try {
-            
-            if (xrinObj == null) return;
+            if (graphics == null) return;
             locate(center);
-            int bx = center[0];
-            int by = center[1];
-            Object btnImg = (pressed)
-                    ? fBtnImgFocus.get(null)
-                    : (fBtnImgNormal.get(null));
-            if (btnImg != null) {
-                mDrawImage.invoke(xrinObj, btnImg, Integer.valueOf(bx), Integer.valueOf(by), Integer.valueOf(3));
-            }
-            int zoom = Math.max(1, fZoomLevel.getInt(null));
-            Object iconImg = getIcon(zoom);
-            if (iconImg != null) {
-                int iy = pressed ? (by + 1) : by;
-                mDrawImage.invoke(xrinObj, iconImg, Integer.valueOf(bx), Integer.valueOf(iy), Integer.valueOf(3));
-            }
+            int x = center[0];
+            int y = center[1];
+            Object background = pressed ? fBtnImgFocus.get(null) : fBtnImgNormal.get(null);
+            if (background != null) mDrawImage.invoke(graphics, background, x, y, 3);
+            Object image = getIcon(Math.max(1, fZoomLevel.getInt(null)));
+            if (image != null) mDrawImage.invoke(graphics, image, x, pressed ? y + 1 : y, 3);
         } catch (Throwable t) {
-            ModLog.logError("AdminMenu.paintFocusBossNative", t);
+            ModLog.logError("FocusBossButton.paint", t);
         }
     }
 
@@ -89,106 +88,65 @@ public final class FocusBossButton {
     }
 
     private static Object getIcon(int zoom) {
-        if (zoom < 1) zoom = 1;
-        if (icon != null && iconZoom == zoom) {
-            return icon;
-        }
+        if (icon != null && iconZoom == zoom) return icon;
         try {
-            String[] sprite = new String[] {
-                "CC............CC",
-                "C.K..........K.C",
-                ".KHK........KHK.",
-                ".KHHK.KKKK.KHHK.",
-                "..KHHKWWWWKHHK..",
-                "...KKWWWWWWKK...",
-                "...KWWWWWWWWK...",
-                "..KWWKKWWKKWWK..",
-                "..KWWKRKKRKWWK..",
-                "..KWWKRKKRKWWK..",
-                "..KSSWWWWWWSSK..",
-                "...KSSWKKWSSK...",
-                "...KKSSSSSSKK...",
-                "....K.KWWK.K....",
-                "C...KKKKKKKK...C",
-                "CC............CC"
-            };
-            int srcW = 16;
-            int srcH = 16;
-            int dstW = srcW * zoom;
-            int dstH = srcH * zoom;
-            int[] pixels = new int[dstW * dstH];
-            for (int y = 0; y < srcH; y++) {
-                String row = sprite[y];
-                for (int x = 0; x < srcW; x++) {
-                    char ch = row.charAt(x);
-                    int col = 0x00000000;
-                    if (ch == 'K') col = 0xFF1A0808;
-                    else if (ch == 'C') col = 0xFFFFF59D;
-                    else if (ch == 'H') col = 0xFFFFCA28;
-                    else if (ch == 'W') col = 0xFFFFF8E1;
-                    else if (ch == 'S') col = 0xFFE0D2B8;
-                    else if (ch == 'R') col = 0xFFFF1744;
-                    else if (ch == 'D') col = 0xFFB71C1C;
-                    if (col == 0) continue;
-                    int by = y * zoom;
-                    int bx = x * zoom;
-                    for (int dy = 0; dy < zoom; dy++) {
-                        int rowOff = (by + dy) * dstW + bx;
-                        for (int dx = 0; dx < zoom; dx++) {
-                            pixels[rowOff + dx] = col;
-                        }
-                    }
+            int size = SPRITE.length * zoom;
+            int[] pixels = new int[size * size];
+            for (int y = 0; y < size; y++) {
+                String row = SPRITE[y / zoom];
+                for (int x = 0; x < size; x++) {
+                    pixels[y * size + x] = colorOf(row.charAt(x / zoom));
                 }
             }
-            Object img = mCreateRGBImage.invoke(null, pixels, Integer.valueOf(dstW), Integer.valueOf(dstH), Boolean.TRUE);
+            Object img = mCreateRGBImage.invoke(null, pixels, size, size, true);
             if (img != null) {
                 icon = img;
                 iconZoom = zoom;
             }
             return img;
         } catch (Throwable t) {
-            ModLog.logError("AdminMenu.getFocusBossNativeIcon", t);
+            ModLog.logError("FocusBossButton.getIcon", t);
             return null;
         }
     }
 
-    private static void focusNext() {
-        try {
-            Object myChar = mGetMyChar.invoke(null);
-            if (myChar == null) return;
-            Object myPet = fMyPet.get(null);
-            int myId = fCharId.getInt(myChar);
-            xfi1 chars = (xfi1) fMapChars.get(null);
-            if (chars == null || chars.isEmpty()) {
-                return;
-            }
-            ArrayList<Object> bosses = new ArrayList<Object>();
-            int n = chars.size();
-            for (int i = 0; i < n; i++) {
-                Object c = chars.elementAt(i);
-                if (c == null || c == myChar || c == myPet) continue;
-                int cid = fCharId.getInt(c);
-                if (cid >= 0 || cid == -myId) continue;
-                long hp = fCharHp.getLong(c);
-                int st = fCharStatus.getInt(c);
-                if (hp <= 0L || st == 5 || st == 14) continue;
-                bosses.add(c);
-            }
-            if (bosses.isEmpty()) {
-                return;
-            }
-            lastIndex = (lastIndex + 1) % bosses.size();
-            Object target = bosses.get(lastIndex);
-            mFocusChar.invoke(myChar, target);
-            fCharFocus.set(myChar, target);
-            fMobFocus.set(myChar, null);
-            fNpcFocus.set(myChar, null);
-            fCharManualFocus.setBoolean(null, true);
-            long nowMs = ((Long) mSysTime.invoke(null)).longValue();
-            fCharFocusLockUntil.setLong(myChar, nowMs + 30000L);
-        } catch (Throwable t) {
-            ModLog.logError("AdminMenu.focusNextBoss", t);
+    private static int colorOf(char pixel) {
+        switch (pixel) {
+            case 'K': return 0xFF1A0808;
+            case 'C': return 0xFFFFF59D;
+            case 'H': return 0xFFFFCA28;
+            case 'W': return 0xFFFFF8E1;
+            case 'S': return 0xFFE0D2B8;
+            case 'R': return 0xFFFF1744;
+            default: return 0;
         }
+    }
+
+    private static void focusNext() throws Exception {
+        Object myChar = mGetMyChar.invoke(null);
+        Object myPet = fMyPet.get(null);
+        int myId = fCharId.getInt(myChar);
+        xfi1 chars = (xfi1) fMapChars.get(null);
+        if (chars == null) return;
+        ArrayList<Object> bosses = new ArrayList<Object>();
+        for (int i = 0; i < chars.size(); i++) {
+            Object ch = chars.elementAt(i);
+            if (ch == null || ch == myChar || ch == myPet) continue;
+            int id = fCharId.getInt(ch);
+            if (id >= 0 || id == -myId) continue;
+            int status = fCharStatus.getInt(ch);
+            if (fCharHp.getLong(ch) <= 0L || status == 5 || status == 14) continue;
+            bosses.add(ch);
+        }
+        if (bosses.isEmpty()) return;
+        lastIndex = (lastIndex + 1) % bosses.size();
+        Object target = bosses.get(lastIndex);
+        mFocusChar.invoke(myChar, target);
+        fCharFocus.set(myChar, target);
+        fMobFocus.set(myChar, null);
+        fNpcFocus.set(myChar, null);
+        fCharManualFocus.setBoolean(null, true);
+        fCharFocusLockUntil.setLong(myChar, (Long) mSysTime.invoke(null) + FOCUS_LOCK_MS);
     }
 
     private FocusBossButton() {}

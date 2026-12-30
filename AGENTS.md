@@ -33,7 +33,7 @@ There is no automated test, linter or formatter. Verify a change by building it 
 - `j2me_src/` compiles with `-source 1.3`: no generics, annotations, enhanced `for`, autoboxing or `String.format`.
 - Obfuscated members are overloaded by type. One class can have many fields named `x3u4`, so identify a member by owner, name and descriptor.
 - J2ME mod code reaches game members through `mod/XAccess`, generated from the binding lists in `tools/j2me/J2meLowerAndBridge.java`. Add a binding there first; the build fails if it does not match the game.
-- `scripts/build_apk.ps1` expects exactly 59 mod classes. Update both counts when adding or removing a class, including inner classes.
+- `scripts/build_apk.ps1` expects exactly 66 mod classes. Update both counts when adding or removing a class, including inner classes.
 - The version is written in `mod_src/mod/core/AutoUpdater.java` and twice in `scripts/repack_j2me.py`. Change all three together.
 
 Commit messages and pull requests are in Vietnamese. Keep type, scope and identifiers in English.

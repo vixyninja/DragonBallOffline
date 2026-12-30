@@ -51,8 +51,8 @@ $realCls = $allCls | Where-Object {
 } | ForEach-Object { $_.FullName }
 
 Write-Host "Real classes for classes22.dex: $($realCls.Count)"
-if ($realCls.Count -ne 59) {
-    throw "Expected exactly 59 real classes (excluding stubs), got $($realCls.Count)."
+if ($realCls.Count -ne 66) {
+    throw "Expected exactly 66 real classes (excluding stubs), got $($realCls.Count)."
 }
 
 if (Test-Path $Dex22Out) { Remove-Item -Recurse -Force $Dex22Out }
@@ -64,7 +64,7 @@ if ($LASTEXITCODE -ne 0) { throw "d8 failed ($LASTEXITCODE)" }
 $dexDump = & (Join-Path $BuildTools "dexdump.exe") -f (Join-Path $Dex22Out "classes.dex")
 if ($LASTEXITCODE -ne 0) { throw "dexdump failed ($LASTEXITCODE)" }
 $clsDesc = $dexDump | Select-String "Class descriptor"
-if ($clsDesc.Count -ne 59) { throw "Expected 59 classes in dex, got $($clsDesc.Count)" }
+if ($clsDesc.Count -ne 66) { throw "Expected 66 classes in dex, got $($clsDesc.Count)" }
 $stubsInDex = $clsDesc | Where-Object { $_ -match "'Lx/|TextBoy|CanvasWrapper|FpsCountes|Layer;|ContextHolder|MicroActivity|SettingsActivitz" }
 if ($stubsInDex) { throw "Stub classes leaked into classes22.dex!" }
 

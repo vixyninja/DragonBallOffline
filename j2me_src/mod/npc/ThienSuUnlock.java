@@ -2,23 +2,14 @@ package mod.npc;
 
 import mod.XAccess;
 import mod.core.PlayerSave;
+import mod.item.Bag;
 
 public final class ThienSuUnlock {
-    private static int ticks = 0;       // Lx/x7cd;.xyhq:[Lx/xe73; // Lx/x7cd;.x102:I
+    private static final int FIRST_ITEM_ID = 1048;
+    private static final int LAST_ITEM_ID = 1062;
+    private static final int UNLOCK_BIT = 2;
 
-    private static boolean hasThienSuItem(Object[] arr) {
-        if (arr == null) return false;
-        for (int i = 0; i < arr.length; i++) {
-            Object it = arr[i];
-            if (it == null) continue;
-            try {
-                if (XAccess.callItemIsNull(it)) continue;
-                    int id = XAccess.getItemId(it);
-                if (id >= 1048 && id <= 1062) return true;
-            } catch (Throwable ignored) {}
-        }
-        return false;
-    }
+    private static int ticks = 0;
 
     public static void sync() {
         ticks++;
@@ -26,18 +17,21 @@ public final class ThienSuUnlock {
         try {
             Object player = PlayerSave.getPlayer();
             if (player == null) return;
-            boolean has = false;
-            if (hasThienSuItem((Object[]) XAccess.getPlayerBody(player))) {
-                has = true;
-            } else if (hasThienSuItem((Object[]) XAccess.getPlayerBag(player))) {
-                has = true;
-            }
+            boolean unlocked = hasThienSuItem(XAccess.getPlayerBody(player)) || hasThienSuItem(XAccess.getPlayerBag(player));
             int mask = XAccess.getPlayerUnlockMask(player);
-            int next = has ? (mask | 2) : (mask & ~2);
-            if (next != mask) {
-                XAccess.setPlayerUnlockMask(player, next);
-            }
+            int next = unlocked ? (mask | UNLOCK_BIT) : (mask & ~UNLOCK_BIT);
+            if (next != mask) XAccess.setPlayerUnlockMask(player, next);
         } catch (Throwable ignored) {}
+    }
+
+    private static boolean hasThienSuItem(Object[] items) throws Exception {
+        if (items == null) return false;
+        for (int i = 0; i < items.length; i++) {
+            if (Bag.isEmpty(items[i])) continue;
+            int id = XAccess.getItemId(items[i]);
+            if (id >= FIRST_ITEM_ID && id <= LAST_ITEM_ID) return true;
+        }
+        return false;
     }
 
     private ThienSuUnlock() {}

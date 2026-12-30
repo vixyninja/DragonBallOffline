@@ -53,6 +53,7 @@ public final class GameRefs {
     public static final Field fShopItemGem = field("Lx/xo5j;->x652:I");
     public static final Field fShopItemOptions = field("Lx/xo5j;->x3u4:[Lx/x5x9;");
     public static final Class<?> cShopItem = type("x.xo5j");
+    public static final Constructor<?> ctorShopItem = constructor("Lx/xo5j;-><init>()V");
 
     public static final Field fMyCharShop = field("Lx/xyhq;->x3u4:[[Lx/xo5j;");
     public static final Field fMyCharItemTime = field("Lx/xyhq;->x3u4:Ljava/util/Vector;");
@@ -133,6 +134,7 @@ public final class GameRefs {
     public static final Field fTopInfo = field("Lx/xorn;->xvkd:Ljava/lang/String;");
     public static final Field fTopInfo2 = field("Lx/xorn;->xyhq:Ljava/lang/String;");
     public static final Class<?> cTopRow = type("x.xorn");
+    public static final Constructor<?> ctorTopRow = constructor("Lx/xorn;-><init>()V");
 
     public static final Field fParts = field("Lx/x1at;->x3u4:[Lx/xzkv;");
     public static final Field fGameScr = field("Lx/x1at;->x3u4:Lx/x1at;");

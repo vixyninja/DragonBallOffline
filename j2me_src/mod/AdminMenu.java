@@ -106,6 +106,7 @@ public final class AdminMenu {
     private static final boolean[] OSIN_IS_GEM = {true, true, false};
     private static final long[] OSIN_COSTS = {10L, 10L, 500000L};
     private static final int OSIN_BUFF_DURATION_MS = 600000;
+    private static int gameTickCount = 0;
     private static int osinBuffTick = 0;
 
     // NPC Ký gửi (xb73) - add level-2 buffs (1150-1153) + Bánh tét (752) & Bánh chưng (753)
@@ -556,7 +557,14 @@ public final class AdminMenu {
         }
     }
 
-    public static void onTick() {
+    public static void onGameTick() {
+        gameTickCount++;
+        if (gameTickCount >= 40 && (gameTickCount & 1) == 0) {
+            onTick();
+        }
+    }
+
+    private static void onTick() {
         try {
             
             if (false || false || false) return;

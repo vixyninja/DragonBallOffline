@@ -469,12 +469,6 @@ public class J2meLowerAndBridge {
                                 }
                                 super.visitMethodInsn(opcode, owner, mname, mdesc, itf);
                             }
-                            public void visitInsn(int opcode) {
-                                if (clsName.equals("x/xjcx") && name.equals("xvkd") && desc.equals("()V") && opcode == Opcodes.RETURN) {
-                                    super.visitMethodInsn(Opcodes.INVOKESTATIC, "mod/J2meBridge", "onGameTick", "()V", false);
-                                }
-                                super.visitInsn(opcode);
-                            }
                         };
                     }
                 };

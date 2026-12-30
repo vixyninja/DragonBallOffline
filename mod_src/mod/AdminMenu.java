@@ -1,5 +1,6 @@
 package mod;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
 import java.lang.reflect.Constructor;
@@ -12,6 +13,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Vector;
+import javax.microedition.util.ContextHolder;
 import x.x5j3;
 import x.xab6;
 import x.xav5;
@@ -100,6 +102,7 @@ public final class AdminMenu {
     private static final boolean[] OSIN_IS_GEM = {true, true, false};
     private static final long[] OSIN_COSTS = {10L, 10L, 500000L};
     private static final int OSIN_BUFF_DURATION_MS = 600000;
+    private static int gameTickCount = 0;
     private static int osinBuffTick = 0;
 
     // NPC Ký gửi (xb73) - add level-2 buffs (1150-1153) + Bánh tét (752) & Bánh chưng (753)
@@ -1167,7 +1170,20 @@ public final class AdminMenu {
         }
     }
 
-    public static void onTick() {
+    public static void onGameTick() {
+        gameTickCount++;
+        if (gameTickCount == 1) {
+            Activity activity = ContextHolder.getActivity();
+            ModLog.installCrashHandler(activity);
+            ModLog.registerLauncherShortcut(activity);
+            AutoUpdater.checkAsync(activity);
+        }
+        if (gameTickCount >= 40 && (gameTickCount & 1) == 0) {
+            onTick();
+        }
+    }
+
+    private static void onTick() {
         try {
             resolve();
             if (fMenu == null || fMenuItems == null || fMenuShow == null) return;
@@ -3577,7 +3593,7 @@ public final class AdminMenu {
 
     private static SharedPreferences getModPrefs() {
         try {
-            Context ctx = javax.microedition.util.ContextHolder.getAppContext();
+            Context ctx = ContextHolder.getAppContext();
             if (ctx != null) {
                 return ctx.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
             }

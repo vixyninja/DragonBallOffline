@@ -15412,6 +15412,245 @@
     return-void
 .end method
 
+.method private pressHotkey(I)Z
+    .registers 5
+
+    const/4 v0, 0x1
+
+    const/16 v1, 0x9
+
+    if-ne p1, v1, :not_tab
+
+    invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Lx/xyhq;->xmrf()V
+
+    return v0
+
+    :not_tab
+    const/16 v1, 0x63
+
+    if-ne p1, v1, :not_c
+
+    const/16 v1, 0xc2
+
+    invoke-static {v1}, Lx/x1at;->useBagItem(I)Z
+
+    move-result v1
+
+    if-nez v1, :used
+
+    const/16 v1, 0xc1
+
+    invoke-static {v1}, Lx/x1at;->useBagItem(I)Z
+
+    move-result v1
+
+    if-nez v1, :used
+
+    const-string v1, "H\u00e0nh trang kh\u00f4ng c\u00f3 Capsule"
+
+    invoke-static {v1}, Lx/xab6;->x3u4(Ljava/lang/String;)V
+
+    :used
+    return v0
+
+    :not_c
+    const/16 v1, 0x72
+
+    if-ne p1, v1, :not_r
+
+    invoke-static {}, Lx/x36u;->x3u4()Lx/x36u;
+
+    move-result-object v1
+
+    const-string v2, ""
+
+    invoke-virtual {v1, v2}, Lx/x36u;->x3u4(Ljava/lang/String;)V
+
+    return v0
+
+    :not_r
+    const/16 v1, 0x20
+
+    if-ne p1, v1, :not_space
+
+    sget-object v1, Lx/xjcx;->x3u4:[Z
+
+    const/16 v2, 0xa
+
+    aput-boolean v0, v1, v2
+
+    return v0
+
+    :not_space
+    const/16 v1, 0x79
+
+    if-ne p1, v1, :not_y
+
+    sget-object v1, Lx/xjcx;->x3u4:[Z
+
+    const/16 v2, 0xb
+
+    aput-boolean v0, v1, v2
+
+    return v0
+
+    :not_y
+    const/16 v1, 0x71
+
+    if-ne p1, v1, :not_q
+
+    invoke-virtual {p0}, Lx/x1at;->x004()Z
+
+    move-result v1
+
+    if-eqz v1, :busy
+
+    invoke-direct {p0}, Lx/x1at;->pickNearestItem()V
+
+    :busy
+    return v0
+
+    :not_q
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method private pickNearestItem()V
+    .registers 9
+
+    invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    const/16 v2, 0x31
+
+    const/4 v3, 0x0
+
+    :next
+    sget-object v4, Lx/x1at;->x4qd:Lx/xfi1;
+
+    invoke-virtual {v4}, Lx/xfi1;->size()I
+
+    move-result v5
+
+    if-ge v3, v5, :searched
+
+    invoke-virtual {v4, v3}, Lx/xfi1;->elementAt(I)Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Lx/xjn4;
+
+    iget v5, v0, Lx/xyhq;->xvkd:I
+
+    iget v6, v4, Lx/xjn4;->x3u4:I
+
+    sub-int/2addr v5, v6
+
+    invoke-static {v5}, Ljava/lang/Math;->abs(I)I
+
+    move-result v5
+
+    iget v6, v0, Lx/xyhq;->xyhq:I
+
+    iget v7, v4, Lx/xjn4;->xvkd:I
+
+    sub-int/2addr v6, v7
+
+    invoke-static {v6}, Ljava/lang/Math;->abs(I)I
+
+    move-result v6
+
+    invoke-static {v5, v6}, Ljava/lang/Math;->max(II)I
+
+    move-result v5
+
+    if-ge v5, v2, :farther
+
+    move v2, v5
+
+    move-object v1, v4
+
+    :farther
+    add-int/lit8 v3, v3, 0x1
+
+    goto :next
+
+    :searched
+    if-eqz v1, :none
+
+    invoke-virtual {v0, v1}, Lx/xyhq;->x3u4(Ljava/lang/Object;)V
+
+    invoke-direct {p0}, Lx/x1at;->x99k()V
+
+    :none
+    return-void
+.end method
+
+.method private static useBagItem(I)Z
+    .registers 7
+
+    invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
+
+    move-result-object v0
+
+    iget-object v0, v0, Lx/xyhq;->x3u4:[Lx/xo5j;
+
+    const/4 v1, 0x0
+
+    :next
+    array-length v2, v0
+
+    if-ge v1, v2, :missing
+
+    aget-object v2, v0, v1
+
+    if-eqz v2, :skip
+
+    iget v3, v2, Lx/xo5j;->x004:I
+
+    if-lez v3, :skip
+
+    iget-object v2, v2, Lx/xo5j;->x3u4:Lx/xkok;
+
+    iget-short v2, v2, Lx/xkok;->x3u4:S
+
+    if-ne v2, p0, :skip
+
+    invoke-static {}, Lx/x3l5;->x3u4()Lx/x3l5;
+
+    move-result-object v0
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x1
+
+    int-to-byte v4, v1
+
+    const/4 v5, -0x1
+
+    invoke-virtual {v0, v2, v3, v4, v5}, Lx/x3l5;->x3u4(BBBS)V
+
+    return v3
+
+    :skip
+    add-int/lit8 v1, v1, 0x1
+
+    goto :next
+
+    :missing
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
 .method private continueAutoAttack()V
     .registers 5
 
@@ -17412,6 +17651,21 @@
 
     if-nez v1, :cond_122b
 
+    iget-object v1, v0, Lx/x1at;->x3u4:Lx/x9io;
+
+    if-nez v1, :hotkey_done
+
+    sget v1, Lx/xjcx;->xt2k:I
+
+    invoke-direct {v0, v1}, Lx/x1at;->pressHotkey(I)Z
+
+    move-result v1
+
+    if-eqz v1, :hotkey_done
+
+    sput v7, Lx/xjcx;->xt2k:I
+
+    :hotkey_done
     sget-object v1, Lx/xjcx;->x3u4:[Z
 
     aget-boolean v1, v1, v9

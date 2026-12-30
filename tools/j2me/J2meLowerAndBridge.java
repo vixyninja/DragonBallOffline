@@ -212,6 +212,9 @@ public class J2meLowerAndBridge {
         f("CharActive", "x/xyhq", "x4qd", "Z", false, false, "Z");
         f("CharHp", "x/xyhq", "xyhq", "J", false, true, "J");
         f("CharMaxHp", "x/xyhq", "x004", "J", false, true, "J");
+        f("CharSkillId", "x/xyhq", "x4j7", "I", false, false, "I");
+        f("CharSkillPaint", "x/xyhq", "x3u4", "Lx/x430;", false, false, "Ljava/lang/Object;");
+        f("CharBubble", "x/xyhq", "x3u4", "Lx/xpwz;", false, true, "Ljava/lang/Object;");
         f("CharMp", "x/xyhq", "xvkd", "J", false, true, "J");
         f("CharMaxMp", "x/xyhq", "x4qd", "J", false, true, "J");
         f("MyCharDmg", "x/xyhq", "xz82", "J", false, true, "J");
@@ -303,6 +306,7 @@ public class J2meLowerAndBridge {
         f("BCurrX", "x/xzs3", "x9oi", "I", false, false, "I");
         f("BCurrY", "x/xzs3", "xkmf", "I", false, false, "I");
         f("BMaxHp", "x/xzs3", "x3u4", "J", false, true, "J");
+        f("BScript", "x/xzs3", "x3u4", "[Ljava/lang/String;", false, false, "[Ljava/lang/String;");
         f("BDmg", "x/xzs3", "xaqf", "I", false, true, "I");
         f("BFlagXfxq", "x/xzs3", "xfxq", "Z", false, true, "Z");
         f("BHpXf2c", "x/xzs3", "xf2c", "J", false, true, "J");

@@ -49712,6 +49712,10 @@
     move-result-object v0
 
     :goto_283
+    invoke-static {p0, v0}, Lmod/SmartBotAI;->bossDeathLines(Ljava/lang/Object;[Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object v0
+
     if-eqz v2, :cond_29c
 
     array-length v1, v0

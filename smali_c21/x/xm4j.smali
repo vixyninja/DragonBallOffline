@@ -7617,7 +7617,7 @@
 
     if-ne v1, v2, :cond_88
 
-    invoke-static {}, Lmod/AdminMenu;->isChilledBossAlive()Z
+    invoke-static {}, Lmod/boss/ChilledBoss;->isAlive()Z
 
     move-result v1
 
@@ -16605,7 +16605,7 @@
 
     if-ne v13, v14, :cond_9b
 
-    invoke-static {}, Lmod/AdminMenu;->isChilledBossAlive()Z
+    invoke-static {}, Lmod/boss/ChilledBoss;->isAlive()Z
 
     move-result v13
 
@@ -31335,7 +31335,7 @@
 
     if-ne p0, v1, :cond_bh_cumber
 
-    invoke-static {}, Lmod/AdminMenu;->isBabyBossAlive()Z
+    invoke-static {}, Lmod/boss/BabyBoss;->isAlive()Z
 
     move-result v1
 
@@ -61175,7 +61175,7 @@
 
     if-ne p0, v2, :cond_baby_skip
 
-    invoke-static {}, Lmod/AdminMenu;->isBabyBossAlive()Z
+    invoke-static {}, Lmod/boss/BabyBoss;->isAlive()Z
 
     move-result v2
 

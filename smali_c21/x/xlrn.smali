@@ -3353,7 +3353,7 @@
 
     if-ne v6, v8, :cond_not_disable_cheat
 
-    invoke-static {}, Lmod/AdminMenu;->openDisableCheatConfirm()V
+    invoke-static {}, Lmod/menu/AdminMenu;->openDisableCheatConfirm()V
 
     goto/16 :goto_2f2
 

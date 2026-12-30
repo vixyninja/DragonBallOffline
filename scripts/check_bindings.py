@@ -11,6 +11,9 @@ PRIMITIVES = {
 }
 JAVA_LANG = {"String", "Object", "Class"}
 CALL = re.compile(r"\b(?:(\w+)\.getDeclaredConstructor|(findField|findMethod))\(")
+GAME_REF = re.compile(r"\b(\w+) = (?:field|method|constructor)\(\"([^\"]+)\"\)")
+GAME_TYPE = re.compile(r"\btype\(\"([\w.]+)\"\)")
+NULL_TARGET = re.compile(r"\b(\w+)\.(?:get\w*|set\w*|invoke)\(null\b")
 CLASS_VAR = re.compile(r"\b(\w+)\s*=\s*Class\.forName\(\s*\"([^\"]+)\"")
 MEMBER = re.compile(r"^\.(?:field|method) (.*)$", re.M)
 
@@ -82,11 +85,47 @@ def wanted_member(match, args, resolve):
     return owner, args[3] == "true", name, [resolve(p) for p in args[4:]], resolve(args[2])
 
 
+def java_files():
+    paths = [os.path.join(folder, name) for folder, _, names in os.walk(MOD_DIR) for name in names]
+    return sorted(os.path.relpath(p, MOD_DIR) for p in paths if p.endswith(".java"))
+
+
+def null_target_refs():
+    names = set()
+    for fname in java_files():
+        with open(os.path.join(MOD_DIR, fname), encoding="utf-8") as f:
+            names.update(NULL_TARGET.findall(f.read()))
+    return names
+
+
+def check_game_refs(source, need_static, cache):
+    refs = [(m, m.group(2), *m.group(2).split("->"), m.group(1) in need_static) for m in GAME_REF.finditer(source)]
+    refs += [(m, m.group(1), runtime_descriptor(m.group(1)), None, False) for m in GAME_TYPE.finditer(source)]
+    for match, ref, owner, signature, static in refs:
+        members = load_members(owner, cache)
+        line = source.count(chr(10), 0, match.start()) + 1
+        if members is None:
+            yield line, ref, None
+        elif signature is None:
+            yield line, ref, True
+        else:
+            yield line, ("static " if static else "") + ref, (True, signature) in members or (
+                not static and (False, signature) in members)
+
+
 def main():
     cache, missing, unchecked, found = {}, [], [], 0
-    for fname in sorted(os.listdir(MOD_DIR)):
+    need_static = null_target_refs()
+    for fname in java_files():
         with open(os.path.join(MOD_DIR, fname), encoding="utf-8") as f:
             source = f.read()
+        for line, ref, known in check_game_refs(source, need_static, cache):
+            if known:
+                found += 1
+            elif known is None:
+                unchecked.append(f"{fname}:{line} {ref} is not in smali_c21")
+            else:
+                missing.append(f"{fname}:{line} {ref}")
         imports = {n.rsplit(".", 1)[-1]: n for n in re.findall(r"^import ([\w.]+);", source, re.M)}
         variables = {}
         for var, name in CLASS_VAR.findall(source):

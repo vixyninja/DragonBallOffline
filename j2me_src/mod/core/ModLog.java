@@ -1,4 +1,4 @@
-package mod;
+package mod.core;
 
 public final class ModLog {
     private static final int MAX_LINES = 80;

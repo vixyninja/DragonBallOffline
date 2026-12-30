@@ -20,7 +20,7 @@ public class TextBox extends TextBoy {
     @Override
     public String getString() {
         String s = super.getString();
-        if (mod.AdminMenu.handleChatMapCommand(s)) {
+        if (mod.map.MapTeleport.handleChat(s)) {
             return "";
         }
         return s;

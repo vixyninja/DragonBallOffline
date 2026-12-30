@@ -53206,7 +53206,7 @@
 
     move-result-wide v3
 
-    invoke-static {v1, p3, v3, v4}, Lmod/AdminMenu;->onBlackFlagBotDied(IIJ)V
+    invoke-static {v1, p3, v3, v4}, Lmod/bot/BlackFlagBots;->onDied(IIJ)V
 
     const-wide/16 v3, 0x0
 
@@ -68197,7 +68197,7 @@
 
     if-ne p3, v0, :cond_no_bf_spawn
 
-    invoke-static {}, Lmod/AdminMenu;->rollBlackFlag60()Z
+    invoke-static {}, Lmod/bot/BlackFlagBots;->rollFlag()Z
 
     move-result v0
 
@@ -70213,7 +70213,7 @@
 
     sget v1, Lx/x2qg;->xz82:I
 
-    invoke-static {v1, v4, v5}, Lmod/CostumeEffectManager;->tick(IJ)V
+    invoke-static {v1, v4, v5}, Lmod/item/CostumeEffects;->tick(IJ)V
 
     sget-object v0, Lx/xle6;->x3u4:Lx/x6qt;
 
@@ -70221,7 +70221,7 @@
 
     invoke-static {v1, v4, v5}, Lmod/SmartBotAI;->tick(IJ)V
 
-    invoke-static {v1, v4, v5}, Lmod/AdminMenu;->pollReadyPvpDuel(IJ)I
+    invoke-static {v1, v4, v5}, Lmod/bot/PvpDuels;->pollReady(IJ)I
 
     move-result v1
 
@@ -70233,7 +70233,7 @@
     return-void
 
     :cond_duel_active
-    invoke-static {}, Lmod/AdminMenu;->clearPendingPvpDuel()V
+    invoke-static {}, Lmod/bot/PvpDuels;->clear()V
     sget v1, Lx/x2qg;->xz82:I
 
     iget v2, v0, Lx/x6qt;->xvkd:I
@@ -94295,7 +94295,7 @@
 
     move-result-wide v4
 
-    invoke-static {v2, v3, v4, v5}, Lmod/AdminMenu;->onBlackFlagBotDied(IIJ)V
+    invoke-static {v2, v3, v4, v5}, Lmod/bot/BlackFlagBots;->onDied(IIJ)V
 
     const-wide/16 v4, 0x0
 
@@ -109193,7 +109193,7 @@
 
     sget v0, Lx/x2qg;->xz82:I
 
-    invoke-static {p0, v0, p1, p2}, Lmod/AdminMenu;->queuePvpDuel(IIJ)V
+    invoke-static {p0, v0, p1, p2}, Lmod/bot/PvpDuels;->queue(IIJ)V
 
     :cond_ret
     return-void
@@ -109204,7 +109204,7 @@
 
     sget v0, Lx/x2qg;->xz82:I
 
-    invoke-static {v0, p0, p1}, Lmod/AdminMenu;->pollReadyBlackFlagBotId(IJ)I
+    invoke-static {v0, p0, p1}, Lmod/bot/BlackFlagBots;->pollReady(IJ)I
 
     move-result v0
 
@@ -109230,7 +109230,7 @@
 
     if-eqz v4, :cond_done
 
-    invoke-static {}, Lmod/AdminMenu;->isReadyBlackFlagBotRevive()Z
+    invoke-static {}, Lmod/bot/BlackFlagBots;->isReadyToRevive()Z
 
     move-result v5
 

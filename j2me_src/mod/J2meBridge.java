@@ -2,6 +2,7 @@ package mod;
 
 import java.io.InputStream;
 import javax.microedition.lcdui.TextBox;
+import mod.map.MapTeleport;
 
 public final class J2meBridge {
     private static volatile int quarterUnits = 4;
@@ -79,7 +80,7 @@ public final class J2meBridge {
             return "";
         }
         String s = tb.getString();
-        if (AdminMenu.handleChatMapCommand(s)) {
+        if (MapTeleport.handleChat(s)) {
             return "";
         }
         return s;
@@ -90,7 +91,7 @@ public final class J2meBridge {
             return "";
         }
         String s = XAccess.callTfGetText(tf);
-        if (AdminMenu.handleChatMapCommand(s)) {
+        if (MapTeleport.handleChat(s)) {
             return "";
         }
         return s;

@@ -24,6 +24,7 @@ Bản mới nhất nằm trên cùng.
 - Buff đồ ăn và bánh cộng dồn chỉ số mãi không dừng.
 - Hiệu ứng cải trang Xên, Mabư và nút Focus Boss nhắm trúng đệ tử của mình.
 - Số ngọc trên màn hình không cập nhật sau khi mua đồ hoặc chơi mini game.
+- Cải trang có hạn không hết hạn và Rương Gỗ không mở được khi có mạng.
 
 ## 1.0.32 - 2026-12-29
 

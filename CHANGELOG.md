@@ -6,6 +6,7 @@ Bản mới nhất nằm trên cùng.
 
 ### Thay đổi
 
+- Bot không còn thi nhau tung chiêu lớn lúc boss gần chết: hai chiêu cách nhau ít nhất 18 giây nên câu hét cũng thưa hơn.
 - Quái vùng băng tuyết còn 350–500 nghìn HP, trước là 1,35–1,5 triệu.
 - Mặc đủ 5 món Thần Linh thì quái rơi đồ ăn: 10% ở vùng băng tuyết, 5% ở map khác. Trước chỉ có 1% ở vùng băng tuyết.
 - Đồ kích hoạt rơi 1,5%, trước là 0,83%.

@@ -36,6 +36,9 @@ if ($AssembleSmali) {
 if (Test-Path $ModClasses) { Remove-Item -Recurse -Force $ModClasses }
 New-Item -ItemType Directory -Force -Path $ModClasses | Out-Null
 
+python (Join-Path $PSScriptRoot "check_bindings.py")
+if ($LASTEXITCODE -ne 0) { throw "check_bindings.py failed ($LASTEXITCODE)" }
+
 $srcFiles = Get-ChildItem -Path (Join-Path $RepoRoot "mod_src") -Recurse -Filter "*.java" | ForEach-Object { $_.FullName }
 Write-Host "Compiling $($srcFiles.Count) Java files..."
 & $Javac --release 8 -encoding UTF-8 -cp $AndroidJar -d $ModClasses $srcFiles
@@ -48,8 +51,8 @@ $realCls = $allCls | Where-Object {
 } | ForEach-Object { $_.FullName }
 
 Write-Host "Real classes for classes22.dex: $($realCls.Count)"
-if ($realCls.Count -ne 31) {
-    throw "Expected exactly 31 real classes (excluding stubs), got $($realCls.Count)."
+if ($realCls.Count -ne 66) {
+    throw "Expected exactly 66 real classes (excluding stubs), got $($realCls.Count)."
 }
 
 if (Test-Path $Dex22Out) { Remove-Item -Recurse -Force $Dex22Out }
@@ -61,8 +64,8 @@ if ($LASTEXITCODE -ne 0) { throw "d8 failed ($LASTEXITCODE)" }
 $dexDump = & (Join-Path $BuildTools "dexdump.exe") -f (Join-Path $Dex22Out "classes.dex")
 if ($LASTEXITCODE -ne 0) { throw "dexdump failed ($LASTEXITCODE)" }
 $clsDesc = $dexDump | Select-String "Class descriptor"
-if ($clsDesc.Count -ne 31) { throw "Expected 31 classes in dex, got $($clsDesc.Count)" }
-$stubsInDex = $clsDesc | Where-Object { $_ -match "'Lx/|TextBoy|CanvasWrapper|FpsCountes|Layer;|ContextHolder|SettingsActivitz" }
+if ($clsDesc.Count -ne 66) { throw "Expected 66 classes in dex, got $($clsDesc.Count)" }
+$stubsInDex = $clsDesc | Where-Object { $_ -match "'Lx/|TextBoy|CanvasWrapper|FpsCountes|Layer;|ContextHolder|MicroActivity|SettingsActivitz" }
 if ($stubsInDex) { throw "Stub classes leaked into classes22.dex!" }
 
 Copy-Item -Force (Join-Path $Dex22Out "classes.dex") (Join-Path $RepoRoot "patched_dex\classes22.dex")

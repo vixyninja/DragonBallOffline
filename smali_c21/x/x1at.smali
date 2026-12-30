@@ -16466,7 +16466,7 @@
     sput-boolean v7, Lx/xjcx;->xv4z:Z
 
     :cond_248
-    invoke-static {}, Lmod/AdminMenu;->handleFocusBossNativeTouch()V
+    invoke-static {}, Lmod/boss/FocusBossButton;->handleTouch()V
 
     sget v1, Lx/x1at;->x43l:I
 
@@ -27101,7 +27101,7 @@
 
     move-object v1, v2
 
-    invoke-static {v1}, Lmod/AdminMenu;->paintFocusBossNative(Ljava/lang/Object;)V
+    invoke-static {v1}, Lmod/boss/FocusBossButton;->paint(Ljava/lang/Object;)V
 
     sget-boolean v2, Lx/x1at;->x4f0:Z
 

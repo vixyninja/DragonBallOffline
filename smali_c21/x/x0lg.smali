@@ -3432,7 +3432,7 @@
     :pswitch_b69
     const-string v0, "Con c\u1ed1 g\u1eafng theo Tr\u01b0\u1edfng L\u00e3o Guru h\u1ecdc th\u00e0nh t\u00e0i, \u0111\u1eebng lo l\u1eafng cho ta."
 
-    invoke-static {}, Lmod/AdminMenu;->isCheatUnlocked()Z
+    invoke-static {}, Lmod/core/ModPrefs;->isCheatUnlocked()Z
 
     move-result v1
 
@@ -3472,7 +3472,7 @@
     :pswitch_b70
     const-string v0, "Con c\u1ed1 g\u1eafng theo Vua Vegeta h\u1ecdc th\u00e0nh t\u00e0i, \u0111\u1eebng lo l\u1eafng cho ta."
 
-    invoke-static {}, Lmod/AdminMenu;->isCheatUnlocked()Z
+    invoke-static {}, Lmod/core/ModPrefs;->isCheatUnlocked()Z
 
     move-result v1
 
@@ -3512,7 +3512,7 @@
     :pswitch_b77
     const-string v0, "Con c\u1ed1 g\u1eafng theo Quy L\u00e3o Kame h\u1ecdc th\u00e0nh t\u00e0i, \u0111\u1eebng lo l\u1eafng cho ta."
 
-    invoke-static {}, Lmod/AdminMenu;->isCheatUnlocked()Z
+    invoke-static {}, Lmod/core/ModPrefs;->isCheatUnlocked()Z
 
     move-result v1
 

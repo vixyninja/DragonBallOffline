@@ -17,6 +17,7 @@ A mod of the closed-source mobile game Ngọc Rồng Offline 2.0.6, shipped as a
 
 - Check smali and rebuild its dex: `java -jar tools/smali-2.5.2.jar assemble smali_c21 -o patched_dex/classes21_patched.dex`
 - Check the packaging scripts: `python3 -m py_compile scripts/*.py`
+- Check the reflection bindings of the Android mod against the game: `python3 scripts/check_bindings.py`
 - Build the APK: `scripts/build_apk.ps1`. Build the JAR: `scripts/build_j2me.ps1`. Both need Windows, and external SDKs passed as parameters.
 - Build the JAR in CI: the `Build J2ME JAR + JAD` workflow, started by hand. It takes game assets from the latest release APK in the same repository, so it fails in a fork without releases.
 
@@ -26,11 +27,14 @@ There is no automated test, linter or formatter. Verify a change by building it 
 
 - After editing `smali_c21/`, rebuild `patched_dex/classes21_patched.dex` and include it in the same change. The output order varies between runs, so compare disassembled content, not bytes.
 - `mod_src/mod/` and `j2me_src/mod/` are separate ports of the same features. Apply a behavior change to both, or state which one was left out.
+- `ModLoop` starts every feature. The rest is one package per area: `boss`, `bot`, `item`, `map`, `menu` and `npc` hold features, `ui` holds menus, forms and popups, `core` holds shared state. `core` and `ui` import no feature package.
+- Smali calls some mod methods by name. Before renaming a public method, search `smali_c21/x` for its class.
+- On Android, reach game members through `mod/core/GameRefs`. `SmartBotAI` still keeps its own bindings.
 - `j2me_src/` compiles with `-source 1.3`: no generics, annotations, enhanced `for`, autoboxing or `String.format`.
 - Obfuscated members are overloaded by type. One class can have many fields named `x3u4`, so identify a member by owner, name and descriptor.
 - J2ME mod code reaches game members through `mod/XAccess`, generated from the binding lists in `tools/j2me/J2meLowerAndBridge.java`. Add a binding there first; the build fails if it does not match the game.
-- `scripts/build_apk.ps1` expects exactly 31 mod classes. Update both counts when adding or removing a class, including inner classes.
-- The version is written in `mod_src/mod/AutoUpdater.java` and twice in `scripts/repack_j2me.py`. Change all three together.
+- `scripts/build_apk.ps1` expects exactly 66 mod classes. Update both counts when adding or removing a class, including inner classes.
+- The version is written in `mod_src/mod/core/AutoUpdater.java` and twice in `scripts/repack_j2me.py`. Change all three together.
 
 Commit messages and pull requests are in Vietnamese. Keep type, scope and identifiers in English.
 

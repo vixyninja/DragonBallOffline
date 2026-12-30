@@ -18,7 +18,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 public final class AutoUpdater {
-    public static final String REPO = "duykhang020806/DragonBallOffline";
+    public static final String REPO = "vixyninja/DragonBallOffline";
     public static final String CURRENT_VERSION = "v1.0.32";
     private static final String API_URL = "https://api.github.com/repos/" + REPO + "/releases/latest";
     private static volatile boolean checked = false;
@@ -74,7 +74,7 @@ public final class AutoUpdater {
                 return;
             }
 
-            final String body = obj.optString("body", "").trim();
+            final String body = stripMarkdown(obj.optString("body", ""));
             String htmlUrl = obj.optString("html_url", "https://github.com/" + REPO + "/releases/latest");
             String apkUrl = null;
             JSONArray assets = obj.optJSONArray("assets");
@@ -178,6 +178,10 @@ public final class AutoUpdater {
         } catch (NumberFormatException ignored) {
             return !remoteTag.equalsIgnoreCase(localTag);
         }
+    }
+
+    static String stripMarkdown(String text) {
+        return text.replaceAll("(?m)^#+[ \\t]+|\\*\\*|`", "").trim();
     }
 
     private static String stripVersion(String tag) {

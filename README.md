@@ -1,32 +1,154 @@
-# DragonBallOffline
+# Ngọc Rồng Offline Mod
 
-Bản nâng cấp từ **Ngọc Rồng Offline 2.0.6 by Kkrot**, chạy trên máy J2ME và trên PC qua trình giả lập J2ME.
+Bản mod của **Ngọc Rồng Offline 2.0.6 by Kkrot**: thêm boss, map, bot biết nói chuyện, mini game và nhiều tiện ích.
 
-Góp ý lỗi tại: https://tally.so/r/8NGNWx
+> **Chỉ có bản JAR**, chơi trên PC qua giả lập J2ME.
 
-## Tính năng & nâng cấp
+[Có gì mới](CHANGELOG.md) · [Góp ý, báo lỗi](https://tally.so/r/8NGNWx)
 
-- **Nút Focus Boss nhanh:** focus vào boss trong khu nhanh. Tắt sẵn âm thanh, bật sẵn bàn phím ảo.
-- **Map 179 (Phòng thí nghiệm Myuu) & Boss Baby:** gặp **NPC Dr. Myuu** ở Vách núi đen để vào. Boss Baby 3 dạng có rơi đồ Thần Linh, sao pha lê, cải trang Baby và Ngọc Rồng.
-- **Boss Cumber (Hành tinh ngục tù):** điều chỉnh máu và tăng tỉ lệ rơi đồ Thần Linh, Ngọc Rồng.
-- **Boss Chilled (Làng Plant nguyên thủy):** 2 dạng biến hình, rơi vàng và cải trang Chill / Chill cấp 2.
-- **Hệ thống Mini-Boss:** thêm 5 mini-boss mới (**Tiểu đội Pilaf: Pi láp, Mai, Su**, **Raiti**, **Virut**); **Super Broly** có thể xuất hiện tự nhiên không cần kích; **Sói Héc Quyn, Ăn Trộm, Ở Dơ** xuất hiện thường xuyên hơn; danh sách Mini-Boss gộp chung gọn gàng.
-- **Điều chỉnh Boss thế giới:** bỏ skill bom của **Fide Đại Ca**; **Tiểu đội Bojack** chỉ rơi ngọc xanh; **Black Goku** bỏ xuất hiện ở map Nhà Bunma; sắp xếp lại danh sách Boss rõ ràng hơn.
-- **Thời gian ra Boss:** xuất hiện trong 1–5 phút, hồi sinh sau 10 phút khi bị tiêu diệt.
-- **Hirudegarn:** mở vào mọi lúc, giảm sát thương boss.
-- **Bot player & Ký gửi:** tăng sức đánh cho bot săn boss (có cả map Cumber & Baby), điều chỉnh lại chỉ số và số lượng các loại bot player. Cửa hàng ký gửi có thêm item cấp 2.
-- **Shop Ôsin (Hành tinh Bill):** mở lại Shop Ôsin bán item bổ trợ (dùng có hiệu ứng và đếm ngược thời gian).
-- **NPC Lý Tiểu Nương:** xuất hiện ở Đảo Kamê.
-- **NPC Bà Hạt Mít:** thêm mục **Sách Tuyệt Kỹ** tại các map khác (bỏ ở Đảo Kamê), gom các shop bùa vào mục **Cửa hàng Bùa** (1 giờ / 8 giờ / 1 tháng).
-- **Chế đồ Thiên Sứ và NPC Tori Bot:** có 1 món Thiên Sứ trên người (không cần full set Hủy Diệt mới thấy).
-- **Sét Kích Hoạt (SKH):** mở rộng mức sức mạnh và tăng tỉ lệ rơi ở 3 map làng.
-- **Thông báo nhặt đồ:** hiện tên vật phẩm mỗi khi nhặt đồ rơi ra.
-- **Menu mod gọn gàng:** gom nhóm các mục `Boss`, `Linh tinh`, `Menu TNSM`, `Nhiệm vụ`, thêm nút `Lấy item`, chọn đủ 5 loại đệ tử kèm cảnh báo tháo đồ, thêm nút `Tốc độ game` (1x–10x).
-- **Phím tắt & Chat:** bấm **Chat** để mở menu cheat hoặc chat `cheat`; chat `cheat2`, `cheat3`, `cheat4`... để tăng tốc độ game; chat `m<số map>` để dịch chuyển nhanh (vd: `m5` sang Đảo Kamê).
-- **Chế độ chơi:** thêm mô tả rõ 3 chế độ **Dễ / Gốc / Khó** khi tạo nhân vật mới.
-- **Menu cheat an toàn:** menu cheat giờ chỉ có (`Tốc độ game`, `Boss`, `Mini Boss`); chat `xacnhancheat` để mở full toàn bộ menu cheat; cheat đủ rồi thì về gặp NPC ở nhà chọn **Tắt cheat** để trở về menu cheat an toàn (khi tắt cheat sẽ không thể TP thẳng tới Boss).
-- **Bot PK dạo:** chat `"pk ko"`, `"pk"`, `"solo"` để gạ PK, hoặc có tỉ lệ ngẫu nhiên bot tự chạy lại mời bạn PK.
-- **Cải trang Xên & Mabư:** bổ sung hiệu ứng option cho dòng cải trang Xên & Mabư.
-- **Hướng dẫn LAN:** bổ sung mô tả cách chơi mạng LAN.
-- **ĐHVT:** điều chỉnh lại Giải Ngoại hạng ở ĐHVT.
-- **Ăn Trộm:** hạ gục Ăn trộm sẽ nhận được cơn mưa ngọc xanh.
+## Cách chơi
+
+1. Tải một giả lập J2ME, ví dụ [FreeJ2ME-Plus](https://github.com/TASEmulators/freej2me-plus).
+2. Mở file `NgocRongOffline.jar` bằng giả lập.
+3. Chọn **Chơi mới** rồi chọn chế độ:
+   - **Dễ:** x2 TNSM, vàng, ngọc và chỉ số.
+   - **Gốc:** giữ nguyên như game gốc.
+   - **Khó:** giảm một nửa chỉ số, TNSM và phần thưởng.
+
+> Hãy sao lưu save trước khi đổi sang bản JAR khác. Bản cũ có thể không mở được save của bản mới.
+
+### Phím tắt
+
+| Phím | Tác dụng |
+| --- | --- |
+| `Tab` | Đổi mục tiêu |
+| `C` | Dùng Capsule |
+| `R` | Chat |
+| `Space` | Ăn đậu thần |
+| `Y` | Đồng ý lời mời, mở tin nhắn |
+| `Q` | Nhặt đồ gần nhất |
+
+Bấm phím chữ không ăn thì bật chuyển phím bàn phím trong cài đặt của giả lập.
+
+### Lệnh chat
+
+| Lệnh | Tác dụng |
+| --- | --- |
+| `cheat` | Mở menu cheat |
+| `cheat1` đến `cheat10` | Chỉnh tốc độ game |
+| `m5` | Dịch chuyển tới map số 5, xem [danh sách map](#danh-sách-map) |
+| `xacnhancheat` | Mở đầy đủ menu cheat |
+| `pk`, `solo` | Rủ bot gần đó PK |
+
+Muốn tắt menu cheat đầy đủ thì gặp NPC ở nhà, chọn **Tắt cheat**.
+
+### Chơi LAN
+
+Một người mở máy chủ trong game, người còn lại nhập IP của máy đó. Hai máy phải chung mạng.
+
+## Có gì hay
+
+- **Focus Boss:** bấm một nút là chọn được boss trong khu.
+- **Bot:** tự săn boss, tán gẫu, trả lời chat và rủ bạn PK. Bot và boss có chửi tục.
+- **Boss biết nói:** hét tên chiêu đang tung, có câu riêng lúc ra, lúc chết và lúc hạ bạn.
+- **Menu cheat:** tốc độ game, gọi boss, lấy item, đổi đệ tử, thêm vàng và ngọc, bất tử.
+- **Đệ tử:** chọn được đệ thường, Mabư, Uub, Kid Beer, Kid Jiren. Nhớ tháo đồ của đệ trước khi đổi, nếu không sẽ mất.
+- **Cải trang Xên và Mabư:** Xên hút máu xung quanh; Mabư làm chậm, tàng hình và hóa đá.
+- **249 item mới:** có 7 cải trang mặc được là Mị Hoàng Kim, Vua Vegeta, Sơn Tinh, Thủy Tinh, Bill, Champa và Xuka. Phần lớn item còn lại chỉ để sưu tầm.
+- **Đồ Thiên Sứ:** có một món là mở được Tori Bot và chế đồ.
+
+### NPC nên ghé
+
+| NPC | Ở đâu | Có gì |
+| --- | --- | --- |
+| Lý Tiểu Nương | Đảo Kamê (map 5) | Kéo Búa Bao, Con số may mắn, Chọn ai đây |
+| Dr. Myuu | Vách núi đen (map 20) | Đưa đi đánh Boss Baby |
+| Ôsin | Hành tinh Bill (map 154) | Món ăn tăng sức đánh, chí mạng hoặc HP trong 10 phút |
+| Ký gửi | Siêu Thị (map 84) | Luôn có buff cấp 2 và bánh tăng chỉ số |
+| Đại hội võ thuật | Map 52 | Giải Ngoại hạng: 32 người, vô địch được 500 ngọc và 5 đá nâng cấp |
+
+## Boss
+
+Boss bắt đầu ra sau 1–5 phút vào game, chết thì 10 phút sau hồi sinh.
+
+| Boss | Map | HP | Rơi đồ đáng chú ý |
+| --- | --- | --- | --- |
+| Baby, 3 dạng | 179 | 200–500 triệu | Đồ Thần Linh, cải trang Baby, đồ có sao, Ngọc Rồng |
+| Chilled, 2 dạng | 163 | 150–300 triệu | Vàng, cải trang Chilled |
+| Cumber, 2 dạng | 155 | 500 triệu – 1 tỷ | Đồ Thần Linh, Ngọc Rồng |
+| SSJ Broly | 105–110 | 2 tỷ | |
+| Cooler, 2 dạng | 110 | 200–500 triệu | |
+| Black Goku, 2 dạng | 93, 96, 98, 100 | 100–200 triệu | |
+| Võ đài Xên | 103 | 5–60 triệu | |
+| Xên Bọ Hung, 3 dạng | 100 | 30–50 triệu | |
+| Poc, Pic, King Kong | 97–99 | 25 triệu | |
+| Android 13, 14, 15 | 104 | 20 triệu | |
+| Android 19, Dr. Kôrê | 93, 94, 96 | 15 triệu | |
+| Fide Đại Ca, 3 dạng | 80 | 5–15 triệu | |
+| Tiểu đội Bojack | 3–6, 27–30 | 2–10 triệu | Ngọc xanh |
+| Tiểu đội sát thủ | 7–13, 25, 33, 34, 43, 79, 81–83 | 2–5 triệu | |
+| Kuku, Mập Đầu Đinh, Rambo | 68–72 | 0,5–1,5 triệu | |
+
+Ngoài ra còn các mini-boss đi lang thang: Pi láp, Mai, Su, Raiti, Virut, Super Broly, Sói Hẹc Quyn, Ăn Trộm và Ở Dơ.
+
+## Danh sách map
+
+Chat `m` kèm số map để bay tới, ví dụ `m5`.
+
+<details>
+<summary>Xem tất cả map</summary>
+
+**Trái Đất**
+
+- Làng và rừng: `0` Làng Aru, `1` Đồi hoa cúc, `2` Thung lũng tre, `3` Rừng nấm, `4` Rừng xương, `5` Đảo Kamê, `6` Đông Karin, `21` Nhà Gôhan, `24` Trạm tàu vũ trụ, `27` Rừng Bamboo, `28` Rừng dương xỉ, `29` Nam Kamê, `30` Đảo Bulông, `39` Vách núi Aru, `42` Vách núi Aru, `111` Đông Nam Karin
+- Tháp Karin và Thần điện: `45` Thần điện, `46` Tháp Karin, `47` Rừng Karin, `49` Phòng tập thời gian
+- Doanh trại: `53` Tường thành 1, `54` Tầng 3, `55` Tầng 1, `56` Tầng 2, `57` Tầng 4, `58` Tường thành 2, `59` Tường thành 3, `60` Trại độc nhãn 1, `61` Trại độc nhãn 2, `62` Trại độc nhãn 3
+
+**Namếc**
+
+- `7` Làng Mori, `8` Đồi nấm tím, `9` Thị trấn Moori, `10` Thung lũng Namếc, `11` Thung lũng Maima, `12` Vực maima, `13` Đảo Guru, `22` Nhà Moori, `25` Trạm tàu vũ trụ, `31` Núi hoa vàng, `32` Núi hoa tím, `33` Nam Guru, `34` Đông Nam Guru, `40` Vách núi Moori, `43` Vách núi Moori
+
+**Xayda**
+
+- `14` Làng Kakarot, `15` Đồi hoang, `16` Làng Plant, `17` Rừng nguyên sinh, `18` Rừng thông Xayda, `19` Thành phố Vegeta, `20` Vách núi đen, `23` Nhà Broly, `26` Trạm tàu vũ trụ, `35` Rừng cọ, `36` Rừng đá, `37` Thung lũng đen, `38` Bờ vực đen, `41` Vực Plant, `44` Vách núi Kakarot
+
+**Fide và Cooler**
+
+- Nappa: `63` Trại lính Fide, `64` Núi dây leo, `65` Núi cây quỷ, `66` Trại qủy già, `67` Vực chết, `68` Thung lũng Nappa, `69` Vực cấm, `70` Núi Appule, `71` Căn cứ Raspberry, `72` Thung lũng Raspberry, `73` Thung lũng chết, `74` Đồi cây Fide, `75` Khe núi tử thần, `76` Núi đá, `77` Rừng đá
+- Núi khỉ: `79` Núi khỉ đỏ, `80` Núi khỉ vàng, `81` Hang quỷ chim, `82` Núi khỉ đen, `83` Hang khỉ đen
+- Vùng băng tuyết: `105` Cánh đồng tuyết, `106` Rừng tuyết, `107` Núi tuyết, `108` Dòng sông băng, `109` Rừng băng, `110` Hang băng
+
+**Tương lai**
+
+- `92` Thành phố phía đông, `93` Thành phố phía nam, `94` Đảo Balê, `96` Cao nguyên, `97` Thành phố phía bắc, `98` Ngọn núi phía bắc, `99` Thung lũng phía bắc, `100` Thị trấn Ginder, `102` Nhà Bunma, `103` Võ đài Xên bọ hung
+
+**Hành tinh khác**
+
+- Hành tinh ngọc rồng sao đen: `85` Hành tinh M-2, `86` Hành tinh Polaris, `87` Hành tinh Cretaceous, `88` Hành tinh Monmaasu, `89` Hành tinh Rudeeze, `90` Hành tinh Gelbo, `91` Hành tinh Tigere
+- Kaio: `48` Hành tinh Kaio, `50` Thánh địa Kaio
+- Yardart: `131` Hành Tinh Yardart, `132` Hành Tinh Yardart 2, `133` Hành Tinh Yardart 3
+- Potaufeu: `139` Hành tinh Potaufeu, `140` Hang động Potaufeu
+- Bill và Cumber: `154` Hành tinh Bill, `155` Hành tinh ngục tù
+
+**Võ đài**
+
+- `51` Đấu trường, `52` Đại hội võ thuật, `112` Võ đài Hạt Mít, `113` Đại hội võ thuật, `129` Đại hội võ thuật, `145` Võ Đài Siêu Cấp
+
+**Phó bản và sự kiện**
+
+- Phi thuyền Mabư: `114` Cổng phi thuyền, `115` Phòng chờ, `117` Cửa Ải 1, `118` Cửa Ải 2, `119` Cửa Ải 3, `120` Phòng chỉ huy, `127` Cổng phi thuyền, `128` Bụng Mabư
+- Ngũ Hành Sơn: `122` Ngũ Hành Sơn, `123` Ngũ Hành Sơn, `124` Ngũ Hành Sơn
+- Hải tặc: `135` Động hải tặc, `136` Hang Bạch Tuộc, `137` Động kho báu, `138` Cảng hải tặc
+- Con đường rắn độc: `141` Con đường rắn độc, `142` Con đường rắn độc, `143` Con đường rắn độc, `144` Hoang mạc
+- Hirudegarn: `126` Thành phố Santa
+- Bóng tối và băng giá: `146` Tây Karin, `147` Sa mạc, `148` Lâu đài Lychee, `149` Thành phố Santa, `151` Hành tinh bóng tối, `152` Vùng đất băng giá
+- Thánh địa: `156` Tây thánh địa, `157` Đông thánh Địa, `158` Bắc thánh địa, `159` Nam thánh Địa
+- Vùng nguyên thủy: `160` Khu hang động, `161` Bìa rừng nguyên thủy, `162` Rừng nguyên thủy, `163` Làng Plant nguyên thủy
+- Thành cổ: `183` Thành cổ 1, `184` Thành cổ 2, `185` Đấu trường thành cổ
+- Baby: `166` Phòng thí nghiệm Myuu, `179` Phòng thí nghiệm Myuu (map do mod thêm)
+
+**Khác**
+
+- `84` Siêu Thị, `104` Sân sau siêu thị, `153` Lãnh địa Bang Hội, `164` Map riêng tư, `165` Sa mạc hoang vu
+
+</details>

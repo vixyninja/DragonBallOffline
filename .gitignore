@@ -16,3 +16,11 @@ __pycache__/
 MOD_CHANGELOG.md
 SPEC_*.md
 scripts/publish_release.ps1
+
+# Local agent settings and secrets
+.claude/settings.local.json
+CLAUDE.local.md
+.env
+.env.*
+!.env.example
+.DS_Store

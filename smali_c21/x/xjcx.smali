@@ -13023,6 +13023,8 @@
     :cond_669
     sput-boolean v3, Lx/xjcx;->x102:Z
 
+    invoke-static {}, Lmod/ModLoop;->onGameTick()V
+
     return-void
 
     :pswitch_data_66c

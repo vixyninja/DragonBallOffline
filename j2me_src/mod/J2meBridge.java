@@ -2,9 +2,9 @@ package mod;
 
 import java.io.InputStream;
 import javax.microedition.lcdui.TextBox;
+import mod.map.MapTeleport;
 
 public final class J2meBridge {
-    private static int tickCount = 0;
     private static volatile int quarterUnits = 4;
     private static long baseRealMs = System.currentTimeMillis();
     private static long baseGameMs = baseRealMs;
@@ -80,7 +80,7 @@ public final class J2meBridge {
             return "";
         }
         String s = tb.getString();
-        if (AdminMenu.handleChatMapCommand(s)) {
+        if (MapTeleport.handleChat(s)) {
             return "";
         }
         return s;
@@ -91,16 +91,9 @@ public final class J2meBridge {
             return "";
         }
         String s = XAccess.callTfGetText(tf);
-        if (AdminMenu.handleChatMapCommand(s)) {
+        if (MapTeleport.handleChat(s)) {
             return "";
         }
         return s;
-    }
-
-    public static void onGameTick() {
-        tickCount++;
-        if (tickCount >= 40 && (tickCount & 1) == 0) {
-            AdminMenu.onTick();
-        }
     }
 }

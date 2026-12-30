@@ -2,6 +2,12 @@
 
 Bản mới nhất nằm trên cùng.
 
+## Chưa phát hành
+
+### Sửa lỗi
+
+- Ký gửi không bán buff cấp 2 và bánh tăng chỉ số.
+
 ## 1.1.0 - 2026-12-30
 
 ### Thêm

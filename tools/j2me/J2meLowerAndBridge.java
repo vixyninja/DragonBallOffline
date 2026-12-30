@@ -341,14 +341,6 @@ public class J2meLowerAndBridge {
         f("BFlagXaqf", "x/xzs3", "xaqf", "Z", false, false, "Z");
         f("BHpX652", "x/xzs3", "x652", "J", false, false, "J");
 
-        // --- KyGui (x.xb73, x.xns7, x.x6wb) ---
-        f("KyGuiBuffArr", "x/xb73", "x1oh", "[I", true, true, "[I");
-        f("KyGuiListings", "x/xb73", "x3u4", "[Lx/xns7;", true, true, "[Ljava/lang/Object;");
-        f("Xns7Item", "x/xns7", "x3u4", "Lx/xe73;", false, false, "Ljava/lang/Object;");
-        f("Xns7Id", "x/xns7", "x3u4", "I", false, false, "I");
-        m("MakeKyGuiBuff", "x/xb73", "x3u4", "(IIIJ)Lx/xns7;", true, "(IIIJ)Ljava/lang/Object;");
-        m("KyGuiBuffPrice", "x/x6wb", "x3u4", "(I)J", true, "(I)J");
-
         // --- Bots / SmartBotAI (x.xle6, x.x6we, x.xjx9, x.xfgk, x.x6uu, x.x1uf) ---
         f("BotArr", "x/xle6", "x3u4", "[Lx/x6we;", true, false, "[Ljava/lang/Object;");
         f("BotCount", "x/xle6", "x3u4", "I", true, false, "I");
@@ -655,14 +647,6 @@ public class J2meLowerAndBridge {
         mX5.visitInsn(Opcodes.ARETURN);
         mX5.visitMaxs(0, 0);
         mX5.visitEnd();
-
-        MethodVisitor mXns = cw.visitMethod(Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC, "newXns7Array", "(I)[Ljava/lang/Object;", null, null);
-        mXns.visitCode();
-        mXns.visitVarInsn(Opcodes.ILOAD, 0);
-        mXns.visitTypeInsn(Opcodes.ANEWARRAY, "x/xns7");
-        mXns.visitInsn(Opcodes.ARETURN);
-        mXns.visitMaxs(0, 0);
-        mXns.visitEnd();
 
         cw.visitEnd();
         return cw.toByteArray();

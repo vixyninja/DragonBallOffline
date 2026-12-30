@@ -203,11 +203,22 @@
 .end method
 
 .method private static x3u4(Ljava/lang/String;Lx/xkb0;)V
-    .registers 3
+    .registers 4
 
     :try_start_0
     sget-object v0, Ljava/lang/System;->out:Ljava/io/PrintStream;
 
+    sget-object v0, Lx/xjcx;->x3u4:Lx/x9jw;
+
+    if-eqz v0, :cond_panel_ok
+
+    iget-boolean v1, v0, Lx/x9jw;->x3u4:Z
+
+    if-eqz v1, :cond_panel_ok
+
+    invoke-virtual {v0}, Lx/x9jw;->x1dy()V
+
+    :cond_panel_ok
     if-nez p0, :cond_6
 
     const-string p0, ""

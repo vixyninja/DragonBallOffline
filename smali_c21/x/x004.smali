@@ -3171,9 +3171,7 @@
 
     if-nez v0, :cond_c9
 
-    sget-object v0, Lx/xjcx;->x3u4:Lx/xqfu;
-
-    iget-object v0, v0, Lx/xqfu;->x004:Lx/xav5;
+    iget-object v0, p0, Lx/x004;->x3u4:Lx/xav5;
 
     invoke-static {v0}, Lx/xqfu;->x3u4(Lx/xav5;)Z
 
@@ -3185,6 +3183,10 @@
     sget-object v0, Lx/xjcx;->x3u4:[Z
 
     aput-boolean v4, v0, v2
+
+    sput-boolean v4, Lx/xjcx;->xv4z:Z
+
+    sput-boolean v4, Lx/xjcx;->x652:Z
 
     sput v1, Lx/xqfu;->x7p7:I
 

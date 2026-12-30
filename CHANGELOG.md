@@ -15,6 +15,7 @@ Bản mới nhất nằm trên cùng.
 ### Thay đổi
 
 - Chỉ còn bản JAR.
+- Đệ tử hết đậu thần thì tự ăn đậu trong hành trang của sư phụ.
 
 ### Sửa lỗi
 

@@ -12672,7 +12672,17 @@
     return v0
 
     :cond_1f
-    invoke-static {p0}, Lx/xg8h;->x652(Lx/x7cd;)I
+    iget-object v2, p0, Lx/x7cd;->xvkd:[Lx/xe73;
+
+    invoke-static {v2}, Lx/xg8h;->x652([Lx/xe73;)I
+
+    move-result v1
+
+    if-gez v1, :cond_29
+
+    iget-object v2, p0, Lx/x7cd;->x004:[Lx/xe73;
+
+    invoke-static {v2}, Lx/xg8h;->x652([Lx/xe73;)I
 
     move-result v1
 
@@ -12683,8 +12693,6 @@
     return v0
 
     :cond_29
-    iget-object v2, p0, Lx/x7cd;->xvkd:[Lx/xe73;
-
     aget-object v1, v2, v1
 
     iget v2, v1, Lx/xe73;->x3u4:I
@@ -12798,6 +12806,8 @@
     iget v0, p0, Lx/x7cd;->x4c3:I
 
     iput v0, p1, Lx/xyhq;->xma4:I
+
+    invoke-static {p0}, Lx/xe91;->xvkd(Lx/x7cd;)V
 
     iget-object p0, p0, Lx/x7cd;->xvkd:[Lx/xe73;
 
@@ -15900,54 +15910,45 @@
     return v0
 .end method
 
-.method private static x652(Lx/x7cd;)I
-    .registers 5
+.method private static x652([Lx/xe73;)I
+    .registers 4
+
+    const/4 v0, 0x0
+
+    :goto_1
+    array-length v1, p0
+
+    if-lt v0, v1, :cond_6
 
     const/4 v0, -0x1
 
-    if-nez p0, :cond_4
-
     return v0
 
-    :cond_4
-    const/4 v1, 0x0
+    :cond_6
+    aget-object v1, p0, v0
 
-    :goto_5
-    iget-object v2, p0, Lx/x7cd;->xvkd:[Lx/xe73;
+    if-eqz v1, :cond_18
 
-    array-length v2, v2
-
-    if-lt v1, v2, :cond_b
-
-    return v0
-
-    :cond_b
-    iget-object v2, p0, Lx/x7cd;->xvkd:[Lx/xe73;
-
-    aget-object v2, v2, v1
-
-    if-eqz v2, :cond_20
-
-    invoke-virtual {v2}, Lx/xe73;->x3u4()Z
-
-    move-result v3
-
-    if-nez v3, :cond_20
-
-    iget v2, v2, Lx/xe73;->x3u4:I
-
-    invoke-static {v2}, Lx/xbmw;->x3u4(I)I
+    invoke-virtual {v1}, Lx/xe73;->x3u4()Z
 
     move-result v2
 
-    if-ltz v2, :cond_20
+    if-nez v2, :cond_18
 
-    return v1
+    iget v1, v1, Lx/xe73;->x3u4:I
 
-    :cond_20
-    add-int/lit8 v1, v1, 0x1
+    invoke-static {v1}, Lx/xbmw;->x3u4(I)I
 
-    goto :goto_5
+    move-result v1
+
+    if-ltz v1, :cond_18
+
+    return v0
+
+    :cond_18
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_1
 .end method
 
 .method private static x652()V

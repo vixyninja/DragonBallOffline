@@ -61,6 +61,10 @@ public final class J2meBridge {
 
     public static void sleep(long ms) throws InterruptedException {
         if (ms <= 0L) {
+            // The "cheat<n>" chat command encodes a speed change as sleep(-4 * n).
+            if (ms >= -40L && ms <= -4L) {
+                setMultiplierQuarterUnits((int) -ms);
+            }
             return;
         }
         int q = quarterUnits;

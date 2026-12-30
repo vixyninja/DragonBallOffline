@@ -30,35 +30,93 @@ public final class SmartBotAI implements x5j3 {
         "ra đây làm ván nào",
         "đứng đó làm gì, pk ko",
         "giao lưu vài chiêu ko",
-        "solo nhẹ ván ko"
+        "solo nhẹ ván ko",
+        "ngứa tay quá, solo ko",
+        "dám làm ván ko bạn",
+        "nhìn mạnh đấy, thử ko",
+        "ra solo cho vui nè",
+        "đang rảnh, làm ván ko",
+        "thua ko được khóc nha",
+        "nhìn mặt là biết gà rồi",
+        "solo ko hay sợ",
+        "đứng im cho đánh nè gà",
+        "trẻ trâu ra đây solo",
+        "nhường 1 tay cũng thắng",
+        "đồ xịn mà đánh như gà",
+        "ê thằng gà, solo ko"
     };
 
     private static final String[] ACCEPT_REQ_CHATS = {
         "tui nè",
         "solo đi",
         "đây nè bạn",
-        "làm ván luôn"
+        "làm ván luôn",
+        "ok chờ tí tới liền",
+        "chiến thì chiến",
+        "nhẹ tay thôi nha",
+        "được luôn"
     };
 
     private static final String[] EXPIRE_CHATS = {
         "sợ à =))",
         "thôi để lần sau",
         "gà thế",
-        "chán ghê"
+        "chán ghê",
+        "thôi ko ép",
+        "bận thì thôi",
+        "lúc khác nha",
+        "tưởng gan lắm chứ",
+        "né hoài vậy",
+        "chạy lẹ vl",
+        "biết ngay là ko dám",
+        "võ mồm là giỏi",
+        "sợ vãi ra rồi kìa",
+        "nhát như cáy",
+        "sợ vãi đái rồi kìa",
+        "đồ hèn, võ mồm là giỏi"
     };
 
     private static final String[] WIN_CHATS = {
         "gà quá bro =))",
         "còn non lắm",
         "gg nhé",
-        "tập thêm đi bạn"
+        "tập thêm đi bạn",
+        "dễ quá =))",
+        "về luyện thêm rồi gặp lại",
+        "hên thôi à",
+        "suýt thua đấy",
+        "làm ván nữa ko",
+        "trình còi mà cũng solo",
+        "khóc đi, khóc to lên",
+        "xoá game đi bạn",
+        "tưởng gì, hoá ra gà",
+        "đánh bằng chân cũng thắng",
+        "về bú sữa đi em",
+        "quá non quá xanh",
+        "non vcl, về tập đi",
+        "ngu thì chết, bệnh tật gì",
+        "xoá mẹ game đi"
     };
 
     private static final String[] LOSE_CHATS = {
         "mạnh thế",
         "cay thế",
         "ảo thật đấy",
-        "chịu thua luôn"
+        "chịu thua luôn",
+        "đánh gì ghê vậy",
+        "lag quá mà",
+        "để luyện thêm đã",
+        "xin làm đệ được ko",
+        "hôm nay xui thôi",
+        "ăn hên vl",
+        "đồ xịn chứ trình gì",
+        "chơi dơ vl",
+        "cay vl, solo lại",
+        "tại lag thôi nhé",
+        "có ngon cởi đồ ra solo",
+        "đợi đó, bố quay lại",
+        "đm ăn hên thôi",
+        "cay vcl, lại ván nữa"
     };
 
     private static final String[] BOSS_BEG_CHATS = {
@@ -66,14 +124,22 @@ public final class SmartBotAI implements x5j3 {
         "tha",
         "xin đợt này",
         "nhường con này đi",
-        "cho a xin đợt này"
+        "cho a xin đợt này",
+        "để tui con này nha",
+        "ai cũng có phần mà",
+        "canh nãy giờ rồi á",
+        "đừng ks nha mấy ông"
     };
 
     private static final String[] BOSS_ULT_CHATS = {
         "xin nhé",
         "a xin",
         "a xin con này",
-        "ăn trọn nhé"
+        "ăn trọn nhé",
+        "né ra né ra",
+        "tới công chuyện luôn",
+        "đỡ nè",
+        "hết máu chưa"
     };
 
     private static final String[] BOSS_LOOT_DONE_CHATS = {
@@ -81,16 +147,626 @@ public final class SmartBotAI implements x5j3 {
         "có cửa ko",
         "ngon",
         "tạm ổn",
-        "cảm ơn nhé"
+        "cảm ơn nhé",
+        "hên ghê",
+        "ko uổng công",
+        "lụm lẹ",
+        "đi con khác thôi"
     };
 
     private static final String[] BOSS_SKIP_LOOT_CHATS = {
         "đồ cùi thế",
         "rác quá",
         "chả có gì",
-        "thôi bỏ đi"
+        "thôi bỏ đi",
+        "phí đậu quá",
+        "nghèo vẫn hoàn nghèo",
+        "lần nào cũng vậy",
+        "đi săn con khác"
     };
 
+    private static final String[] AMBIENT_CHATS = {
+        "ai có đậu thần cho xin",
+        "đang chờ bang gọi đi doanh trại",
+        "tối nay săn boss ko",
+        "kiếm ngọc rồng hoài ko đủ",
+        "hết đậu thần rồi",
+        "ai có ngọc 3 sao ko",
+        "đợi capsule tí",
+        "mới từ Namếc về nè",
+        "đệ tử tui lại lười đánh rồi",
+        "ước rồng thần gì giờ ta",
+        "đi Tương Lai ko ae",
+        "Bà Hạt Mít lại ép xịt đồ tui rồi",
+        "học Kaioken tốn tiềm năng ghê",
+        "có ai thấy Broly đâu ko",
+        "ghé Santa coi cải trang tí",
+        "lên Siêu Xayda bao giờ đây"
+    };
+
+    private static final String[] FARM_CHATS = {
+        "quái ra lẹ đi",
+        "cày xuyên đêm luôn",
+        "sắp đủ tiềm năng rồi",
+        "con này trâu thế",
+        "đừng ks nha",
+        "rớt ngọc rồng đi mà",
+        "up chỗ này ngon",
+        "đánh hoài ko rớt gì",
+        "hết KI rồi",
+        "một chưởng một con",
+        "sm lên chậm ghê",
+        "chỗ này của tui nha",
+        "đệ tử đánh phụ cái coi",
+        "thêm vài con nữa đi săn boss"
+    };
+
+    private static final String[] PLAYER_LOW_HP_CHATS = {
+        "ăn đậu kìa bạn",
+        "coi chừng chết á",
+        "máu đỏ rồi kìa",
+        "chạy đi bạn ơi",
+        "né ra hồi máu đi",
+        "sắp nằm rồi kìa =))",
+        "chạy đi gà",
+        "lì đòn vậy, chết giờ"
+    };
+
+    private static final String[] PLAYER_DEAD_CHATS = {
+        "trời ơi chết rồi",
+        "hồi sinh lẹ đi bạn",
+        "tội ghê",
+        "đứng dậy đi bạn ơi",
+        "đã nói coi chừng mà",
+        "gà vl",
+        "nằm đó luôn đi",
+        "chết là vừa",
+        "đánh thế mà cũng đánh",
+        "trình đó mà đòi up",
+        "ngủ ngon nha gà",
+        "sml chưa",
+        "gà vcl",
+        "nằm đó luôn đi thằng gà",
+        "chết là đáng đời",
+        "đánh ngu thì chết thôi",
+        "trình đó mà đòi up, phế vl",
+        "sml chưa con"
+    };
+
+    private static final String[][] BOT_DIALOGUES = {
+        {"up ở đây lâu chưa", "từ sáng giờ rồi", "trâu vậy", "quen rồi =))"},
+        {"tối săn boss ko", "đi, mấy giờ", "tầm 9h", "ok chốt"},
+        {"sm nhiêu rồi", "còn thấp lắm", "ráng cày đi"},
+        {"có đậu dư ko", "còn đúng 1 viên", "thôi giữ đi"},
+        {"mới rớt đồ ngon nè", "gì đó", "đồ cùi =))", "làm mừng hụt"},
+        {"solo ko", "đang bận up", "sợ thì nói"},
+        {"bang ông còn chỗ ko", "còn, vô đi", "để tối vô"},
+        {"qua map khác up ko", "chỗ này được rồi", "ừ vậy ở lại"},
+        {"hôm qua gặp Broly", "rồi sao", "chạy chứ sao =))"},
+        {"ông ks con của tui", "ai nhanh thì được", "chơi kỳ vậy"},
+        {"gom đủ 7 viên ngọc chưa", "mới 3 viên", "cố lên"},
+        {"ước rồng thần gì đó", "đẹp trai nhất vũ trụ", "rồng thần cũng bó tay =))"},
+        {"ê thằng ks", "ks cái đầu mày", "đm trả con quái đây", "trình đâu mà đòi, cút"},
+        {"nhìn cái gì thằng ngu", "nhìn mặt mày ngu vcl", "thích chết à", "vào đây, bố chờ"},
+        {"trình mày bao nhiêu", "đủ đập chết mẹ mày", "mạnh mồm vl", "mồm to hơn trình mày là được"},
+        {"nhìn đồ thằng này kìa =))", "sao, ghen ăn tức ở à", "ve chai còn đéo lấy"},
+        {"hôm qua thằng nào nằm trước", "tại lag", "ừ lag, lag não"},
+        {"cút chỗ khác up", "đất nhà mày à", "ừ đó rồi sao", "ngáo vcl"},
+        {"mày hack à thằng kia", "gà thì đổ tại hack", "óc chó", "chó cắn chó sủa =))"}
+    };
+
+    private static final String[][] REPLY_KEYWORDS = {
+        {"gà", "ga", "gà quá", "noob", "ngu", "cùi", "yếu", "phế", "óc", "non", "rác", "cút", "câm", "trẻ trâu", "tre trau", "blem", "lêu lêu", "sml", "gà vl", "vl", "khóc đi", "blem ko", "óc chó", "ngu vl", "đm", "dm", "vcl", "cc", "đéo", "láo", "chó", "dcm", "đcm"},
+        {"boss", "broly", "săn boss", "fide", "xên", "super broly"},
+        {"xin vàng", "xin đồ", "xin ngọc", "xin đậu", "cho xin", "cho vàng", "cho đồ", "cho ngọc", "xin vang", "xin do", "xin ngoc", "cho vang"},
+        {"sức mạnh", "suc manh", "sm", "cấp mấy", "cap may", "level", "lv"},
+        {"up", "farm", "cày", "cay", "luyện", "luyen", "ở đâu", "o dau", "map nào", "map nao"},
+        {"bye", "pp", "tạm biệt", "tam biet", "đi ngủ", "di ngu", "off", "out"},
+        {"cảm ơn", "cám ơn", "cam on", "thanks", "thank", "tks", "ty"},
+        {"mạnh", "pro", "đỉnh", "ghê", "manh", "dinh", "xinh"},
+        {"hi", "hello", "helo", "alo", "chào", "chao", "xin chào", "hế lô", "ê", "hey"},
+        {"haha", "hihi", "hehe", "kkk", "=))", ":))", "=)", ":)"}
+    };
+
+    private static final String[][] REPLY_CHATS = {
+        {"gà mà gáy to ghê", "thử rồi biết", "chê thì đánh đi", "nói cái đéo gì đấy thằng gà", "mồm to trình nhỏ", "câm mồm lại đi", "cay rồi kìa, khóc đi", "mạnh thì solo, đừng sủa", "về up thêm rồi hẵng chửi", "chửi như con nít cấp 1", "mày soi gương mà nói à", "đm thích solo ko", "ngu mà cứ thích thể hiện", "thằng này thiếu đòn vl"},
+        {"boss giờ đông người giành lắm", "thấy boss nhớ hú nha", "rủ thêm người đi cho chắc", "tui cũng đang canh boss", "con đó trâu lắm, coi chừng"},
+        {"tui còn nghèo hơn bạn", "hết sạch rồi bro", "tự cày đi bạn ơi", "có đâu mà cho =))", "ráng farm đi là có"},
+        {"mới tập chơi thôi à", "đủ xài =))", "còn thua bạn xa", "bí mật", "hỏi chi, solo là biết"},
+        {"up ở đây cũng được nè", "chỗ nào vắng thì up", "qua map cao hơn lên lẹ hơn", "cày đều là mạnh thôi", "rủ bạn up chung cho vui"},
+        {"bye bạn", "pp nha", "mai gặp lại", "ngủ ngon nha", "off sớm vậy"},
+        {"ko có gì", "có gì đâu bạn", "khách sáo ghê", "hihi"},
+        {"quá khen =))", "bạn cũng ghê mà", "bình thường thôi à", "cảm ơn nha", "nói thiệt hả"},
+        {"chào bạn", "hi", "hello nha", "alo nghe nè", "chào, up chung ko", "ê bạn"},
+        {"cười gì đó", "vui dữ ta", "=))", "haha", "có gì vui kể nghe"}
+    };
+
+    private static final String[] QUESTION_CHATS = {
+        "ko biết nữa",
+        "chắc vậy á",
+        "hỏi người khác thử",
+        "để nghĩ đã",
+        "có thể =))",
+        "tui cũng đang thắc mắc"
+    };
+
+    private static final String[] SMALL_TALK_CHATS = {
+        "ừ",
+        "vậy hả",
+        "ghê vậy",
+        "thiệt ko",
+        "nghe cũng được",
+        "ờ ha"
+    };
+
+    private static final String[] TRASH_CHATS = {
+        "ê thằng gà, nhìn cái gì",
+        "đánh ngu vcl",
+        "trình cc gì mà đòi up ở đây",
+        "đồ óc chó giành quái à",
+        "tay to mà đánh như hạch",
+        "cút ra chỗ khác cho tao up",
+        "thằng này mua acc chắc luôn",
+        "ngu như bò mà cứ thích solo",
+        "mặt thì ngu mà mồm thì to",
+        "up cả đời vẫn là phế",
+        "đm lại gặp thằng gà này",
+        "bấm phím bằng chân à thằng ngu",
+        "con quái nó còn khinh mày",
+        "đồ thì cùi, người thì láo",
+        "kêu cả bang mày ra đây tao chấp",
+        "trình này Yamcha còn đập được",
+        "sm có 5 mà bày đặt",
+        "yếu như Saibamen",
+        "đệ tử tao còn đánh hay hơn mày"
+    };
+
+    private static final String[][] BOSS_SKIP_NAMES = {
+        {"baby", "chilled", "sói", "trộm", "dơ", "thỏ", "virut"}
+    };
+
+    private static final String[][] BOSS_KEYWORDS = {
+        {"broly"},
+        {"cumber"},
+        {"fide"},
+        {"cooler"},
+        {"black"},
+        {"xên con"},
+        {"xên", "bọ"},
+        {"android 13", "android 14", "android 15"},
+        {"android 19", "dr.kôrê"},
+        {"king kong", "pic", "poc"},
+        {"kuku"},
+        {"mập đầu"},
+        {"rambo"},
+        {"tiểu đội trưởng"},
+        {"số 4"},
+        {"số 3"},
+        {"saibamen", "số 5", "số 6"},
+        {"số 1", "số 2"},
+        {"bojack"},
+        {"bido", "bujin", "kogu", "zangya"},
+        {"drabura"},
+        {"bui bui"},
+        {"ya côn"},
+        {"kid bư"},
+        {"mabư"},
+        {"bư"},
+        {"xanh lơ"},
+        {"trung", "ninja", "rôbốt"},
+        {"tập", "tân", "chiến", "đội"},
+        {"tàu pảy pảy"},
+        {"pi láp"},
+        {"mai", "su"},
+        {"cađíc", "cađích"},
+        {"nađíc"},
+        {"pôcôlô"},
+        {"thiên xin hăng"},
+        {"jacky chun"},
+        {"gôcu"},
+        {"yamcha"},
+        {"bubbles"},
+        {"karin", "whis", "thượng đế", "thần vũ trụ", "mr.pôpô"},
+        {"đracula", "người vô hình", "bông băng", "sa tăng"},
+        {"liu liu", "xinbatô", "pon put", "chan xư", "cha pa", "raiti", "yajirô"}
+    };
+
+    private static final String[][][] BOSS_CHATS = {
+        {
+            {"KAKAROT!!!", "GRAAAAA!!!", "UOOOOHHH!!!", "KA... KA... ROT... TO!!!"},
+            {"Hahaha! Chỉ có thế thôi à?", "Con sâu này lì đòn đấy", "Đứng dậy! Ta chưa chơi xong!", "Ác quỷ à? Không, ta là ác ma!"},
+            {"Đồ cặn bã! Chết đi!", "Ta sẽ bóp nát sọ ngươi!", "Nhãi ranh, câm mồm!", "Ta giết ngươi trước, rồi tới Kakarot!"},
+            {"Không... sức mạnh của ta... vỡ ra rồi!", "KAKAROT... TA HẬN NGƯƠI!!!", "Sao ngươi vẫn còn đứng được?!"},
+            {"ERASER CANNON!!!", "OMEGA BLASTER!!!", "GIGANTIC ROAR!!!"}
+        },
+        {
+            {"GRAAAAAA!!!", "CHIẾN ĐẤU!!! CHIẾN ĐẤU NỮA ĐI!!!"},
+            {"Chưa đủ! Mạnh hơn nữa coi!", "Lâu lắm mới được thả ra, vui quá!", "Ngươi mà cũng dám nhận là chiến binh à?"},
+            {"Đồ yếu đuối, chết đi!", "Ta xé xác ngươi!", "Thứ rác rưởi làm ta cụt hứng!"},
+            {"Khí tà ác của ta... đang tan ra?!", "Không! Ta còn muốn đánh nữa!"},
+            {"ĐỠ ĐÒN NÀY ĐI!!!", "TAN XÁC ĐI!!!"}
+        },
+        {
+            {"TA SẼ THỔI BAY HÀNH TINH NÀY!!!", "ĐỦ RỒI ĐẤY, LŨ KHỈ!!!", "TA LÀ FIDE ĐẠI ĐẾ!!!"},
+            {"Hô hô hô, sức mạnh của ta là 530.000 đấy", "Ta còn biến hình được nữa cơ, sợ chưa?", "Hành tinh Vegeta nổ đẹp như pháo hoa ấy", "Run rồi à? Hô hô hô"},
+            {"Lũ khỉ Xayda hôi hám!", "Đồ sâu bọ hạ đẳng!", "Thứ rác rưởi mà dám chạm vào ta!", "Ta cho ngươi nổ tung như thằng Krillin!"},
+            {"Không thể nào! Ta là Fide đại đế cơ mà!", "Ta mà lại thua một con khỉ sao?!", "Siêu Xayda... chỉ là truyền thuyết thôi mà?!", "Khoan! Tha cho ta! Ta xin ngươi!"},
+            {"DEATH BEAM!!!", "DEATH BALL!!!", "DEATH SAUCER!!!"}
+        },
+        {
+            {"HAAAAAA!!!", "TA MỚI LÀ KẺ MẠNH NHẤT VŨ TRỤ!!!"},
+            {"Thằng em Fide của ta ngây thơ quá", "Ngươi chỉ thắng được đứa em bất tài của ta thôi", "Ta hơn Fide một lần biến hình đấy"},
+            {"Con khỉ Xayda ngu xuẩn!", "Đồ sâu bọ, biến khỏi mắt ta!", "Ta sẽ chôn ngươi cùng hành tinh này!"},
+            {"Mặt trời?! Ta bị đẩy vào mặt trời?!", "Đáng lẽ ngày đó ta phải bắn hạ con tàu ấy...", "Không! Không thể là một tên Xayda!"},
+            {"SUPERNOVA!!!", "DEATH BEAM!!!", "DARKNESS EYE BEAM!!!"}
+        },
+        {
+            {"HÃY CHIÊM NGƯỠNG CƠN GIẬN CỦA THẦN!!!", "HAAAAA!!!"},
+            {"Thân xác của Son Gôku thật tuyệt", "Càng đau ta càng mạnh, cảm ơn nhé", "Màu hồng này đẹp chứ? Gọi nó là Rosé"},
+            {"Loài người ngu xuẩn và tội lỗi!", "Thứ phàm nhân bẩn thỉu!", "Sự tồn tại của ngươi là vết nhơ của vũ trụ!"},
+            {"Phàm nhân mà dám làm thần đổ máu?!", "Kế hoạch 0 phàm nhân của ta... không!", "Công lý của ta... sao lại thua?!"},
+            {"KAMEJOKO!!!", "GOD SPLIT CUT!!!", "BLACK POWER BALL!!!"}
+        },
+        {
+            {"KIIII!!!", "KÍ KÍ KÍ!!!"},
+            {"Hí hí hí!", "Đánh nó vui quá cha ơi!", "Cha bảo bọn ta cứ chơi thoải mái"},
+            {"Yếu xìu! Lêu lêu!", "Bẻ tay nó đi anh em!", "Thằng này chán phèo!"},
+            {"Cha ơi! Cha Xên ơi!", "Thằng Gôhan đáng sợ quá!"},
+            {"KA... ME... JO... KO!!!"}
+        },
+        {
+            {"TA LÀ SINH VẬT HOÀN HẢO!!!", "GRAAAA!!! TỨC CHẾT TA RỒI!!!", "GÔHAN!!!"},
+            {"Trò Chơi Của Xên bắt đầu rồi đây", "Tế bào của ta có đủ Gôku, Cađíc, Fide đấy", "Cứ khởi động đi, ta chờ được", "Nỗi sợ trên mặt ngươi trông đẹp lắm"},
+            {"Đồ rác rưởi, làm mồi cho ta còn không xứng!", "Ta sẽ hút cạn ngươi!", "Câm mồm, thứ hạ cấp!"},
+            {"Không! Số 18... đừng chui ra!", "Ta hoàn hảo cơ mà! Không thể thua!", "Ta sẽ tự phát nổ, cả Trái Đất chết chung!"},
+            {"KA... ME... JO... KO!!!", "THÁI DƯƠNG HẠ SAN!!!", "MAKANKOSAPPO!!!"}
+        },
+        {
+            {"GÔKU!!!", "TIÊU DIỆT GÔKU!!!"},
+            {"Bọn ta chỉ cần giết Gôku. Ngươi là món phụ", "Máy tính của Dr.Kôrê đã tính hết rồi", "Đấm máy thì tay ngươi đau thôi"},
+            {"Đồ phế phẩm bằng thịt!", "Biến đi, ta đang tìm Gôku!", "Chướng ngại vật rác rưởi!"},
+            {"Gôku... phải... tiêu diệt... Gôku...", "Sai số! Sức mạnh này không có trong dữ liệu!"},
+            {"S.S. DEADLY BOMBER!!!", "S.S. DEADLY HAMMER!!!"}
+        },
+        {
+            {"GÔKU! TA SẼ TRẢ THÙ CHO QUÂN RUY BĂNG ĐỎ!!!", "HÚT CẠN NÓ!!!"},
+            {"Ngươi càng bắn khí ta càng khoẻ", "Ta theo dõi các ngươi từ lâu rồi", "Đưa tay đây, ta hút chút năng lượng nào"},
+            {"Lũ ngu, sao hiểu được thiên tài như ta!", "Đồ cục pin biết đi!", "Ta hút ngươi khô như xác ướp!"},
+            {"Số 17! Đưa cái điều khiển đây!", "Không thể nào, dữ liệu của ta không sai được!", "Rút về phòng thí nghiệm ngay!"},
+            {"PHOTON WAVE!!!", "HÚT NĂNG LƯỢNG!!!"}
+        },
+        {
+            {"HAAAA!!!", "DẸP HẾT!!!"},
+            {"Bọn ta có năng lượng vô tận. Còn ngươi thở dốc rồi", "Trò này vui đấy, đánh tiếp đi", "Lão Kôrê còn bị bọn ta xử, ngươi là gì?"},
+            {"Yếu mà cứ thích làm anh hùng!", "Phiền phức! Biến đi!", "Đồ vô dụng!"},
+            {"Xên?! Nó tới đây rồi à?!", "Sao ngươi mạnh hơn cả người máy được?!"},
+            {"HELL FLASH!!!", "PHOTON FLASH!!!"}
+        },
+        {
+            {"VEGETA ĐÂU?! RA ĐÂY!!!", "CHẾT ĐI!!!"},
+            {"Sức mạnh của ta ngang Vegeta đấy, sợ chưa?", "Máy đo báo ngươi yếu xìu. Rác!", "Giết ngươi xong đại ca Fide thưởng to"},
+            {"Đồ rác rưởi!", "Thằng ranh, mày chọc nhầm người rồi!"},
+            {"Đ-đợi đã! Ta với ngươi cùng lật đổ Fide!", "Máy đo nổ rồi?! Ngươi là quái vật à?!", "Kìa, ngài Fide tới sau lưng ngươi kìa!"},
+            {"CHẾT CHÙM ĐI!!!", "BẮN NÁT NÓ!!!"}
+        },
+        {
+            {"NGỌC RỒNG ĐÂU?! KHAI RA!!!", "TA NGHIỀN NÁT NGƯƠI!!!"},
+            {"Lũ Namếc ta giết còn không đếm xuể", "Chạy đi, ta thích đuổi lắm", "Ta húc một phát là ngươi nát sọ"},
+            {"Thằng nhãi hỗn láo!", "Đồ sâu bọ Namếc!", "Ta bóp cổ ngươi như bóp gà!"},
+            {"Vegeta! Tha cho ta, ta kể bí mật của Fide!", "Khoan! Ta biết vì sao hành tinh Vegeta nổ!"},
+            {"MAXIMUM BUSTER!!!"}
+        },
+        {
+            {"ĐỪNG ÉP TA BIẾN THÀNH QUÁI VẬT!!!", "CHẾT ĐI!!!"},
+            {"Đánh nhau cũng phải đẹp chứ", "Xấu như ngươi mà đòi đấu với ta?", "Ta biến hình thì ngươi khóc không kịp đâu"},
+            {"Đừng đụng vào mặt ta, đồ xấu xí!", "Thứ thô lỗ bẩn thỉu!"},
+            {"Khuôn mặt đẹp của ta!!!", "Vegeta... ta với ngươi hợp tác nhé?", "Ngài Fide sẽ giết ta mất!"},
+            {"ELEGANT BLASTER!!!"}
+        },
+        {
+            {"TIỂU ĐỘI ĐẶC NHIỆM GINYU CÓ MẶT!!!", "ĐẠI CA FIDE MUÔN NĂM!!!"},
+            {"Khoan đánh, để bọn ta tạo dáng xong đã", "Cơ thể ngươi được đấy, ta lấy nhé?", "Sức mạnh của ta là 120.000 đấy"},
+            {"Đồ không có khiếu thẩm mỹ!", "Dám cười điệu múa của bọn ta à?!", "Nhãi ranh, phá hỏng tư thế của ta!"},
+            {"Ơ, sao ta lại thành con ếch?!", "Cơ thể này... sao yếu vậy?!"},
+            {"CHANGE!!!", "MILKY CANNON!!!"}
+        },
+        {
+            {"HÂYYY!!!", "ĐỨNG IM ĐÓ!!!"},
+            {"Ngươi có thấy ta di chuyển không?", "Ta dừng thời gian thì ngươi làm được gì?"},
+            {"Đồ nhóc trọc đầu!", "Ta ghét mấy đứa chậm chạp!"},
+            {"Hụt hơi rồi... ta nín thở không nổi nữa!", "Đầu ta... đầu ta đâu?!", "Vegeta! Đồ chơi bẩn!"},
+            {"THỜI GIAN, DỪNG LẠI!!!"}
+        },
+        {
+            {"RECOOME!!! TẠO DÁNG!!!", "HÂYYY!!!"},
+            {"Dáng này ngầu không? Để làm lại cho coi", "Ngươi lì đấy, ta thích", "Oẳn tù tì thắng nên ta được đánh ngươi"},
+            {"Ta bẻ cổ ngươi như bẻ que!", "Nằm xuống đi, đồ chơi hỏng!"},
+            {"Răng của ta!!!", "Đau... ai đánh ta vậy?!"},
+            {"RECOOME ERASER GUN!!!", "RECOOME KICK!!!"}
+        },
+        {
+            {"KÉÉÉT!!!", "KÉC KÉC KÉÉÉC!!!"},
+            {"Khè khè khè!", "Kéc kéc kéc!"},
+            {"KHÈÈÈ!!!", "KÉC!!!"},
+            {"Kéé... éé..."},
+            {"KÉÉÉT!!! BÙM!!!"}
+        },
+        {
+            {"TIỂU ĐỘI ĐẶC NHIỆM GINYU!!!", "HÂYYY!!!"},
+            {"Ta nhanh nhất vũ trụ, ngươi theo nổi không?", "Thắng nó thì được bao kem sôcôla nha", "Chậm quá, rùa à?"},
+            {"Đồ sên bò!", "Nhãi con, bọn ta băm mày ra!"},
+            {"Nó... nó né hết?!", "Tiểu đội trưởng, cứu em!"},
+            {"CRUSHER BALL!!!", "PURPLE COMET ATTACK!!!"}
+        },
+        {
+            {"CẢ THIÊN HÀ NÀY LÀ CỦA TA!!!", "UOAAAA!!!"},
+            {"Bốn thằng Kaiô nhốt ta lâu quá, giờ giãn gân cốt", "Gọi cha ngươi đến đây đi nhóc", "Trái Đất này làm sân sau cho ta là đẹp"},
+            {"Thằng nhãi hỉ mũi chưa sạch!", "Ta bẻ lưng ngươi làm đôi!", "Lũ sâu bọ Trái Đất!"},
+            {"Không! Ta không muốn bị phong ấn nữa!", "Thằng nhóc này... sức mạnh gì vậy?!", "Đứa nào ra đỡ đòn cho ta!!!"},
+            {"GALACTIC BUSTER!!!", "GRAND SMASHER!!!"}
+        },
+        {
+            {"VÌ ĐẠI CA BOJACK!!!", "HAAA!!!"},
+            {"Đại ca Bojack chưa cần ra tay đâu", "Vùng vẫy đi, càng vùng càng chặt"},
+            {"Lũ Trái Đất hạ đẳng!", "Khóc đi nhãi!", "Đồ chuột nhắt!"},
+            {"Đại ca Bojack! Sao anh đánh cả bọn em?!", "Thằng nhóc tóc vàng này là ai?!"},
+            {"TRÓI NÓ LẠI!!!", "XẺ ĐÔI NÓ RA!!!"}
+        },
+        {
+            {"MA GIỚI MUÔN NĂM!!!", "HAAAA!!!"},
+            {"Ta nhổ một bãi là ngươi hoá đá", "Linh hồn đen tối của ngươi, chủ nhân Babiđây sẽ thích"},
+            {"Đồ người trần hèn mọn!", "Quỳ xuống trước vua Ma Giới!"},
+            {"Chủ nhân Babiđây, cứu tôi!", "Mabư... đừng ăn ta!!!"},
+            {"EVIL FLAME!!!", "DARKNESS SWORD ATTACK!!!"}
+        },
+        {
+            {"CHỦ NHÂN BABIĐÂY MUÔN NĂM!!!"},
+            {"Trọng lực gấp 10 mà bò rồi à?", "Năng lượng của ngươi sẽ nuôi Mabư"},
+            {"Đồ rác, nộp năng lượng đây!", "Ngươi chưa đáng xuống tầng dưới!"},
+            {"Trọng lực này... với hắn không là gì sao?!"},
+            {"TĂNG TRỌNG LỰC LÊN GẤP 10!!!"}
+        },
+        {
+            {"GRÀOOOO!!!"},
+            {"Ánh sáng ngon quá! Cho ta nữa!", "Trong bóng tối ngươi thấy ta không?"},
+            {"Ta nuốt sống ngươi!", "Mồi mà cũng biết cãi à!"},
+            {"No... no quá... bụng ta sắp nổ!"},
+            {"NUỐT ÁNH SÁNG!!!"}
+        },
+        {
+            {"GRÀOOOO!!!", "BƯUUUUU!!!", "UOOOOAAAA!!!"},
+            {"KHẶC KHẶC KHẶC!!!", "Hí hí hí! Bư!"},
+            {"GRRRR!!!", "BƯ!!! PHÁ HẾT!!!"},
+            {"GÀOOO?!", "BƯUU... UUU..."},
+            {"PLANET BURST!!!", "KAMEJOKO!!!"}
+        },
+        {
+            {"BƯUUUUU!!!", "BƯ NỔI ĐIÊN RỒI!!!"},
+            {"Bư đấm một cái là ngươi bẹp dí!", "Ngươi yếu xìu! Bư ngáp nè", "Bư thèm kẹo. Ngươi làm kẹo cho Bư đi"},
+            {"Ngươi xấu! Bư ghét ngươi!", "Bư ăn ngươi luôn!", "Ngươi là đồ ngốc!"},
+            {"Đau! Bư đau!", "Ai bắn chó của Bư?!"},
+            {"BIẾN THÀNH SÔCÔLA ĐI!!!", "KAMEJOKO!!!"}
+        },
+        {
+            {"TA LÀ KẺ MẠNH NHẤT VŨ TRỤ!!!", "GRÀOOOO!!!"},
+            {"Gôten, Trunks, Gôhan đều nằm trong bụng ta", "Ta hấp thụ luôn ngươi thì sao nhỉ?", "Chán quá, không có ai mạnh hơn à?"},
+            {"Đồ sâu bọ, để ta nuốt cho gọn!", "Thứ như ngươi làm sôcôla còn đắng!", "Câm mồm và chết đi!"},
+            {"Sức mạnh hấp thụ... đang mất dần?!", "Đừng kéo Mabư mập ra khỏi người ta!"},
+            {"SUPER GHOST KAMIKAZE ATTACK!!!", "KAMEJOKO!!!", "BIẾN THÀNH SÔCÔLA ĐI!!!"}
+        },
+        {
+            {"RUY BĂNG ĐỎ MUÔN NĂM!!!"},
+            {"Trông ta đẹp hơn ngươi nhiều", "Nhìn vào mắt ta này nhóc"},
+            {"Đồ nhà quê bẩn thỉu!", "Đừng làm bẩn quân phục của ta!"},
+            {"CHUỘT!!! Có con chuột kìa!!!", "Tổng tư lệnh sẽ xử tử ta mất!"},
+            {"HÃY XEM THUẬT THÔI MIÊN CỦA TA ĐÂY!!!"}
+        },
+        {
+            {"RUY BĂNG ĐỎ MUÔN NĂM!!!", "XUNG PHONG!!!"},
+            {"Một mình xông vào doanh trại à? Gan đấy", "Thằng nhóc có đuôi còn chưa qua nổi ta"},
+            {"Thằng ranh, giơ tay lên!", "Đồ chuột cống, dám vào doanh trại của ta!", "Bắn nát mặt nó cho ta!"},
+            {"Báo cáo Tổng tư lệnh! Nó mạnh quá!", "Gọi tiếp viện! Gọi tiếp viện ngay!", "Nó là quái vật chứ người gì!"},
+            {"BẮN HẾT ĐẠN CHO TA!!!", "ĐỠ NÀY!!!"}
+        },
+        {
+            {"XÔNG LÊN!!!", "BAO VÂY NÓ!!!"},
+            {"Máy đo báo sức mạnh ngươi thấp tè", "Hạ ngươi xong bọn ta được thăng chức"},
+            {"Đồ rác rưởi, đứng lại!", "Nhãi ranh, dám chống lệnh à!"},
+            {"Máy đo nổ rồi?! Chạy thôi!", "Gọi thêm người! Nhanh!"},
+            {"BẮN!!!", "TẤT CẢ CÙNG BẮN!!!"}
+        },
+        {
+            {"CHẾT ĐI!!!", "HÂYYY!!!"},
+            {"Sát thủ số một thế giới đây, ngươi nghe tên chưa?", "Ta giết người bằng một cái lưỡi thôi cũng đủ", "Mạng ngươi rẻ quá, ta giảm giá cho"},
+            {"Thằng nhãi, ta chỉ cần 10 giây!", "Dám làm rách áo của ta à?!"},
+            {"Lựu đạn?! Ngươi trả lại ta à?!", "Khoan! Ta xin lỗi! Tha cho ta!"},
+            {"DODONPA!!!"}
+        },
+        {
+            {"TA SẼ THỐNG TRỊ THẾ GIỚI!!!", "NGỌC RỒNG LÀ CỦA TA!!!"},
+            {"Hahaha! Lần này thì sập bẫy rồi!", "Quỳ xuống trước Hoàng đế Pi láp đi!"},
+            {"Đồ nhà quê!", "Mai, Su! Đánh nó cho ta!"},
+            {"Mai! Su! Cứu ta!!!", "Rút lui! Rút lui!"},
+            {"ROBOT CỦA TA, XÔNG LÊN!!!"}
+        },
+        {
+            {"VÌ NGÀI PI LÁP!!!"},
+            {"Ngài Pi láp sắp có đủ 7 viên rồi", "Đưa ngọc rồng đây thì tha cho"},
+            {"Đồ ngốc, tránh ra!", "Dám hỗn với ngài Pi láp à!"},
+            {"Ngài Pi láp ơi, nó mạnh quá!", "Chạy thôi ngài ơi!"},
+            {"BẮN!!!"}
+        },
+        {
+            {"TA LÀ HOÀNG TỬ XAYDA!!!", "KAKAROT!!!", "ĐỪNG COI THƯỜNG TA!!!"},
+            {"Một tên hạ cấp mà đòi thắng hoàng tử à?", "Hừ, khởi động còn chưa xong", "Kể cả Kakarot cũng không cản được ta"},
+            {"Đồ hạ cấp, biến đi!", "Thằng ngu, ngươi đang nói chuyện với ai hả?!", "Rác rưởi! Ta băm ngươi ra!"},
+            {"Không thể nào! Ta là hoàng tử cơ mà!", "Lại thua... Kakarot... chết tiệt!!!"},
+            {"ANTOMIC!!!", "CAĐÍC LIÊN HOÀN CHƯỞNG!!!", "FINAL FLASH!!!", "BIG BANG ATTACK!!!"}
+        },
+        {
+            {"GRÀAAA!!! TAO GIẾT HẾT!!!", "HAAAA!!!"},
+            {"Trồng Saibamen cho tụi nó chơi trước nhé", "Kakarot chưa tới à? Vậy xử ngươi trước", "Đánh nữa đi, ta có thấy gì đâu"},
+            {"Đồ Trái Đất rác rưởi!", "Thằng nhãi, ta bẻ tay ngươi!"},
+            {"Cađíc! Cứu ta! Sao anh lại...?!", "Hơn 8000?! Máy đo hỏng rồi!"},
+            {"BOMBER DX!!!"}
+        },
+        {
+            {"HAAAAA!!!", "GÔKU, NGÀY TÀN CỦA NGƯƠI TỚI RỒI!!!"},
+            {"Ta còn chưa cởi áo choàng tạ ra", "Gôhan 5 tuổi còn đỡ được đòn này", "Tay đứt thì ta mọc lại, còn ngươi?"},
+            {"Đồ ngốc, đừng làm ta mất thời gian!", "Ngươi chết đến nơi còn già mồm!"},
+            {"Hừ... ngươi mạnh hơn ta tưởng", "Hãy chăm sóc Gôhan..."},
+            {"MAKANKOSAPPO!!!", "MASENKO!!!"}
+        },
+        {
+            {"HÂYYY!!!", "HAAAA!!!"},
+            {"Ba con mắt của ta thấy hết đòn của ngươi", "Ngươi chưa luyện đủ đâu"},
+            {"Phái Hạc không nương tay đâu!", "Đồ ngạo mạn!"},
+            {"Tần Khí Công ăn hết sức của ta rồi...", "Chaozu... ta xin lỗi!"},
+            {"KIKOHO!!!", "THÁI DƯƠNG HẠ SAN!!!", "DODONPA!!!"}
+        },
+        {
+            {"HÂYYY!!!", "HỰ... HAAAA!!!"},
+            {"Lão già này còn khoẻ lắm nhé", "Ta không phải Quy Lão Kame đâu, thật đấy"},
+            {"Trẻ con bây giờ hỗn quá!", "Lo luyện tập đi, đồ kiêu ngạo!"},
+            {"Ối, cái lưng của ta!", "Tuổi trẻ bây giờ ghê thật"},
+            {"KA... ME... JO... KO!!!"}
+        },
+        {
+            {"HAAAAAA!!!"},
+            {"Hà, bạn mạnh thật! Đánh tiếp đi!", "Tui đói bụng rồi mà vẫn đánh được nha"},
+            {"Tui không tha cho kẻ hại bạn tui đâu!", "Đừng coi thường tui!"},
+            {"Ối, đau quá! Bạn ghê thật", "Sao mạnh dữ vậy ta?!"},
+            {"KA... ME... JO... KO!!!", "KAIOKEN!!!"}
+        },
+        {
+            {"HÂYYY!!!"},
+            {"Sói sa mạc Yamcha đây, đưa tiền ra!", "Ta từng là học trò Quy Lão Kame đấy"},
+            {"Đừng có nhắc vụ Saibamen!", "Đồ hỗn láo!"},
+            {"Có... có con gái à?! Ta run quá!", "Lại là ta nằm trước sao?!"},
+            {"ROGAFUFUKEN!!!", "KAMEJOKO!!!", "SOKIDAN!!!"}
+        },
+        {
+            {"U KÍ KÍ KÍ!!!"},
+            {"Khẹc khẹc khẹc!", "U ki u ki!"},
+            {"KHẸC!!!", "GỪ... KHẸC!!!"},
+            {"U kí... kí..."},
+            {"U KI KI KI!!!"}
+        },
+        {
+            {"TẬP TRUNG VÀO!!!", "HÂYYY!!!"},
+            {"Ngươi còn nhiều động tác thừa quá", "Đánh trúng ta được một đòn rồi hẵng nói", "Khá hơn một chút rồi đấy"},
+            {"Kiêu ngạo thế thì không mạnh lên nổi đâu!", "Đừng nhìn bằng mắt, đồ ngốc! Cảm nhận khí đi!"},
+            {"Được, được, lần này ngươi khá lắm", "Ngươi tiến bộ nhanh thật"},
+            {"ĐỠ CHIÊU NÀY XEM!!!"}
+        },
+        {
+            {"GRAAAA!!!", "HAAAA!!!"},
+            {"Đấu sĩ của Bà Hạt Mít không dễ xơi đâu", "Muốn xem bói thì thắng ta đã", "Mặt tái mét rồi kìa, sợ ma à?"},
+            {"Ta kéo ngươi xuống địa ngục!", "Xác ngươi để lại đây luôn đi!"},
+            {"Bà Hạt Mít ơi, thằng này mạnh quá!", "Ta chết một lần rồi mà vẫn đau!"},
+            {"XUỐNG ĐỊA NGỤC ĐI!!!"}
+        },
+        {
+            {"HÂYYY!!!", "ĐẠI HỘI VÕ THUẬT LÀ CỦA TA!!!"},
+            {"Ta chưa thua ai ở Đại Hội Võ Thuật đâu", "Rớt đài bây giờ đó, coi chừng", "Võ của ngươi học lỏm ở đâu vậy?"},
+            {"Thằng nhãi vô danh!", "Ta đá ngươi văng khỏi võ đài!"},
+            {"Trọng tài! Cho nghỉ hiệp!", "Ta... ta bỏ cuộc!"},
+            {"ĐỠ TUYỆT CHIÊU CỦA TA ĐÂY!!!"}
+        }
+    };
+
+    private static final String[][] BOSS_GENERIC_CHATS = {
+        {"HAAAAAA!!!", "CHẾT ĐI!!!", "GRAAAA!!!"},
+        {"Hahaha, ngươi chỉ có thế thôi à?", "Xông hết lên đây, ta chấp cả lũ", "Sức mạnh của ngươi thấp đến buồn cười"},
+        {"Đồ sâu bọ!", "Thằng nhãi láo toét!", "Câm mồm lại, thứ rác rưởi!"},
+        {"Không thể nào!", "Sức mạnh gì thế này?!", "Chết tiệt, ta khinh địch quá!"},
+        {"ĐỠ TUYỆT CHIÊU CỦA TA ĐÂY!!!", "KẾT THÚC Ở ĐÂY THÔI!!!"}
+    };
+
+    private static final String[] BOSS_KILL_CHATS = {
+        "Hahaha! Yếu mà ra gió!",
+        "Đứa tiếp theo đâu?",
+        "Chết rồi à? Ta còn chưa khởi động",
+        "Thứ rác rưởi, chết là đúng rồi",
+        "Chiến binh mà chỉ có vậy thôi à?",
+        "Đi mà gặp Diêm Vương!"
+    };
+
+    private static final String[] BOT_VS_BOSS_CHATS = {
+        "câm mồm đi thằng boss rác",
+        "hét cái đéo gì nhức đầu vl",
+        "mạnh mồm vcl, lát nằm đừng khóc",
+        "mày là cái bao cát rớt đồ thôi con",
+        "boss gì mà phế vl",
+        "sủa ít thôi, rớt đồ ra đây",
+        "đập chết mẹ nó đi anh em",
+        "xấu mà còn hay nói",
+        "phim thua, vô game cũng thua thôi",
+        "cút về phim mà diễn",
+        "máu trâu chứ trình có đéo gì",
+        "chửi nữa đi, bố đập cho câm",
+        "trong phim bị Gôku đập sml còn sĩ"
+    };
+
+    private static final int[] NPC_IDS = {
+        0, 1, 2, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 38,
+        39, 42, 43, 44, 46, 53, 54, 55, 63, 64, 65, 67, 70, 73, 76, 78, 81, 83, 84
+    };
+
+    private static final String[][] NPC_CHATS = {
+        {"Con nhớ giữ viên ngọc 4 sao cẩn thận nha", "Đừng nhìn trăng tròn nghe con!", "Luyện tập chăm chỉ nghe con", "Ông từng là học trò của Quy Lão Kame đó"},
+        {"Broly con ta mới là Siêu Xayda huyền thoại!", "Vua Vegeta, mối thù này ta chưa quên", "Đứng thẳng lên, con là người Xayda!"},
+        {"Con phải bảo vệ ngọc rồng Namếc", "Bọn Fide lại lùng sục các làng rồi", "Con hãy tới gặp Trưởng lão Guru"},
+        {"Meo...", "Meo meo", "Grừ..."},
+        {"Máy dò ngọc rồng này ta mới chế đó", "Capsule nhà ta là xịn nhất Trái Đất", "Yamcha lại trốn đi đâu rồi", "Gom đủ 7 viên thì ta ước có bạn trai"},
+        {"Ai bị thương để em chữa cho", "Đồ Namếc đây, anh ghé xem đi", "Porunga cho ước tận 3 điều lận đó"},
+        {"Đồ của quân đại ca Fide, mua đi", "Dân hành tinh hạ đẳng thì đừng sờ vào", "Máy đo của ngươi cũ quá rồi đấy"},
+        {"Phòng tập trọng lực gấp 300 lần sắp xong rồi", "Con tàu của Gôku là ta sửa đó", "Con mèo đen trên vai ta dễ thương không?"},
+        {"Tàu Namếc bay nhanh lắm, lên không anh?", "Anh Dende chạy đi đâu rồi nhỉ", "Bọn Fide đáng sợ lắm, anh cẩn thận nha"},
+        {"Vegeta hả? Hắn chỉ ăn may thôi", "Tàu vũ trụ Xayda, có tiền thì lên", "Nhìn gì? Muốn ăn đòn à?"},
+        {"Muốn học Kamejoko thì siêng tập vào", "Học cho giỏi, chơi cho vui, ăn cho no!", "Có cô nào xinh xinh giới thiệu cho ta với", "Cõng mai rùa 20 ký chạy vài vòng đi con"},
+        {"Để ta đánh thức sức mạnh ngủ quên trong con", "Đừng để ngọc rồng rơi vào tay Fide", "Ta sắp hết thọ mệnh rồi, trông cậy vào các con"},
+        {"Người Xayda không bao giờ cúi đầu!", "Một ngày nào đó ta sẽ lật đổ Fide", "Con trai ta Vegeta sẽ thành Siêu Xayda"},
+        {"Ta biến hình được có 5 phút thôi", "Hồi đó ta ước quần lót đó, thì sao?", "Ở trường mẫu giáo biến hình ta bị đuổi học"},
+        {"Gôku từng cứu cha con ta ở tháp Karin", "Có nhiệm vụ mới đây, làm không?", "Vùng đất thánh này ta canh giữ"},
+        {"Leo được tới đây cũng giỏi đó", "Lấy được bình nước thánh của ta rồi hãy nói", "Yajirobe lại ăn vụng đậu thần rồi!"},
+        {"Ta thấy hết những gì diễn ra dưới trần gian", "Pôcôlô là nửa tà ác của ta ngày trước", "Tâm tĩnh như trời, nhanh như chớp"},
+        {"Chọc ta cười được thì ta dạy cho", "Bắt được Bubbles chưa?", "Hành tinh của ta trọng lực gấp 10 đó", "Kaioken quá sức là nát người đó con"},
+        {"Để ta nhìn quả cầu pha lê xem nào", "Ép đồ hên xui nha, đừng có khóc", "Muốn gặp người chết thì tìm ta", "Thằng em Quy Lão của ta vẫn mê gái"},
+        {"Tương lai của em bị Rôbốt sát thủ tàn phá rồi", "Thuốc trợ tim này phải đưa cho chú Gôku", "Em không để anh Gôhan chết vô ích đâu"},
+        {"Hàng mới về, ghé coi đi", "Cải trang thành Gôku không cậu?"},
+        {"Con muốn nâng giới hạn sức mạnh không?", "Trái Đất trông cậy vào các con"},
+        {"Ta bị nhốt trong thanh kiếm Z tận 15 đời", "Nghi thức nâng sức mạnh hết cả ngày lận", "Hồi đó Bill nhốt ta đó, tức ghê"},
+        {"Mabư sắp hồi sinh rồi", "Cẩn thận với phù thuỷ Babiđây", "Drabura là vua Ma Giới, đừng coi thường"},
+        {"Mabư, hồi sinh đi!", "Kẻ có tim đen sẽ thành nô lệ của ta", "PARAPAPA!"},
+        {"Hirudegarn... đừng thức dậy", "Nửa con quỷ đang bị phong ấn trong ta", "Minosha, anh xin lỗi em..."},
+        {"Hôm nay hên không nào?", "Thử vận may với ta không?"},
+        {"Ồn ào nữa ta phá luôn hành tinh này", "Pudding của ta đâu?!", "Siêu Xayda Thần đâu, ra đây đấu với ta"},
+        {"Siêu tinh anh tuần tra ngân hà Jaco đây!", "Đứng im! Ngươi bị bắt!"},
+        {"Trái Đất có món gì ngon không ạ?", "Ngài Bill lại ngủ rồi", "Động tác của cậu còn thừa nhiều quá", "Để tôi quay ngược thời gian 3 phút nhé?"},
+        {"Có gì ăn không?", "Tui chém đứt đuôi Vegeta đó nha", "Đánh nhau thì đừng gọi tui"},
+        {"Phòng Tinh Thần Thời Gian không dễ chịu đâu", "Con chưa đủ sức gặp Thượng Đế đâu", "Vườn hoa Thần Điện là ta chăm đó"},
+        {"Fide sẽ phản bội người Xayda", "Kakarot, con phải sống sót", "Ta sẽ tự tay thay đổi số phận này"},
+        {"Hô hô hô, chào lũ khỉ", "Địa ngục toàn gấu bông với tiên nữ, ghê quá", "Ta sẽ hồi sinh và trả thù, cứ chờ đấy"},
+        {"Mắt phải của ta nhìn thấu yếu điểm của ngươi", "Người Xayda đã diệt cả hành tinh Cereal", "Fide... ta sẽ tìm ra ngươi"},
+        {"Hô hô hô, Giáng sinh vui vẻ!", "Con ngoan mới có quà nha", "Năm nay ai ước ngọc rồng đây?"},
+        {"Gôhan! Học bài chưa hả?", "Gôku, anh lại đi luyện tập nữa hả?!", "Gôhan phải thành học giả, không đánh đấm gì hết!"},
+        {"Baby sắp hoàn hảo rồi...", "Dữ liệu của ngươi thú vị đấy", "Người máy đột biến của ta sẽ thống trị vũ trụ"},
+        {"Nước mía đây, mát lạnh đây!", "Ly mía thơm, ly mía sầu riêng đây", "Ly mía khổng lồ, uống xong đánh boss tiếp nè"}
+    };
+
+    private static final int REPLY_INSULT = 0;
+    private static final int BOT_STATE_ATTACKING = 2;
+    private static final int MAX_SAYS = 8;
+    private static final int BOSS_ID_MAX = -20000;
+    private static final int BOSS_ID_MIN = -30000;
+    private static final int TALK_RANGE = 350;
+    private static final int SAIBAMEN_MAP = 144;
+    private static final int MOOD_SCREAM = 0;
+    private static final int MOOD_MOCK = 1;
+    private static final int MOOD_CURSE = 2;
+    private static final int MOOD_PANIC = 3;
+    private static final int MOOD_SKILL = 4;
     private static final int MAX_BH = 24;
     private static final int MAX_ULT_CD = 32;
 
@@ -111,6 +787,9 @@ public final class SmartBotAI implements x5j3 {
     private static Method mGetScreen;
     private static Field fInvitePopup;
     private static Field fMapChars;
+    private static Field fMapNpcs;
+    private static Field fNpcTplObj;
+    private static Field fNpcTplId;
 
     private static Constructor<?> ctorPopup;
     private static Method mPopupShow;
@@ -127,6 +806,7 @@ public final class SmartBotAI implements x5j3 {
     private static Field fCharDir;
     private static Field fCharStatus;
     private static Field fCharHp;
+    private static Field fCharMaxHp;
     private static Field fCharFlag;
 
     private static Field fBotActive;
@@ -180,6 +860,16 @@ public final class SmartBotAI implements x5j3 {
     private static final long[] ultLastAt = new long[MAX_ULT_CD];
     private static int ultRingIdx = 0;
 
+    private static final Object[] saySpeakers = new Object[MAX_SAYS];
+    private static final String[] sayTexts = new String[MAX_SAYS];
+    private static final long[] sayAts = new long[MAX_SAYS];
+    private static long nextAmbientAt = 0L;
+    private static long nextLowHpChatAt = 0L;
+    private static long nextBossChatAt = 0L;
+    private static long nextNpcChatAt = 0L;
+    private static boolean playerWasAlive = false;
+    private static String lastPicked = null;
+
     private SmartBotAI() {}
 
     private static void ensureInit() {
@@ -213,6 +903,10 @@ public final class SmartBotAI implements x5j3 {
             mGetScreen = findMethod(cX1at, "x3u4", new Class<?>[]{}, cX1at, true);
             fInvitePopup = findField(cX1at, "x3u4", cX1uf, false);
             fMapChars = findField(cX1at, "x004", cXfi1, true);
+            Class<?> cX5p9 = Class.forName("x.x5p9", false, cl);
+            fMapNpcs = findField(cX1at, "x9xs", cXfi1, true);
+            fNpcTplObj = findField(Class.forName("x.xkb0", false, cl), "x3u4", cX5p9, false);
+            fNpcTplId = findField(cX5p9, "x3u4", int.class, false);
 
             ctorPopup = cX1uf.getDeclaredConstructor();
             ctorPopup.setAccessible(true);
@@ -230,6 +924,7 @@ public final class SmartBotAI implements x5j3 {
             fCharDir = findField(cXyhq, "xv4z", int.class, false);
             fCharStatus = findField(cXyhq, "x1oh", int.class, false);
             fCharHp = findField(cXyhq, "xyhq", long.class, false);
+            fCharMaxHp = findField(cXyhq, "x004", long.class, false);
             fCharFlag = findField(cXyhq, "xvkd", boolean.class, false);
 
             fBotActive = findField(cXjx9, "x9xs", byte.class, false);
@@ -256,7 +951,7 @@ public final class SmartBotAI implements x5j3 {
                     && mGetScreen != null && fInvitePopup != null && fMapChars != null
                     && ctorPopup != null && mPopupShow != null && fPopupTimer != null
                     && mMyChar != null && mChatBubble != null && fCharId != null
-                    && fCharX != null && fCharY != null && fCharStatus != null && fCharHp != null
+                    && fCharX != null && fCharY != null && fCharStatus != null && fCharHp != null && fCharMaxHp != null
                     && fBotActive != null && fBotRole != null && fBotState != null;
         } catch (Throwable ignored) {
             resolved = false;
@@ -300,7 +995,12 @@ public final class SmartBotAI implements x5j3 {
     }
 
     private static String pick(String[] arr) {
-        return arr[RNG.nextInt(arr.length)];
+        String line = arr[RNG.nextInt(arr.length)];
+        if (line.equals(lastPicked)) {
+            line = arr[RNG.nextInt(arr.length)];
+        }
+        lastPicked = line;
+        return line;
     }
 
     private static void chat(Object ch, String msg) {
@@ -683,6 +1383,210 @@ public final class SmartBotAI implements x5j3 {
         }
     }
 
+    private static void sayLater(Object speaker, String text, long at) {
+        if (speaker == null) return;
+        for (int i = 0; i < MAX_SAYS; i++) {
+            if (saySpeakers[i] != null) continue;
+            saySpeakers[i] = speaker;
+            sayTexts[i] = text;
+            sayAts[i] = at;
+            return;
+        }
+    }
+
+    private static void sayLater(int botId, String text, long at) throws Exception {
+        if (botId > 0) {
+            sayLater(mGetBotChar.invoke(null, Integer.valueOf(botId)), text, at);
+        }
+    }
+
+    private static void flushSays(long now) throws Exception {
+        for (int i = 0; i < MAX_SAYS; i++) {
+            Object speaker = saySpeakers[i];
+            if (speaker == null || now < sayAts[i]) continue;
+            saySpeakers[i] = null;
+            if (isPlayerAlive(speaker)) {
+                chat(speaker, sayTexts[i]);
+            }
+        }
+    }
+
+    private static void resetSmallTalk(long now) {
+        for (int i = 0; i < MAX_SAYS; i++) {
+            saySpeakers[i] = null;
+        }
+        nextAmbientAt = now + 5000L + RNG.nextInt(8000);
+        nextBossChatAt = now + 2000L + RNG.nextInt(2000);
+        nextNpcChatAt = now + 2000L + RNG.nextInt(4000);
+        playerWasAlive = false;
+    }
+
+    private static void tickPlayerHealth(Object player, long now) throws Exception {
+        if (player == null) return;
+        if (!isPlayerAlive(player)) {
+            if (playerWasAlive) {
+                sayLater(findCandidateBot(player, true), pick(PLAYER_DEAD_CHATS), now + 1000L);
+                Object boss = findNearbyBoss(player);
+                if (boss != null) {
+                    chat(boss, pick(BOSS_KILL_CHATS));
+                    nextBossChatAt = now + 6000L;
+                }
+            }
+            playerWasAlive = false;
+            return;
+        }
+        playerWasAlive = true;
+        if (now >= nextLowHpChatAt && fCharHp.getLong(player) < fCharMaxHp.getLong(player) / 4L) {
+            nextLowHpChatAt = now + 30000L;
+            sayLater(findCandidateBot(player, true), pick(PLAYER_LOW_HP_CHATS), now + 300L);
+        }
+    }
+
+    private static void tickSmallTalk(Object player, long now) throws Exception {
+        if (now < nextAmbientAt) return;
+        nextAmbientAt = now + 12000L + RNG.nextInt(18000);
+        int botId = findCandidateBot(player, false);
+        if (botId <= 0 || botId == activeBotId) return;
+        int otherId = findCandidateBot(player, false);
+        if (otherId > 0 && otherId != botId && otherId != activeBotId && RNG.nextInt(100) < 60) {
+            String[] lines = BOT_DIALOGUES[RNG.nextInt(BOT_DIALOGUES.length)];
+            for (int i = 0; i < lines.length; i++) {
+                sayLater(i % 2 == 0 ? botId : otherId, lines[i], now + i * 2500L);
+            }
+            return;
+        }
+        if (RNG.nextInt(100) < 35) {
+            sayLater(botId, pick(TRASH_CHATS), now);
+            return;
+        }
+        boolean attacking = fBotState.getByte(mGetBotState.invoke(null, Integer.valueOf(botId), Boolean.FALSE)) == BOT_STATE_ATTACKING;
+        sayLater(botId, pick(attacking ? FARM_CHATS : AMBIENT_CHATS), now);
+    }
+
+    private static int findTopic(String[][] keywords, String words) {
+        for (int i = 0; i < keywords.length; i++) {
+            for (int j = 0; j < keywords[i].length; j++) {
+                if (words.indexOf(" " + keywords[i][j] + " ") >= 0) return i;
+            }
+        }
+        return -1;
+    }
+
+    private static Object findNearbyBot(Object player) throws Exception {
+        Object listObj = fMapChars.get(null);
+        if (!(listObj instanceof Vector<?>)) return null;
+        Vector<?> chars = (Vector<?>) listObj;
+        int px = fCharX.getInt(player);
+        int start = RNG.nextInt(chars.size() + 1);
+        for (int i = 0; i < chars.size(); i++) {
+            Object ch = chars.elementAt((start + i) % chars.size());
+            if (ch == null || Math.abs(px - fCharX.getInt(ch)) > TALK_RANGE || !isPlayerAlive(ch)) continue;
+            int id = fCharId.getInt(ch);
+            Object botState = id > 0 ? mGetBotState.invoke(null, Integer.valueOf(id), Boolean.FALSE) : null;
+            if (botState != null && fBotActive.getByte(botState) == 1) return ch;
+        }
+        return null;
+    }
+
+    private static Object findNearbyBoss(Object player) throws Exception {
+        Object listObj = fMapChars.get(null);
+        if (!(listObj instanceof Vector<?>)) return null;
+        Vector<?> chars = (Vector<?>) listObj;
+        int px = fCharX.getInt(player);
+        int start = RNG.nextInt(chars.size() + 1);
+        for (int i = 0; i < chars.size(); i++) {
+            Object ch = chars.elementAt((start + i) % chars.size());
+            if (ch == null) continue;
+            int id = fCharId.getInt(ch);
+            if (id > BOSS_ID_MAX || id <= BOSS_ID_MIN) continue;
+            if (Math.abs(px - fCharX.getInt(ch)) <= TALK_RANGE && isPlayerAlive(ch) && isTalkingBoss(ch)) return ch;
+        }
+        return null;
+    }
+
+    private static boolean isTalkingBoss(Object boss) throws Exception {
+        String name = (String) fCharName.get(boss);
+        return name == null || findTopic(BOSS_SKIP_NAMES, " " + name.toLowerCase() + " ") < 0;
+    }
+
+    private static int pickBossMood(Object boss) throws Exception {
+        long hp = fCharHp.getLong(boss);
+        long maxHp = fCharMaxHp.getLong(boss);
+        int roll = RNG.nextInt(100);
+        if (hp < maxHp / 4L && RNG.nextInt(100) < 70) return MOOD_PANIC;
+        if (hp >= maxHp) return roll < 60 ? MOOD_MOCK : roll < 80 ? MOOD_CURSE : MOOD_SCREAM;
+        return roll < 35 ? MOOD_SKILL : roll < 65 ? MOOD_CURSE : roll < 85 ? MOOD_SCREAM : MOOD_MOCK;
+    }
+
+    private static String pickBossLine(Object boss, int mood) throws Exception {
+        String name = (String) fCharName.get(boss);
+        if (name != null && lastMapId == SAIBAMEN_MAP && name.startsWith("Số ")) name = "saibamen";
+        int kind = name == null ? -1 : findTopic(BOSS_KEYWORDS, " " + name.toLowerCase() + " ");
+        return pick(kind >= 0 ? BOSS_CHATS[kind][mood] : BOSS_GENERIC_CHATS[mood]);
+    }
+
+    private static void tickBossTalk(Object player, long now) throws Exception {
+        if (player == null || now < nextBossChatAt) return;
+        nextBossChatAt = now + 7000L + RNG.nextInt(6000);
+        Object boss = findNearbyBoss(player);
+        if (boss == null) return;
+        chat(boss, pickBossLine(boss, pickBossMood(boss)));
+        Object bot = findNearbyBot(player);
+        if (bot == null || RNG.nextInt(100) >= 60) return;
+        sayLater(bot, pick(BOT_VS_BOSS_CHATS), now + 1800L);
+        if (RNG.nextInt(100) < 60) {
+            sayLater(boss, pickBossLine(boss, MOOD_CURSE), now + 3800L);
+        }
+    }
+
+    private static void tickNpcTalk(Object player, long now) throws Exception {
+        if (player == null || now < nextNpcChatAt) return;
+        nextNpcChatAt = now + 8000L + RNG.nextInt(9000);
+        Object listObj = fMapNpcs == null ? null : fMapNpcs.get(null);
+        if (!(listObj instanceof Vector<?>)) return;
+        Vector<?> npcs = (Vector<?>) listObj;
+        int px = fCharX.getInt(player);
+        int start = RNG.nextInt(npcs.size() + 1);
+        for (int i = 0; i < npcs.size(); i++) {
+            Object npc = npcs.elementAt((start + i) % npcs.size());
+            if (npc == null || Math.abs(px - fCharX.getInt(npc)) > TALK_RANGE) continue;
+            int templateId = fNpcTplId.getInt(fNpcTplObj.get(npc));
+            for (int j = 0; j < NPC_IDS.length; j++) {
+                if (NPC_IDS[j] == templateId) {
+                    chat(npc, pick(NPC_CHATS[j]));
+                    return;
+                }
+            }
+        }
+    }
+
+    private static void replyToPlayer(String text) {
+        try {
+            String words = " " + text.replace('?', ' ').replace('!', ' ').replace(',', ' ').replace('.', ' ').trim() + " ";
+            int topic = findTopic(REPLY_KEYWORDS, words);
+            Object boss = topic == REPLY_INSULT ? findNearbyBoss(mMyChar.invoke(null)) : null;
+            if (boss != null) {
+                sayLater(boss, pickBossLine(boss, MOOD_CURSE), lastNow + 900L);
+                return;
+            }
+            String reply;
+            if (topic >= 0) {
+                reply = pick(REPLY_CHATS[topic]);
+            } else if (text.endsWith("?") || words.indexOf(" ko ") >= 0 || words.indexOf(" không ") >= 0) {
+                reply = pick(QUESTION_CHATS);
+            } else if (words.trim().indexOf(' ') > 0 && RNG.nextInt(100) < 50) {
+                reply = pick(SMALL_TALK_CHATS);
+            } else {
+                return;
+            }
+            sayLater(findCandidateBot(mMyChar.invoke(null), true), reply, lastNow + 900L + RNG.nextInt(900));
+            if (topic == REPLY_INSULT && state == STATE_IDLE && RNG.nextInt(100) < 50) {
+                pendingChatTrigger = true;
+                pendingChatTriggerAt = lastNow + 3500L;
+            }
+        } catch (Throwable ignored) {}
+    }
+
     public static void tick(int currentMapId, long now) {
         try {
             lastNow = now;
@@ -699,6 +1603,7 @@ public final class SmartBotAI implements x5j3 {
                 pendingEndChatAt = 0L;
                 pendingEndChatCapsule = false;
                 clearBossHunterState();
+                resetSmallTalk(now);
                 resetToIdle(now, 60000L, 60000L, false);
                 return;
             }
@@ -727,6 +1632,10 @@ public final class SmartBotAI implements x5j3 {
             tickBossHunterCombat(currentMapId, now);
 
             Object player = mMyChar.invoke(null);
+            flushSays(now);
+            tickPlayerHealth(player, now);
+            tickBossTalk(player, now);
+            tickNpcTalk(player, now);
             boolean blocked = isBusyForInvite() || !isPlayerAlive(player);
             if (blocked) {
                 if (state != STATE_IDLE) {
@@ -735,6 +1644,7 @@ public final class SmartBotAI implements x5j3 {
                 return;
             }
 
+            tickSmallTalk(player, now);
             if (state == STATE_IDLE) {
                 if (pendingChatTrigger) {
                     if (now < pendingChatTriggerAt) {
@@ -900,7 +1810,9 @@ public final class SmartBotAI implements x5j3 {
                 || s.contains(" solo ")
                 || s.contains("thách đấu")
                 || s.contains("giao hữu");
-        if (matched && state == STATE_IDLE) {
+        if (!matched) {
+            replyToPlayer(s);
+        } else if (state == STATE_IDLE) {
             pendingChatTrigger = true;
             pendingChatTriggerAt = lastNow + 1000L;
         }

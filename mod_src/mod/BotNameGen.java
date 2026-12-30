@@ -7,22 +7,55 @@ import java.util.Random;
  * Deterministic per botId so a bot keeps the same name across ticks.
  */
 public final class BotNameGen {
-    private static final String[] NAME_PREFIXES = {
-        "goku", "vegeta", "kakarot", "cuchoi", "nro", "goku",
-        "thanhcy", "danchoi", "satthu", "acma", "ngocrong", "gacon",
-        "trumpve", "noobgm", "saiyan", "cadic", "gohan", "broly",
-        "kiwi", "ami", "becuoi", "uzunami", "xen", "fide",
-        "nappa", "yamcha", "tien", "chaozu", "krillin", "bulma",
-        "kamvd", "vigote", "fb21", "idol", "chuberong", "goten",
-        "12sqwr", "213dhr", "netbean"
+    private static final int MIN_LENGTH = 5;
+    private static final int MAX_LENGTH = 10;
+
+    private static final String[] HEROES = {
+        "goku", "vegeta", "kakarot", "cadic", "gohan", "goten",
+        "trunks", "broly", "picolo", "krillin", "yamcha", "tienshin",
+        "chaozu", "nappa", "raditz", "bardock", "fide", "cooler",
+        "xenbohung", "mabu", "bubu", "cell", "berus", "whis",
+        "hit", "jiren", "toppo", "kefla", "caulifla", "zamasu",
+        "gogeta", "vegito", "gotenks", "tapion", "janemba", "turles",
+        "bulma", "chichi", "videl", "pan", "uub", "kaio",
+        "namek", "saiyan", "xayda", "ssj", "kame"
     };
 
-    private static final String[] NAME_STARTS = {
-        "mr", "kid", "top", "pro", "x", "zz", "the", "super"
+    private static final String[] GIVEN_NAMES = {
+        "tuananh", "minhduc", "hoanglong", "quanghuy", "thanhdat", "ductrong",
+        "anhtuan", "huyhoang", "vanlam", "hoangnam", "quocbao", "giabao",
+        "minhkhoi", "trungkien", "vietanh", "duykhanh", "tienphat", "hailong",
+        "bexinh", "thuylinh", "ngoclan", "kieutrang", "baotran", "myngoc",
+        "linhchi", "thaovy", "phuongnhi", "khanhlinh", "huy", "long",
+        "dat", "nam", "khoa", "phong", "linh", "trang",
+        "yen", "hung", "cuong", "thang", "tung"
     };
 
-    private static final String[] NAME_ENDS = {
-        "x", "zz", "vn", "pro", "vip", "kun", "tv", "gm", "boy", "idol"
+    private static final String[] NICKNAMES = {
+        "gacon", "danchoi", "cuchoi", "satthu", "trumcuoi", "codon",
+        "thosan", "langtu", "daigia", "thantai", "vodoi", "bomthoi",
+        "aimong", "ngheo", "luoibieng", "noobvn", "trumup", "saibatu",
+        "cuopboss", "sanboss", "cayngoc", "bocphot", "nhoccon", "hacam",
+        "bachho", "songgio", "cantho", "saigon", "hanoi", "miendat",
+        "ngocrong", "denlong", "tiachop", "baotap"
+    };
+
+    private static final String[] TITLES = {
+        "mr", "be", "anh", "cu", "ong", "vua",
+        "trum", "chu", "em", "kid", "pro", "top",
+        "sir", "its", "thay"
+    };
+
+    private static final String[] TAILS = {
+        "vn", "pro", "vip", "kun", "tv", "boy",
+        "no1", "xx", "zz", "ne", "day", "vjp",
+        "pk", "god"
+    };
+
+    private static final String[] NUMBER_TAILS = {
+        "123", "99", "88", "68", "79", "113",
+        "007", "01", "9x", "2k", "2k1", "2k3",
+        "2k5", "86", "6789", "1st"
     };
 
     private BotNameGen() {}
@@ -41,50 +74,49 @@ public final class BotNameGen {
     public static String getName(int botId) {
         long seed = (((long) botId) * 0x9E3779B97F4A7C15L) ^ 0x517CC1B727220A95L;
         Random rnd = new Random(seed);
-        String baseName = randomValue(NAME_PREFIXES, rnd);
-        String finalName;
-        int mode = rnd.nextInt(7);
-        if (mode == 0 || mode == 1) {
-            finalName = baseName + (rnd.nextInt(990) + 10);
-        } else if (mode == 2) {
-            finalName = randomValue(NAME_STARTS, rnd) + baseName;
-        } else if (mode == 3) {
-            finalName = baseName + randomValue(NAME_ENDS, rnd);
-        } else if (mode == 4) {
-            finalName = mixNames(baseName, randomValue(NAME_PREFIXES, rnd));
-        } else if (mode == 5) {
-            finalName = makeLeetName(baseName);
-        } else {
-            finalName = "x" + baseName + "x";
+        int style = rnd.nextInt(100);
+        if (style < 25) {
+            return withTail(GIVEN_NAMES, String.valueOf(rnd.nextInt(90) + 10), rnd);
         }
-        return normalizeName(finalName, rnd);
+        if (style < 40) {
+            return withTail(HEROES, String.valueOf(rnd.nextInt(990) + 10), rnd);
+        }
+        if (style < 55) {
+            return withTail(NICKNAMES, randomValue(NUMBER_TAILS, rnd), rnd);
+        }
+        if (style < 70) {
+            return withTail(rnd.nextInt(2) == 0 ? HEROES : NICKNAMES, randomValue(TAILS, rnd), rnd);
+        }
+        if (style < 85) {
+            String title = randomValue(TITLES, rnd);
+            String tail = String.valueOf(rnd.nextInt(10));
+            String[] names = rnd.nextInt(2) == 0 ? HEROES : GIVEN_NAMES;
+            return title + withTail(names, tail, MAX_LENGTH - title.length(), rnd);
+        }
+        if (style < 95) {
+            String hero = fittingValue(HEROES, MAX_LENGTH - MIN_LENGTH + 1, rnd);
+            return hero + fittingValue(GIVEN_NAMES, MAX_LENGTH - hero.length(), rnd);
+        }
+        return "x" + withTail(HEROES, "x", MAX_LENGTH - 1, rnd);
     }
 
     private static String randomValue(String[] values, Random rnd) {
         return values[rnd.nextInt(values.length)];
     }
 
-    private static String mixNames(String first, String second) {
-        int firstLength = Math.min(first.length(), 5);
-        int secondStart = Math.max(0, second.length() / 2);
-        return first.substring(0, firstLength) + second.substring(secondStart);
+    private static String withTail(String[] values, String tail, Random rnd) {
+        return withTail(values, tail, MAX_LENGTH, rnd);
     }
 
-    private static String makeLeetName(String name) {
-        return name.replace('o', '0')
-                .replace('a', '4')
-                .replace('i', '1')
-                .replace('e', '3');
+    private static String withTail(String[] values, String tail, int maxLength, Random rnd) {
+        return fittingValue(values, maxLength - tail.length(), rnd) + tail;
     }
 
-    private static String normalizeName(String name, Random rnd) {
-        String result = name.toLowerCase().replaceAll("[^a-z0-9]", "");
-        if (result.length() > 10) {
-            result = result.substring(0, 10);
+    private static String fittingValue(String[] values, int maxLength, Random rnd) {
+        String value = randomValue(values, rnd);
+        for (int i = 0; i < 30 && value.length() > maxLength; i++) {
+            value = randomValue(values, rnd);
         }
-        while (result.length() < 5) {
-            result += rnd.nextInt(10);
-        }
-        return result;
+        return value.substring(0, Math.min(value.length(), maxLength));
     }
 }

@@ -2,33 +2,45 @@
 
 Bản mod của **Ngọc Rồng Offline 2.0.6 by Kkrot**: thêm boss, map, bot biết nói chuyện, mini game và nhiều tiện ích.
 
-> **Chỉ có bản JAR**, chơi trên PC qua giả lập J2ME.
+> **Chỉ có bản JAR**, chơi trên PC bằng giả lập KEmulator.
 
 [Có gì mới](CHANGELOG.md)
 
 ## Cách chơi
 
-1. Tải một giả lập J2ME, ví dụ [FreeJ2ME-Plus](https://github.com/TASEmulators/freej2me-plus).
-2. Mở file `NgocRongOffline.jar` bằng giả lập.
-3. Chọn **Chơi mới** rồi chọn chế độ:
+1. Tải [KEmulator nnmod](https://github.com/shinovon/KEmulator/releases/latest) rồi giải nén.
+2. Mở file `NgocRongOffline.jar` bằng KEmulator.
+3. Chỉnh [cài đặt](#cài-đặt-kemulator) trong bảng hiện ra ở lần mở đầu tiên.
+4. Chọn **Chơi mới** rồi chọn chế độ:
    - **Dễ:** x2 TNSM, vàng, ngọc và chỉ số.
    - **Gốc:** giữ nguyên như game gốc.
    - **Khó:** giảm một nửa chỉ số, TNSM và phần thưởng.
 
 > Hãy sao lưu save trước khi đổi sang bản JAR khác. Bản cũ có thể không mở được save của bản mới.
 
+### Cài đặt KEmulator
+
+| Mục             | Chọn          |
+| --------------- | ------------- |
+| Screen size     | `570` x `318` |
+| Max FPS         | `60`          |
+| Encoding        | `UTF-8`       |
+| Các mục còn lại | Giữ mặc định  |
+
+Bật **Tool → QWERTY Mode** để dùng phím tắt và gõ chữ bằng bàn phím.
+
+Save của FreeJ2ME-Plus không dùng được trên KEmulator.
+
 ### Phím tắt
 
 | Phím    | Tác dụng                    |
 | ------- | --------------------------- |
-| `Tab`   | Đổi mục tiêu                |
+| `F2`    | Đổi mục tiêu                |
 | `C`     | Dùng Capsule                |
 | `R`     | Chat                        |
 | `Space` | Ăn đậu thần                 |
 | `Y`     | Đồng ý lời mời, mở tin nhắn |
 | `Q`     | Nhặt đồ gần nhất            |
-
-Bấm phím chữ không ăn thì bật chuyển phím bàn phím trong cài đặt của giả lập.
 
 ### Lệnh chat
 
@@ -69,25 +81,40 @@ Một người mở máy chủ trong game, người còn lại nhập IP của m
 
 ## Boss
 
-Boss bắt đầu ra sau 1–5 phút vào game, chết thì 10 phút sau hồi sinh.
+Boss bắt đầu ra sau 1–5 phút vào game, chết thì 10 phút sau hồi sinh. Nhiều boss chỉ ra khi nhiệm vụ chính đã tới, xem [bảng dưới](#boss-ra-khi-nào).
 
 | Boss                      | Map                             | HP               | Rơi đồ đáng chú ý                                  |
 | ------------------------- | ------------------------------- | ---------------- | -------------------------------------------------- |
 | Baby, 3 dạng              | 179                             | 200–500 triệu    | Đồ Thần Linh, cải trang Baby, đồ có sao, Ngọc Rồng |
 | Chilled, 2 dạng           | 163                             | 150–300 triệu    | Vàng, cải trang Chilled                            |
 | Cumber, 2 dạng            | 155                             | 500 triệu – 1 tỷ | Đồ Thần Linh, Ngọc Rồng                            |
-| SSJ Broly                 | 105–110                         | 2 tỷ             |                                                    |
-| Cooler, 2 dạng            | 110                             | 200–500 triệu    |                                                    |
-| Black Goku, 2 dạng        | 93, 96, 98, 100                 | 100–200 triệu    |                                                    |
-| Võ đài Xên                | 103                             | 5–60 triệu       |                                                    |
-| Xên Bọ Hung, 3 dạng       | 100                             | 30–50 triệu      |                                                    |
-| Poc, Pic, King Kong       | 97–99                           | 25 triệu         |                                                    |
-| Android 13, 14, 15        | 104                             | 20 triệu         |                                                    |
-| Android 19, Dr. Kôrê      | 93, 94, 96                      | 15 triệu         |                                                    |
-| Fide Đại Ca, 3 dạng       | 80                              | 5–15 triệu       |                                                    |
-| Tiểu đội Bojack           | 3–6, 27–30                      | 2–10 triệu       | Ngọc xanh                                          |
-| Tiểu đội sát thủ          | 7–13, 25, 33, 34, 43, 79, 81–83 | 2–5 triệu        |                                                    |
-| Kuku, Mập Đầu Đinh, Rambo | 68–72                           | 0,5–1,5 triệu    |                                                    |
+| SSJ Broly                 | 105–110                         | 2 tỷ             | Đồ Thần Linh, Ngọc Rồng                            |
+| Cooler, 2 dạng            | 110                             | 200–500 triệu    | Vàng                                               |
+| Black Goku, 2 dạng        | 92–94, 96–100                   | 100–200 triệu    | Vàng                                               |
+| Võ đài Xên                | 103                             | 5–60 triệu       | Ngọc xanh, vàng, cải trang, Ngọc Rồng 3 sao        |
+| Xên Bọ Hung, 3 dạng       | 100                             | 30–50 triệu      | Ngọc xanh, vàng, Ngọc Rồng 4 sao                   |
+| Poc, Pic, King Kong       | 97–99                           | 25 triệu         | Cải trang, Khoáng tái chế, Capsule vỡ              |
+| Android 13, 14, 15        | 104                             | 20 triệu         | Cải trang, Khoáng tái chế, Capsule vỡ              |
+| Android 19, Dr. Kôrê      | 93, 94, 96                      | 15 triệu         | Ngọc xanh, vàng                                    |
+| Fide Đại Ca, 3 dạng       | 80                              | 5–15 triệu       | Ngọc xanh, vàng, Ngọc Rồng, cải trang              |
+| Tiểu đội Bojack           | 3–6, 27–30                      | 2–10 triệu       | Ngọc xanh, cải trang                               |
+| Tiểu đội sát thủ          | 7–13, 25, 33, 34, 43, 79, 81–83 | 2–5 triệu        | Ngọc xanh, vàng, cải trang                         |
+| Kuku, Mập Đầu Đinh, Rambo | 68–72                           | 0,5–1,5 triệu    | Ngọc xanh, vàng, cải trang                         |
+
+**Fide Vàng** 1 tỷ HP ra ở Đông Karin (map 6) từ 21 đến 22 giờ mỗi ngày. Hạ xong thì hôm sau mới ra lại.
+
+### Boss ra khi nào
+
+| Nhiệm vụ chính                | Boss mở ra                                                |
+| ----------------------------- | --------------------------------------------------------- |
+| Tìm diệt đệ tử                | Kuku, Mập Đầu Đinh, Rambo                                 |
+| Tiểu đội sát thủ              | Tiểu đội sát thủ ở map 79, 81–83                          |
+| Chạm trán Fide đại ca         | Fide Đại Ca                                               |
+| Chú bé đến từ tương lai       | Android 19, Dr. Kôrê, Black Goku ở map 92–94, 96          |
+| Chạm trán Robot sát thủ lần 3 | Poc, Pic, King Kong, Xên Bọ Hung, Black Goku ở map 97–100 |
+| Cuộc đối đầu không cân sức    | Võ đài Xên, Cooler, SSJ Broly                             |
+
+Các boss còn lại không cần nhiệm vụ.
 
 Ngoài ra còn các mini-boss đi lang thang: Pi láp, Mai, Su, Raiti, Virut, Super Broly, Sói Hẹc Quyn, Ăn Trộm và Ở Dơ.
 

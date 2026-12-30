@@ -1,12 +1,11 @@
 # DragonBallOffline
 
-Bản nâng cấp từ **Ngọc Rồng Offline 2.0.6 by Kkrot**, tích hợp sẵn **Auto-Update qua GitHub Releases**.
+Bản nâng cấp từ **Ngọc Rồng Offline 2.0.6 by Kkrot**, chạy trên máy J2ME và trên PC qua trình giả lập J2ME.
 
 Góp ý lỗi tại: https://tally.so/r/8NGNWx
 
 ## Tính năng & nâng cấp
 
-- **Tự động cập nhật:** mở game có mạng sẽ tự báo khi có bản mới, cài đè giữ nguyên dữ liệu save.
 - **Nút Focus Boss nhanh:** focus vào boss trong khu nhanh. Tắt sẵn âm thanh, bật sẵn bàn phím ảo.
 - **Map 179 (Phòng thí nghiệm Myuu) & Boss Baby:** gặp **NPC Dr. Myuu** ở Vách núi đen để vào. Boss Baby 3 dạng có rơi đồ Thần Linh, sao pha lê, cải trang Baby và Ngọc Rồng.
 - **Boss Cumber (Hành tinh ngục tù):** điều chỉnh máu và tăng tỉ lệ rơi đồ Thần Linh, Ngọc Rồng.

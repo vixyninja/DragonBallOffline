@@ -220,6 +220,7 @@ public class J2meLowerAndBridge {
         f("MyCharGoldStr", "x/xyhq", "x3u4", "Ljava/lang/String;", false, true, "Ljava/lang/String;");
         f("MyCharGem", "x/xyhq", "xrzw", "I", false, true, "I");
         f("MyCharGemStr", "x/xyhq", "xvkd", "Ljava/lang/String;", false, true, "Ljava/lang/String;");
+        m("FmtGem", "x/xi3g", "x3u4", "(J)Ljava/lang/String;", true, "(J)Ljava/lang/String;");
         f("CharFocus", "x/xyhq", "x3u4", "Lx/xyhq;", false, true, "Ljava/lang/Object;");
         f("MobFocus", "x/xyhq", "x3u4", "Lx/x9io;", false, true, "Ljava/lang/Object;");
         f("NpcFocus", "x/xyhq", "x3u4", "Lx/xkb0;", false, true, "Ljava/lang/Object;");

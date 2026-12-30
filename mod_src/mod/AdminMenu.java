@@ -302,7 +302,7 @@ public final class AdminMenu {
     private static Field fPetBody;        // Lx/x7cd;.x3u4:[Lx/xe73;
     private static Field fPetBag;         // Lx/x7cd;.xvkd:[Lx/xe73;
     private static Method mGetMyChar;     // Lx/xyhq;.x3u4:()Lx/xyhq;
-    private static Method mFmtGem;        // Lx/xi3g;.x3u4:(I)Ljava/lang/String;
+    private static Method mFmtGem;        // Lx/xi3g;.x3u4:(J)Ljava/lang/String;
     private static Field fMyCharGold;     // Lx/xyhq;.x102:J
     private static Field fMyCharGoldStr;  // Lx/xyhq;.x3u4:Ljava/lang/String;
     private static Field fMyCharGem;      // Lx/xyhq;.xrzw:I
@@ -882,7 +882,7 @@ public final class AdminMenu {
             try {
                 Class<?> cXi3g = Class.forName("x.xi3g", false, cl);
                 mGetMyChar = findMethod(cXyhq, "x3u4", cXyhq, true);
-                mFmtGem = findMethod(cXi3g, "x3u4", String.class, true, int.class);
+                mFmtGem = findMethod(cXi3g, "x3u4", String.class, true, long.class);
                 fMyCharGold = findField(cXyhq, "x102", long.class, false);
                 fMyCharGoldStr = findField(cXyhq, "x3u4", String.class, false);
                 fMyCharGem = findField(cXyhq, "xrzw", int.class, false);
@@ -2075,7 +2075,7 @@ public final class AdminMenu {
             if (myChar != null && fMyCharGem != null) {
                 fMyCharGem.setInt(myChar, nextGem);
                 if (fMyCharGemStr != null && mFmtGem != null) {
-                    fMyCharGemStr.set(myChar, mFmtGem.invoke(null, Integer.valueOf(nextGem)));
+                    fMyCharGemStr.set(myChar, mFmtGem.invoke(null, Long.valueOf(nextGem)));
                 }
             }
         } else if (!isGem && fPlayerGold != null) {
@@ -2165,7 +2165,7 @@ public final class AdminMenu {
                 int ng = fPlayerGem.getInt(player);
                 fMyCharGem.setInt(myChar, ng);
                 if (fMyCharGemStr != null && mFmtGem != null) {
-                    fMyCharGemStr.set(myChar, mFmtGem.invoke(null, Integer.valueOf(ng)));
+                    fMyCharGemStr.set(myChar, mFmtGem.invoke(null, Long.valueOf(ng)));
                 }
             }
         } catch (Throwable ignored) {}

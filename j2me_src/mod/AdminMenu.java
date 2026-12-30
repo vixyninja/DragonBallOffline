@@ -1452,7 +1452,7 @@ public final class AdminMenu {
             XAccess.setPlayerGem(player, nextGem);
             if (myChar != null) {
                 XAccess.setMyCharGem(myChar, nextGem);
-                
+                XAccess.setMyCharGemStr(myChar, XAccess.callFmtGem(nextGem));
             }
         } else if (!isGem) {
             long nextGold = XAccess.getPlayerGold(player) - cost;
@@ -1540,7 +1540,7 @@ public final class AdminMenu {
             if (true) {
                 int ng = XAccess.getPlayerGem(player);
                 XAccess.setMyCharGem(myChar, ng);
-                
+                XAccess.setMyCharGemStr(myChar, XAccess.callFmtGem(ng));
             }
         } catch (Throwable ignored) {}
     }

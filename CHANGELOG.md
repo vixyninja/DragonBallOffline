@@ -4,6 +4,12 @@ Bản mới nhất nằm trên cùng.
 
 ## Chưa phát hành
 
+### Thay đổi
+
+- Quái vùng băng tuyết còn 350–500 nghìn HP, trước là 1,35–1,5 triệu.
+- Mặc đủ 5 món Thần Linh thì quái rơi đồ ăn: 10% ở vùng băng tuyết, 5% ở map khác. Trước chỉ có 1% ở vùng băng tuyết.
+- Đồ kích hoạt rơi 1,5%, trước là 0,83%.
+
 ### Sửa lỗi
 
 - Ký gửi không bán buff cấp 2 và bánh tăng chỉ số.

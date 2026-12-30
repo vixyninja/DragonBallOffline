@@ -35472,6 +35472,12 @@
 
     if-ltz v3, :cond_87
 
+    invoke-static {v4, v5}, Lmod/SmartBotAI;->reserveBossUlt(J)Z
+
+    move-result v10
+
+    if-eqz v10, :cond_87
+
     move-object v0, p0
 
     move-object v1, p1

@@ -923,6 +923,8 @@ public final class SmartBotAI implements x5j3 {
     private static final int MAX_KNOWN_BOSSES = 32;
     private static final int MAX_BH = 24;
     private static final int MAX_ULT_CD = 32;
+    private static final int BOSS_ULT_GAP_MIN_MS = 18000;
+    private static final int BOSS_ULT_GAP_SPREAD_MS = 7000;
 
     private static int lastMapId = -1;
     private static long lastNow = 0L;
@@ -958,6 +960,7 @@ public final class SmartBotAI implements x5j3 {
     private static final int[] ultBotIds = new int[MAX_ULT_CD];
     private static final long[] ultLastAt = new long[MAX_ULT_CD];
     private static int ultRingIdx = 0;
+    private static long nextBossUltAt = 0L;
 
     private static final Object[] saySpeakers = new Object[MAX_SAYS];
     private static final String[] sayTexts = new String[MAX_SAYS];
@@ -1236,6 +1239,12 @@ public final class SmartBotAI implements x5j3 {
                 begDoneForBoss = true;
             }
         } catch (Throwable ignored) {}
+    }
+
+    public static boolean reserveBossUlt(long now) {
+        if (now < nextBossUltAt) return false;
+        nextBossUltAt = now + BOSS_ULT_GAP_MIN_MS + RNG.nextInt(BOSS_ULT_GAP_SPREAD_MS);
+        return true;
     }
 
     public static void onBotCastUlt(Object bot, Object aiState) {

@@ -2,6 +2,12 @@
 
 Bản mới nhất nằm trên cùng.
 
+## Chưa phát hành
+
+### Thay đổi
+
+- Bot không còn thi nhau tung chiêu lớn lúc boss gần chết: hai chiêu cách nhau ít nhất 18 giây nên câu hét cũng thưa hơn.
+
 ## 1.1.0 - 2026-12-30
 
 ### Thêm

@@ -48,6 +48,7 @@ public final class CostumeEffectManager {
     private static Field fItemOptCount;
 
     private static Method mMyChar;
+    private static Field fMyPet;
     private static Field fCharId;
     private static Field fCharX;
     private static Field fCharY;
@@ -127,6 +128,7 @@ public final class CostumeEffectManager {
             fItemOptCount = findField(cXe73, "x4qd", int.class, false);
 
             mMyChar = findMethod(cXyhq, "x3u4", cXyhq, true);
+            fMyPet = findField(cXyhq, "xyhq", cXyhq, true);
             fCharId = findField(cXyhq, "x652", int.class, false);
             fCharX = findField(cXyhq, "xvkd", int.class, false);
             fCharY = findField(cXyhq, "xyhq", int.class, false);
@@ -152,7 +154,7 @@ public final class CostumeEffectManager {
 
             resolved = mGetSave != null && fSavePlayer != null && fPlayerBody != null
                     && fItemOptIds != null && fItemOptParams != null && fItemOptCount != null
-                    && mMyChar != null && fCharX != null && fCharY != null
+                    && mMyChar != null && fMyPet != null && fCharX != null && fCharY != null
                     && fCharHp != null && fCharMaxHp != null && fCharMp != null && fCharMaxMp != null
                     && fMapChars != null && fMapMobs != null;
         } catch (Throwable ignored) {
@@ -359,6 +361,7 @@ public final class CostumeEffectManager {
     }
 
     private static void applyXenDrain(Object me, int px, int py, int pct, Vector mobs, Vector chars) throws IllegalAccessException {
+        Object pet = fMyPet.get(null);
         if (pct > 50) pct = 50;
         long totalHpHeal = 0L;
         long totalMpHeal = 0L;
@@ -388,7 +391,7 @@ public final class CostumeEffectManager {
         if (chars != null) {
             for (int i = 0; i < chars.size(); i++) {
                 Object ch = chars.elementAt(i);
-                if (ch == null || ch == me) continue;
+                if (ch == null || ch == me || ch == pet) continue;
                 if (isDead(ch)) continue;
                 int cx = fCharX.getInt(ch);
                 int cy = fCharY.getInt(ch);
@@ -433,10 +436,11 @@ public final class CostumeEffectManager {
     }
 
     private static void applySlowToNearbyBots(Object me, int px, int py, Vector chars) throws IllegalAccessException {
+        Object pet = fMyPet.get(null);
         int r2 = RANGE_MABU * RANGE_MABU;
         for (int i = 0; i < chars.size(); i++) {
             Object ch = chars.elementAt(i);
-            if (ch == null || ch == me || isDead(ch)) continue;
+            if (ch == null || ch == me || ch == pet || isDead(ch)) continue;
             int cx = fCharX.getInt(ch);
             int cy = fCharY.getInt(ch);
             if (distSq(px, py, cx, cy) > r2) {
@@ -489,12 +493,13 @@ public final class CostumeEffectManager {
     }
 
     private static void captureStoneTargets(Object me, int px, int py, Vector chars, Vector mobs) throws IllegalAccessException {
+        Object pet = fMyPet.get(null);
         releaseStonedTargets();
         int r2 = RANGE_MABU * RANGE_MABU;
         if (chars != null) {
             for (int i = 0; i < chars.size(); i++) {
                 Object ch = chars.elementAt(i);
-                if (ch == null || ch == me || isDead(ch)) continue;
+                if (ch == null || ch == me || ch == pet || isDead(ch)) continue;
                 int cx = fCharX.getInt(ch);
                 int cy = fCharY.getInt(ch);
                 if (distSq(px, py, cx, cy) <= r2) {

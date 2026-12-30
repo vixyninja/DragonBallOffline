@@ -8774,6 +8774,10 @@
 
     if-eq p1, v0, :cond_4c
 
+    const/16 v0, 0x9
+
+    if-eq p1, v0, :cond_4c
+
     const/16 v0, 0x1f
 
     if-ne p1, v0, :cond_4e

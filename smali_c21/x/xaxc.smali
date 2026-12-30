@@ -30,7 +30,7 @@
 
     move-result-wide p2
 
-    invoke-static {p2, p3}, Lmod/AdminMenu;->capAfkPower(J)J
+    invoke-static {p2, p3}, Lmod/core/PlayerSave;->capAfkPower(J)J
 
     move-result-wide p2
 

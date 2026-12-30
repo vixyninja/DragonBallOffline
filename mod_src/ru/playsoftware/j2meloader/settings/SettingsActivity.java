@@ -7,7 +7,7 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
-import mod.ModLog;
+import mod.core.ModLog;
 
 public class SettingsActivity extends SettingsActivitz {
     @Override

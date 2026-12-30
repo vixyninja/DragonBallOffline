@@ -5,6 +5,8 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.Random;
 import java.util.Vector;
+import mod.bot.BlackFlagBots;
+import mod.bot.PvpDuels;
 import x.x5j3;
 import x.xav5;
 
@@ -717,7 +719,7 @@ public final class SmartBotAI implements x5j3 {
                         chat(bot, savedText);
                     }
                     if (savedCapsule) {
-                        AdminMenu.queueBotCapsuleLeave(savedBotId, savedMapId, now);
+                        BlackFlagBots.queueLeave(savedBotId, savedMapId, now);
                     }
                 }
             }
@@ -926,7 +928,7 @@ public final class SmartBotAI implements x5j3 {
             int botId = ((Integer) p).intValue();
             long now = lastNow;
             resetToIdle(now, 180000L, 180000L, true);
-            AdminMenu.acceptBotChallengeNow(botId, lastMapId, 0L);
+            PvpDuels.acceptNow(botId, lastMapId, 0L);
         } catch (Throwable ignored) {}
     }
 }

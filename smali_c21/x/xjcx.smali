@@ -13023,7 +13023,7 @@
     :cond_669
     sput-boolean v3, Lx/xjcx;->x102:Z
 
-    invoke-static {}, Lmod/AdminMenu;->onGameTick()V
+    invoke-static {}, Lmod/ModLoop;->onGameTick()V
 
     return-void
 

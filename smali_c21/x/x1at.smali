@@ -9123,7 +9123,7 @@
 
     invoke-virtual {v0, v1}, Lx/x3l5;->xv4z(I)V
 
-    invoke-virtual {p0}, Lx/x1at;->x652()V
+    invoke-direct {p0}, Lx/x1at;->resetUnlessUiOpen()V
 
     invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
 
@@ -9236,7 +9236,7 @@
     invoke-virtual {p2, v2}, Lx/xyhq;->x3u4(S)V
 
     :goto_58
-    invoke-virtual {p0}, Lx/x1at;->x652()V
+    invoke-direct {p0}, Lx/x1at;->resetUnlessUiOpen()V
 
     iput-object p1, p0, Lx/x1at;->x3u4:Lx/xki7;
 
@@ -9296,7 +9296,7 @@
 
     invoke-virtual {p2, v0}, Lx/x3l5;->xv4z(I)V
 
-    invoke-virtual {p0}, Lx/x1at;->x652()V
+    invoke-direct {p0}, Lx/x1at;->resetUnlessUiOpen()V
 
     :cond_98
     invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
@@ -13830,9 +13830,7 @@
 
     if-ge v1, v7, :cond_655
 
-    invoke-static {}, Lx/xjcx;->x4qd()V
-
-    invoke-static {}, Lx/xjcx;->x004()V
+    invoke-static {}, Lx/x1at;->clearInputUnlessUiOpen()V
 
     iget v1, v0, Lx/x1at;->xjcx:I
 
@@ -14468,9 +14466,7 @@
     :goto_84c
     iput-object v6, v1, Lx/xyhq;->xvkd:Lx/xav5;
 
-    invoke-static {}, Lx/xjcx;->x4qd()V
-
-    invoke-static {}, Lx/xjcx;->x004()V
+    invoke-static {}, Lx/x1at;->clearInputUnlessUiOpen()V
 
     goto/16 :goto_125
 
@@ -14689,9 +14685,7 @@
     invoke-virtual {v1}, Lx/x3l5;->xz82()V
 
     :cond_913
-    invoke-static {}, Lx/xjcx;->x4qd()V
-
-    invoke-static {}, Lx/xjcx;->x004()V
+    invoke-static {}, Lx/x1at;->clearInputUnlessUiOpen()V
 
     goto :goto_924
 
@@ -15407,6 +15401,63 @@
     add-int/lit8 v0, v0, 0x1
 
     goto :next
+
+    :done
+    return-void
+.end method
+
+.method private static isUiOpen()Z
+    .registers 1
+
+    sget-object v0, Lx/xjcx;->x3u4:Lx/x9jw;
+
+    iget-boolean v0, v0, Lx/x9jw;->x3u4:Z
+
+    if-nez v0, :result
+
+    sget-object v0, Lx/xjcx;->x3u4:Lx/xvdb;
+
+    iget-boolean v0, v0, Lx/xvdb;->x3u4:Z
+
+    if-nez v0, :result
+
+    invoke-static {}, Lx/x36u;->x3u4()Lx/x36u;
+
+    move-result-object v0
+
+    iget-boolean v0, v0, Lx/x36u;->x3u4:Z
+
+    :result
+    return v0
+.end method
+
+.method private static clearInputUnlessUiOpen()V
+    .registers 1
+
+    invoke-static {}, Lx/x1at;->isUiOpen()Z
+
+    move-result v0
+
+    if-nez v0, :done
+
+    invoke-static {}, Lx/xjcx;->x4qd()V
+
+    invoke-static {}, Lx/xjcx;->x004()V
+
+    :done
+    return-void
+.end method
+
+.method private resetUnlessUiOpen()V
+    .registers 2
+
+    invoke-static {}, Lx/x1at;->isUiOpen()Z
+
+    move-result v0
+
+    if-nez v0, :done
+
+    invoke-virtual {p0}, Lx/x1at;->x652()V
 
     :done
     return-void
@@ -25287,9 +25338,7 @@
 
     if-ge v1, v2, :cond_ca
 
-    invoke-static {}, Lx/xjcx;->x4qd()V
-
-    invoke-static {}, Lx/xjcx;->x004()V
+    invoke-static {}, Lx/x1at;->clearInputUnlessUiOpen()V
 
     invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
 
@@ -25455,9 +25504,7 @@
 
     iput-object v1, v0, Lx/xyhq;->xvkd:Lx/xav5;
 
-    invoke-static {}, Lx/xjcx;->x4qd()V
-
-    invoke-static {}, Lx/xjcx;->x004()V
+    invoke-static {}, Lx/x1at;->clearInputUnlessUiOpen()V
 
     :cond_f9
     return-void

@@ -40,7 +40,7 @@ public final class FocusBossButton {
                 return;
             }
             locate(center);
-            pressed = XAccess.callIsPtrHoldIn(center[0] - 16, center[1] - 16, 32, 32) && canFocus();
+            pressed = XAccess.callIsPtrHoldIn(center[0] - 16, center[1] - 16, 32, 32) && canFocus() && !findBosses().isEmpty();
             if (!pressed) return;
             XAccess.setPtrDown(false);
             if (XAccess.getPtrClick() && XAccess.getPtrRelease()) {
@@ -61,7 +61,7 @@ public final class FocusBossButton {
 
     public static void paint(Object graphics) {
         try {
-            if (graphics == null) return;
+            if (graphics == null || findBosses().isEmpty()) return;
             locate(center);
             int x = center[0];
             int y = center[1];
@@ -122,13 +122,13 @@ public final class FocusBossButton {
         }
     }
 
-    private static void focusNext() throws Exception {
+    private static Vector findBosses() throws Exception {
+        Vector bosses = new Vector();
         Object myChar = XAccess.callGetMyChar();
+        xfi1 chars = XAccess.getMapChars();
+        if (myChar == null || chars == null) return bosses;
         Object myPet = XAccess.getMyPet();
         int myId = XAccess.getCharId(myChar);
-        xfi1 chars = XAccess.getMapChars();
-        if (chars == null) return;
-        Vector bosses = new Vector();
         for (int i = 0; i < chars.size(); i++) {
             Object ch = chars.elementAt(i);
             if (ch == null || ch == myChar || ch == myPet) continue;
@@ -138,7 +138,13 @@ public final class FocusBossButton {
             if (XAccess.getCharHp(ch) <= 0L || status == 5 || status == 14) continue;
             bosses.addElement(ch);
         }
+        return bosses;
+    }
+
+    private static void focusNext() throws Exception {
+        Vector bosses = findBosses();
         if (bosses.isEmpty()) return;
+        Object myChar = XAccess.callGetMyChar();
         lastIndex = (lastIndex + 1) % bosses.size();
         Object target = bosses.elementAt(lastIndex);
         XAccess.callCharFocusManual(myChar, target);

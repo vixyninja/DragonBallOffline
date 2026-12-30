@@ -15369,6 +15369,201 @@
     return v0
 .end method
 
+.method private static clearFinishedCooldowns([Lx/xki7;)V
+    .registers 7
+
+    const/4 v0, 0x0
+
+    :next
+    array-length v1, p0
+
+    if-ge v0, v1, :done
+
+    aget-object v1, p0, v0
+
+    if-eqz v1, :skip
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v2
+
+    iget-wide v4, v1, Lx/xki7;->xvkd:J
+
+    sub-long/2addr v2, v4
+
+    iget v4, v1, Lx/xki7;->xvkd:I
+
+    int-to-long v4, v4
+
+    cmp-long v2, v2, v4
+
+    if-ltz v2, :skip
+
+    const/4 v2, 0x0
+
+    iput-boolean v2, v1, Lx/xki7;->x3u4:Z
+
+    :skip
+    add-int/lit8 v0, v0, 0x1
+
+    goto :next
+
+    :done
+    return-void
+.end method
+
+.method private continueAutoAttack()V
+    .registers 5
+
+    const/4 v0, 0x0
+
+    const/4 v3, 0x1
+
+    sget v1, Lx/xjcx;->x1oh:I
+
+    rem-int/lit8 v1, v1, 0x5
+
+    if-nez v1, :cooldown
+
+    iget v1, p0, Lx/x1at;->xhyo:I
+
+    if-lez v1, :cooldown
+
+    invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
+
+    move-result-object v1
+
+    iget-object v1, v1, Lx/xyhq;->x3u4:Lx/xuxs;
+
+    if-nez v1, :cooldown
+
+    invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
+
+    move-result-object v1
+
+    iget-object v1, v1, Lx/xyhq;->x3u4:Lx/xki7;
+
+    if-eqz v1, :check_mob
+
+    invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
+
+    move-result-object v1
+
+    iget-object v1, v1, Lx/xyhq;->x3u4:Lx/xki7;
+
+    iget-object v1, v1, Lx/xki7;->x3u4:Lx/xfxq;
+
+    invoke-virtual {v1}, Lx/xfxq;->xvkd()Z
+
+    move-result v1
+
+    if-nez v1, :done
+
+    invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
+
+    move-result-object v1
+
+    iget-object v1, v1, Lx/xyhq;->x3u4:Lx/xki7;
+
+    iget-boolean v1, v1, Lx/xki7;->x3u4:Z
+
+    if-eqz v1, :check_mob
+
+    goto :done
+
+    :check_mob
+    invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
+
+    move-result-object v1
+
+    iget-object v1, v1, Lx/xyhq;->x3u4:Lx/x9io;
+
+    if-eqz v1, :check_player
+
+    invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
+
+    move-result-object v1
+
+    iget-object v1, v1, Lx/xyhq;->x3u4:Lx/x9io;
+
+    iget v1, v1, Lx/x9io;->xaqf:I
+
+    if-eq v1, v3, :check_player
+
+    invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
+
+    move-result-object v1
+
+    iget-object v1, v1, Lx/xyhq;->x3u4:Lx/x9io;
+
+    iget v1, v1, Lx/x9io;->xaqf:I
+
+    if-eqz v1, :check_player
+
+    invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
+
+    move-result-object v1
+
+    iget-object v1, v1, Lx/xyhq;->x3u4:Lx/xyhq;
+
+    if-eqz v1, :check_skill
+
+    :check_player
+    invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
+
+    move-result-object v1
+
+    iget-object v1, v1, Lx/xyhq;->x3u4:Lx/xyhq;
+
+    if-eqz v1, :cooldown
+
+    invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
+
+    move-result-object v1
+
+    invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
+
+    move-result-object v2
+
+    iget-object v2, v2, Lx/xyhq;->x3u4:Lx/xyhq;
+
+    invoke-virtual {v1, v2}, Lx/xyhq;->xvkd(Lx/xyhq;)Z
+
+    move-result v1
+
+    if-eqz v1, :cooldown
+
+    :check_skill
+    invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
+
+    move-result-object v1
+
+    iget-object v1, v1, Lx/xyhq;->x3u4:Lx/xki7;
+
+    iget-boolean v1, v1, Lx/xki7;->x3u4:Z
+
+    if-eqz v1, :attack
+
+    goto :done
+
+    :attack
+    invoke-direct {p0, v0, v3}, Lx/x1at;->x3u4(ZZ)V
+
+    :cooldown
+    iget v1, p0, Lx/x1at;->xhyo:I
+
+    if-le v1, v3, :done
+
+    iget v1, p0, Lx/x1at;->xhyo:I
+
+    sub-int/2addr v1, v3
+
+    iput v1, p0, Lx/x1at;->xhyo:I
+
+    :done
+    return-void
+.end method
+
 .method private x43l()V
     .registers 25
 
@@ -16835,146 +17030,7 @@
     const/16 v21, 0x5
 
     :goto_53a
-    sget v1, Lx/xjcx;->x1oh:I
-
-    rem-int/lit8 v1, v1, 0x5
-
-    if-nez v1, :cond_5b7
-
-    iget v1, v0, Lx/x1at;->xhyo:I
-
-    if-lez v1, :cond_5b7
-
-    invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
-
-    move-result-object v1
-
-    iget-object v1, v1, Lx/xyhq;->x3u4:Lx/xuxs;
-
-    if-nez v1, :cond_5b7
-
-    invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
-
-    move-result-object v1
-
-    iget-object v1, v1, Lx/xyhq;->x3u4:Lx/xki7;
-
-    if-eqz v1, :cond_56d
-
-    invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
-
-    move-result-object v1
-
-    iget-object v1, v1, Lx/xyhq;->x3u4:Lx/xki7;
-
-    iget-object v1, v1, Lx/xki7;->x3u4:Lx/xfxq;
-
-    invoke-virtual {v1}, Lx/xfxq;->xvkd()Z
-
-    move-result v1
-
-    if-nez v1, :cond_5c0
-
-    invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
-
-    move-result-object v1
-
-    iget-object v1, v1, Lx/xyhq;->x3u4:Lx/xki7;
-
-    iget-boolean v1, v1, Lx/xki7;->x3u4:Z
-
-    if-eqz v1, :cond_56d
-
-    goto :goto_5c0
-
-    :cond_56d
-    invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
-
-    move-result-object v1
-
-    iget-object v1, v1, Lx/xyhq;->x3u4:Lx/x9io;
-
-    if-eqz v1, :cond_591
-
-    invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
-
-    move-result-object v1
-
-    iget-object v1, v1, Lx/xyhq;->x3u4:Lx/x9io;
-
-    iget v1, v1, Lx/x9io;->xaqf:I
-
-    if-eq v1, v6, :cond_591
-
-    invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
-
-    move-result-object v1
-
-    iget-object v1, v1, Lx/xyhq;->x3u4:Lx/x9io;
-
-    iget v1, v1, Lx/x9io;->xaqf:I
-
-    if-eqz v1, :cond_591
-
-    invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
-
-    move-result-object v1
-
-    iget-object v1, v1, Lx/xyhq;->x3u4:Lx/xyhq;
-
-    if-eqz v1, :cond_5a9
-
-    :cond_591
-    invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
-
-    move-result-object v1
-
-    iget-object v1, v1, Lx/xyhq;->x3u4:Lx/xyhq;
-
-    if-eqz v1, :cond_5b7
-
-    invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
-
-    move-result-object v1
-
-    invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
-
-    move-result-object v2
-
-    iget-object v2, v2, Lx/xyhq;->x3u4:Lx/xyhq;
-
-    invoke-virtual {v1, v2}, Lx/xyhq;->xvkd(Lx/xyhq;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_5b7
-
-    :cond_5a9
-    invoke-static {}, Lx/xyhq;->x3u4()Lx/xyhq;
-
-    move-result-object v1
-
-    iget-object v1, v1, Lx/xyhq;->x3u4:Lx/xki7;
-
-    iget-boolean v1, v1, Lx/xki7;->x3u4:Z
-
-    if-eqz v1, :cond_5b4
-
-    goto :goto_5c0
-
-    :cond_5b4
-    invoke-direct {v0, v7, v6}, Lx/x1at;->x3u4(ZZ)V
-
-    :cond_5b7
-    iget v1, v0, Lx/x1at;->xhyo:I
-
-    if-le v1, v6, :cond_5c0
-
-    iget v1, v0, Lx/x1at;->xhyo:I
-
-    sub-int/2addr v1, v6
-
-    iput v1, v0, Lx/x1at;->xhyo:I
+    invoke-direct {v0}, Lx/x1at;->continueAutoAttack()V
 
     :cond_5c0
     :goto_5c0
@@ -32949,6 +33005,32 @@
 
     :try_start_3
     invoke-direct {p0}, Lx/x1at;->x5e6()V
+
+    sget-object v0, Lx/xjcx;->x3u4:Lx/x9jw;
+
+    iget-boolean v0, v0, Lx/x9jw;->x3u4:Z
+
+    if-eqz v0, :updated
+
+    sget-object v0, Lx/x004;->xvkd:Lx/x004;
+
+    if-nez v0, :updated
+
+    sget-object v0, Lx/xjcx;->x3u4:Lx/xqfu;
+
+    if-ne v0, p0, :updated
+
+    sget-object v0, Lx/x1at;->x3u4:[Lx/xki7;
+
+    invoke-static {v0}, Lx/x1at;->clearFinishedCooldowns([Lx/xki7;)V
+
+    sget-object v0, Lx/x1at;->xvkd:[Lx/xki7;
+
+    invoke-static {v0}, Lx/x1at;->clearFinishedCooldowns([Lx/xki7;)V
+
+    invoke-direct {p0}, Lx/x1at;->continueAutoAttack()V
+
+    :updated
     :try_end_6
     .catchall {:try_start_3 .. :try_end_6} :catchall_a
 

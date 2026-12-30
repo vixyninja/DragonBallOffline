@@ -57,7 +57,7 @@ if ($LASTEXITCODE -ne 0) { throw "javac J2meLowerAndBridge failed ($LASTEXITCODE
 if ($LASTEXITCODE -ne 0) { throw "J2meLowerAndBridge failed ($LASTEXITCODE)" }
 
 Write-Host "[4/6] Compiling j2me_src/mod for CLDC 1.1 / MIDP 2.0..."
-$modSrc = Get-ChildItem (Join-Path $RepoRoot "j2me_src\mod") -Filter "*.java" | ForEach-Object { $_.FullName }
+$modSrc = Get-ChildItem (Join-Path $RepoRoot "j2me_src\mod") -Recurse -Filter "*.java" | ForEach-Object { $_.FullName }
 & $Javac -source 1.3 -target 1.1 -encoding UTF-8 -bootclasspath $BootCp -classpath "$GameV47Jar;$BridgeClsDir" -d $ModClsDir $modSrc
 if ($LASTEXITCODE -ne 0) { throw "javac j2me_src/mod failed ($LASTEXITCODE)" }
 

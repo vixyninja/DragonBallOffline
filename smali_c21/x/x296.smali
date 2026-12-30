@@ -4017,7 +4017,7 @@
     goto/16 :goto_bb
 
     :cond_14
-    invoke-static {}, Lmod/AdminMenu;->checkDhvtCooldownMsg()Ljava/lang/String;
+    invoke-static {}, Lmod/npc/DhvtCooldown;->getMessage()Ljava/lang/String;
 
     move-result-object v1
 
@@ -4113,7 +4113,7 @@
     iput-wide v3, v0, Lx/x7cd;->x3u4:J
 
     :goto_6b
-    invoke-static {}, Lmod/AdminMenu;->markDhvtRegistered()V
+    invoke-static {}, Lmod/npc/DhvtCooldown;->markRegistered()V
 
     sput p0, Lx/x296;->x004:I
 

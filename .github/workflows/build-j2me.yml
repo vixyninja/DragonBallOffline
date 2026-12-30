@@ -83,7 +83,7 @@ jobs:
             -bootclasspath "$BOOTCP" \
             -classpath "build/j2me/game_v47.jar:build/j2me/bridge_cls" \
             -d build/j2me/mod_cls \
-            j2me_src/mod/*.java
+            $(find j2me_src/mod -name '*.java')
 
       - name: Preverify classes with ProGuard (-microedition)
         run: |

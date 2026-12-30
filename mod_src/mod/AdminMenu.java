@@ -111,9 +111,10 @@ public final class AdminMenu {
     private static Field fPlayerMaxKi;       // Lx/x7cd;.x4f0:I
     private static Field fMyCharMaxKi;       // Lx/xyhq;.x4qd:J
     private static int cakeAppliedId = -1;
-    private static int cakeExpectedHp = -1;
-    private static int cakeExpectedKi = -1;
-    private static int cakeExpectedDmg = -1;
+    private static int buffExpectedHp = -1;
+    private static int buffExpectedKi = -1;
+    private static int buffExpectedDmg = -1;
+    private static int buffExpectedCrit = -1;
     private static Field fKyGuiBuffArr;      // Lx/xb73;.x1oh:[I
     private static Field fKyGuiListings;     // Lx/xb73;.x3u4:[Lx/xns7;
     private static Class<?> cXns7;
@@ -242,12 +243,6 @@ public final class AdminMenu {
     private static Field fMyCharDmg;      // Lx/xyhq;.xz82:I
     private static Field fMyCharCrit;     // Lx/xyhq;.xira:I
     private static int osinAppliedMealId = -1;
-    private static int osinLastBaseHp = -1;
-    private static int osinLastBaseDmg = -1;
-    private static int osinLastBaseCrit = -1;
-    private static int osinExpectedHp = -1;
-    private static int osinExpectedDmg = -1;
-    private static int osinExpectedCrit = -1;
     private static Field fItemTplId;      // Lx/xkok;.x3u4:S
     private static Field fItemTplIcon;    // Lx/xkok;.xvkd:S
     private static Method mSetBuffTimer;  // Lx/x6gh;.x4qd:(Lx/x7cd;II)V
@@ -1704,7 +1699,9 @@ public final class AdminMenu {
 
     private static void syncOsinMealBuffNow() {
         if (fBuffIds == null || fBuffStarts == null || fBuffDurs == null
-                || fMyCharItemTime == null || mFindItemTime == null || ctorItemTime == null) {
+                || fMyCharItemTime == null || mFindItemTime == null || ctorItemTime == null
+                || fPlayerMaxHp == null || fPlayerMaxKi == null || fPlayerDmg == null || fPlayerCrit == null
+                || mSyncBag == null || mSyncMyCharStats == null) {
             return;
         }
         try {
@@ -1752,36 +1749,6 @@ public final class AdminMenu {
                 }
             }
 
-            // Apply / refresh / clear real +5% stats on player + myChar
-            if (activeMealId != osinAppliedMealId) {
-                if (osinAppliedMealId > 0) {
-                    // Previous meal expired or switched -> recalc clean base stats first
-                    if (mSyncBag != null) mSyncBag.invoke(null, player, Boolean.FALSE);
-                    osinAppliedMealId = -1;
-                    osinExpectedHp = -1;
-                    osinExpectedDmg = -1;
-                    osinExpectedCrit = -1;
-                }
-                if (activeMealId > 0) {
-                    applyOsinMealBonus(player, activeMealId);
-                }
-            } else if (activeMealId > 0) {
-                // Re-apply if game's x6gh.x3u4 recalculated stats back to base
-                boolean needsReapply = false;
-                if (activeMealId == 880 && fPlayerDmg != null && osinExpectedDmg > 0) {
-                    int cur = fPlayerDmg.getInt(player);
-                    if (cur != osinExpectedDmg) needsReapply = true;
-                } else if (activeMealId == 881 && fPlayerCrit != null && osinExpectedCrit > 0) {
-                    int cur = fPlayerCrit.getInt(player);
-                    if (cur != osinExpectedCrit) needsReapply = true;
-                } else if (activeMealId == 882 && fPlayerMaxHp != null && osinExpectedHp > 0) {
-                    int cur = fPlayerMaxHp.getInt(player);
-                    if (cur != osinExpectedHp) needsReapply = true;
-                }
-                if (needsReapply) {
-                    applyOsinMealBonus(player, activeMealId);
-                }
-            }
             // Sync Bánh tét (752: +20%) & Bánh chưng (753: +30%) icons & stats (45 min)
             int activeCakeIdx = -1;
             for (int c = 0; c < CAKE_ITEM_IDS.length; c++) {
@@ -1810,56 +1777,56 @@ public final class AdminMenu {
                 }
             }
             int activeCakeId = activeCakeIdx >= 0 ? CAKE_ITEM_IDS[activeCakeIdx] : -1;
-            if (activeCakeId != cakeAppliedId) {
-                if (cakeAppliedId > 0) {
-                    if (mSyncBag != null) mSyncBag.invoke(null, player, Boolean.FALSE);
-                    cakeAppliedId = -1;
-                    cakeExpectedHp = -1;
-                    cakeExpectedKi = -1;
-                    cakeExpectedDmg = -1;
-                    if (activeMealId > 0) applyOsinMealBonus(player, activeMealId);
-                }
-                if (activeCakeIdx >= 0) {
-                    applyCakeBonus(player, activeCakeIdx);
-                }
-            } else if (activeCakeIdx >= 0) {
-                boolean needsCakeReapply = false;
-                if (fPlayerMaxHp != null && cakeExpectedHp > 0 && fPlayerMaxHp.getInt(player) != cakeExpectedHp) needsCakeReapply = true;
-                if (fPlayerMaxKi != null && cakeExpectedKi > 0 && fPlayerMaxKi.getInt(player) != cakeExpectedKi) needsCakeReapply = true;
-                if (fPlayerDmg != null && cakeExpectedDmg > 0 && fPlayerDmg.getInt(player) != cakeExpectedDmg) needsCakeReapply = true;
-                if (needsCakeReapply) {
-                    applyCakeBonus(player, activeCakeIdx);
-                }
+            boolean buffActive = activeMealId > 0 || activeCakeId > 0;
+            if (activeMealId != osinAppliedMealId || activeCakeId != cakeAppliedId
+                    || (buffActive && buffedStatsChanged(player))) {
+                applyBuffBonuses(player, activeMealId, activeCakeIdx);
             }
         } catch (Throwable ignored) {}
     }
 
-    private static void applyCakeBonus(Object player, int cakeIdx) {
-        try {
+    private static boolean buffedStatsChanged(Object player) throws Exception {
+        return fPlayerMaxHp.getInt(player) != buffExpectedHp
+                || fPlayerMaxKi.getInt(player) != buffExpectedKi
+                || fPlayerDmg.getInt(player) != buffExpectedDmg
+                || fPlayerCrit.getInt(player) != buffExpectedCrit;
+    }
+
+    private static int addPercent(int base, int pct) {
+        long boosted = base + Math.max(1L, (long) base * pct / 100L);
+        return (int) Math.min(Integer.MAX_VALUE, boosted);
+    }
+
+    private static void applyBuffBonuses(Object player, int mealId, int cakeIdx) throws Exception {
+        mSyncBag.invoke(null, player, Boolean.TRUE);
+        int hp = fPlayerMaxHp.getInt(player);
+        int ki = fPlayerMaxKi.getInt(player);
+        int dmg = fPlayerDmg.getInt(player);
+        int crit = fPlayerCrit.getInt(player);
+        if (mealId == 880) {
+            dmg = addPercent(dmg, 5);
+        } else if (mealId == 881) {
+            crit += 5;
+        } else if (mealId == 882) {
+            hp = addPercent(hp, 5);
+        }
+        if (cakeIdx >= 0) {
             int pct = CAKE_BONUS_PCT[cakeIdx];
-            cakeAppliedId = CAKE_ITEM_IDS[cakeIdx];
-            if (fPlayerMaxHp != null) {
-                int base = fPlayerMaxHp.getInt(player);
-                int boosted = base + Math.max(1, (int) (((long) base * (long) pct) / 100L));
-                cakeExpectedHp = boosted;
-                fPlayerMaxHp.setInt(player, boosted);
-            }
-            if (fPlayerMaxKi != null) {
-                int base = fPlayerMaxKi.getInt(player);
-                int boosted = base + Math.max(1, (int) (((long) base * (long) pct) / 100L));
-                cakeExpectedKi = boosted;
-                fPlayerMaxKi.setInt(player, boosted);
-            }
-            if (fPlayerDmg != null) {
-                int base = fPlayerDmg.getInt(player);
-                int boosted = base + Math.max(1, (int) (((long) base * (long) pct) / 100L));
-                cakeExpectedDmg = boosted;
-                fPlayerDmg.setInt(player, boosted);
-            }
-            if (mSyncMyCharStats != null) {
-                mSyncMyCharStats.invoke(null);
-            }
-        } catch (Throwable ignored) {}
+            hp = addPercent(hp, pct);
+            ki = addPercent(ki, pct);
+            dmg = addPercent(dmg, pct);
+        }
+        fPlayerMaxHp.setInt(player, hp);
+        fPlayerMaxKi.setInt(player, ki);
+        fPlayerDmg.setInt(player, dmg);
+        fPlayerCrit.setInt(player, crit);
+        mSyncMyCharStats.invoke(null);
+        buffExpectedHp = hp;
+        buffExpectedKi = ki;
+        buffExpectedDmg = dmg;
+        buffExpectedCrit = crit;
+        osinAppliedMealId = mealId;
+        cakeAppliedId = cakeIdx >= 0 ? CAKE_ITEM_IDS[cakeIdx] : -1;
     }
 
     private static void useCakeItem(int idx) throws Exception {
@@ -1919,34 +1886,6 @@ public final class AdminMenu {
         if (mSaveNow != null) mSaveNow.invoke(save);
         syncOsinMealBuffNow();
         ModLog.log("Used Cake id=" + itemId + " (+" + CAKE_BONUS_PCT[idx] + "% stats, 45m)");
-    }
-
-    private static void applyOsinMealBonus(Object player, int mealId) {
-        try {
-            osinAppliedMealId = mealId;
-            if (mealId == 880 && fPlayerDmg != null) {
-                int base = fPlayerDmg.getInt(player);
-                int boosted = base + Math.max(1, (int) (((long) base * 5L) / 100L));
-                osinLastBaseDmg = base;
-                osinExpectedDmg = boosted;
-                fPlayerDmg.setInt(player, boosted);
-            } else if (mealId == 881 && fPlayerCrit != null) {
-                int base = fPlayerCrit.getInt(player);
-                int boosted = base + 5;
-                osinLastBaseCrit = base;
-                osinExpectedCrit = boosted;
-                fPlayerCrit.setInt(player, boosted);
-            } else if (mealId == 882 && fPlayerMaxHp != null) {
-                int base = fPlayerMaxHp.getInt(player);
-                int boosted = base + Math.max(1, (int) (((long) base * 5L) / 100L));
-                osinLastBaseHp = base;
-                osinExpectedHp = boosted;
-                fPlayerMaxHp.setInt(player, boosted);
-            }
-            if (mSyncMyCharStats != null) {
-                mSyncMyCharStats.invoke(null);
-            }
-        } catch (Throwable ignored) {}
     }
 
     private static void useOsinMealItem(int idx) throws Exception {

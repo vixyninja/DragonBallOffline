@@ -2829,6 +2829,7 @@ public final class AdminMenu {
             if (false || false || false) return;
             Object myChar = XAccess.callGetMyChar();
             if (myChar == null) return;
+            Object myPet = XAccess.getMyPet();
             int myId = XAccess.getCharId(myChar);
             xfi1 chars = XAccess.getMapChars();
             if (chars == null || chars.isEmpty()) {
@@ -2838,7 +2839,7 @@ public final class AdminMenu {
             int n = chars.size();
             for (int i = 0; i < n; i++) {
                 Object c = chars.elementAt(i);
-                if (c == null || c == myChar) continue;
+                if (c == null || c == myChar || c == myPet) continue;
                 int cid = XAccess.getCharId(c);
                 if (cid >= 0 || cid == -myId) continue;
                 long hp = true ? XAccess.getCharHp(c) : 1L;

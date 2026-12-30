@@ -215,6 +215,7 @@ public final class CostumeEffectManager {
     }
 
     private static void applyXenDrain(Object me, int px, int py, int pct, Vector mobs, Vector chars) {
+        Object pet = XAccess.getMyPet();
         if (pct > 50) pct = 50;
         long totalHpHeal = 0L;
         long totalMpHeal = 0L;
@@ -244,7 +245,7 @@ public final class CostumeEffectManager {
         if (chars != null) {
             for (int i = 0; i < chars.size(); i++) {
                 Object ch = chars.elementAt(i);
-                if (ch == null || ch == me) continue;
+                if (ch == null || ch == me || ch == pet) continue;
                 if (isDead(ch)) continue;
                 int cx = XAccess.getCharX(ch);
                 int cy = XAccess.getCharY(ch);
@@ -289,10 +290,11 @@ public final class CostumeEffectManager {
     }
 
     private static void applySlowToNearbyBots(Object me, int px, int py, Vector chars) {
+        Object pet = XAccess.getMyPet();
         int r2 = RANGE_MABU * RANGE_MABU;
         for (int i = 0; i < chars.size(); i++) {
             Object ch = chars.elementAt(i);
-            if (ch == null || ch == me || isDead(ch)) continue;
+            if (ch == null || ch == me || ch == pet || isDead(ch)) continue;
             int cx = XAccess.getCharX(ch);
             int cy = XAccess.getCharY(ch);
             if (distSq(px, py, cx, cy) > r2) {
@@ -345,12 +347,13 @@ public final class CostumeEffectManager {
     }
 
     private static void captureStoneTargets(Object me, int px, int py, Vector chars, Vector mobs) {
+        Object pet = XAccess.getMyPet();
         releaseStonedTargets();
         int r2 = RANGE_MABU * RANGE_MABU;
         if (chars != null) {
             for (int i = 0; i < chars.size(); i++) {
                 Object ch = chars.elementAt(i);
-                if (ch == null || ch == me || isDead(ch)) continue;
+                if (ch == null || ch == me || ch == pet || isDead(ch)) continue;
                 int cx = XAccess.getCharX(ch);
                 int cy = XAccess.getCharY(ch);
                 if (distSq(px, py, cx, cy) <= r2) {

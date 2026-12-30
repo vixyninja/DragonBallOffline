@@ -302,6 +302,7 @@ public final class AdminMenu {
     private static Field fPetBody;        // Lx/x7cd;.x3u4:[Lx/xe73;
     private static Field fPetBag;         // Lx/x7cd;.xvkd:[Lx/xe73;
     private static Method mGetMyChar;     // Lx/xyhq;.x3u4:()Lx/xyhq;
+    private static Field fMyPet;          // Lx/xyhq;.xyhq:Lx/xyhq;
     private static Method mFmtGem;        // Lx/xi3g;.x3u4:(J)Ljava/lang/String;
     private static Field fMyCharGold;     // Lx/xyhq;.x102:J
     private static Field fMyCharGoldStr;  // Lx/xyhq;.x3u4:Ljava/lang/String;
@@ -826,6 +827,7 @@ public final class AdminMenu {
                 fMyCharMaxHp = findField(cXyhq, "x004", long.class, false);
                 fMyCharMaxKi = findField(cXyhq, "x4qd", long.class, false);
                 fMyCharDmg = findField(cXyhq, "xz82", long.class, false);
+                fMyPet = findField(cXyhq, "xyhq", cXyhq, true);
                 fMyCharCrit = findField(cXyhq, "xira", int.class, false);
                 fItemTplId = findField(cXkok, "x3u4", short.class, false);
                 fItemTplIcon = findField(cXkok, "xvkd", short.class, false);
@@ -3485,6 +3487,7 @@ public final class AdminMenu {
             if (mGetMyChar == null || fMapChars == null || fCharId == null) return;
             Object myChar = mGetMyChar.invoke(null);
             if (myChar == null) return;
+            Object myPet = fMyPet != null ? fMyPet.get(null) : null;
             int myId = fCharId.getInt(myChar);
             xfi1 chars = (xfi1) fMapChars.get(null);
             if (chars == null || chars.isEmpty()) {
@@ -3494,7 +3497,7 @@ public final class AdminMenu {
             int n = chars.size();
             for (int i = 0; i < n; i++) {
                 Object c = chars.elementAt(i);
-                if (c == null || c == myChar) continue;
+                if (c == null || c == myChar || c == myPet) continue;
                 int cid = fCharId.getInt(c);
                 if (cid >= 0 || cid == -myId) continue;
                 long hp = fCharHp != null ? fCharHp.getLong(c) : 1L;

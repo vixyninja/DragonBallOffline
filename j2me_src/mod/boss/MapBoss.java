@@ -97,17 +97,21 @@ abstract class MapBoss {
     }
 
     private void register() throws Exception {
-        if (boss != null) return;
-        XAccess.callBossEnsureInit();
         Object[] bosses = XAccess.getBossArr();
+        if (boss != null && bosses[slot] == boss) return;
+        XAccess.callBossEnsureInit();
         int count = XAccess.getBossCount();
-        if (bosses == null || count >= bosses.length) return;
-        Form first = forms[0];
-        boss = XAccess.newXzs3(-1, -1, templateId, 0, mapId, 2, first.name,
-                first.head, first.body, first.leg, first.hp, first.damage, homeX);
+        if (count >= bosses.length) return;
         slot = count;
+        if (boss == null) {
+            Form first = forms[0];
+            boss = XAccess.newXzs3(-1, -1, templateId, 0, mapId, 2, first.name,
+                    first.head, first.body, first.leg, first.hp, first.damage, homeX);
+            configure(homeX, first.hp);
+        }
         XAccess.setBSlot(boss, slot);
-        configure(homeX, first.hp);
+        spawnedOnMap = false;
+        seenAlive = false;
         bosses[count] = boss;
         XAccess.setBossCount(count + 1);
     }

@@ -815,6 +815,24 @@
 .method static x3u4(I)J
     .registers 8
 
+    const/16 v0, 0x2f0
+
+    if-ne p0, v0, :cond_not_752
+
+    const-wide/32 v0, 0xf4240
+
+    return-wide v0
+
+    :cond_not_752
+    const/16 v0, 0x2f1
+
+    if-ne p0, v0, :cond_not_753
+
+    const-wide/32 v0, 0x1e8480
+
+    return-wide v0
+
+    :cond_not_753
     const/4 v0, 0x0
 
     :goto_1

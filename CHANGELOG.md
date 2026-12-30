@@ -10,6 +10,10 @@ Bản mới nhất nằm trên cùng.
 - Mặc đủ 5 món Thần Linh thì quái rơi đồ ăn: 10% ở vùng băng tuyết, 5% ở map khác. Trước chỉ có 1% ở vùng băng tuyết.
 - Đồ kích hoạt rơi 1,5%, trước là 0,83%.
 
+### Sửa lỗi
+
+- Ký gửi không bán buff cấp 2 và bánh tăng chỉ số.
+
 ## 1.1.0 - 2026-12-30
 
 ### Thêm

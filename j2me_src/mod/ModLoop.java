@@ -11,7 +11,6 @@ import mod.item.FoodBuffs;
 import mod.item.OsinShop;
 import mod.map.MapTeleport;
 import mod.menu.AdminMenu;
-import mod.npc.ConsignmentShop;
 import mod.npc.LyTieuNuong;
 import mod.npc.ThienSuUnlock;
 import mod.ui.Dialogs;
@@ -37,7 +36,6 @@ public final class ModLoop {
             if (screen == null || !"x.x1at".equals(screen.getClass().getName())) return;
             BotNames.sync();
             BossRespawn.sync();
-            ConsignmentShop.sync();
             FoodBuffs.sync();
             LyTieuNuong.sync();
             ThienSuUnlock.sync();

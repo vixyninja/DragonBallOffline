@@ -308,7 +308,7 @@ public final class GameRefs {
     }
 
     public static long getLong(Field field, Object target) {
-        if (field == null || target == null) return 0L;
+        if (field == null) return 0L;
         try {
             return field.getLong(target);
         } catch (Throwable ignored) {
